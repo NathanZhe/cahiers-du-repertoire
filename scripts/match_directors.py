@@ -27,6 +27,18 @@ for o, c in score.items():
     if s < max(byq[q].values()) and s < 5: continue   # another name owns this QID more strongly
     if s < 1: continue
     res[o] = q
+# elimination over co-directed films: if all but one of our names are mapped, the leftover Wikidata director goes to the leftover name
+used = set(res.values())
+for _ in range(5):
+    added = 0
+    for f in raw['films']:
+        e = wd['films'].get(f['db'] or '')
+        if not e or len(f['dirs']) < 2: continue
+        left_o = [o for o in f['dirs'] if o not in res and not o.startswith('（')]
+        left_t = [t for t in e['d'] if t not in used]
+        if len(left_o) == 1 and len(left_t) == 1:
+            res[left_o[0]] = left_t[0]; used.add(left_t[0]); added += 1
+    if not added: break
 json.dump(res, open(sys.argv[3], 'w'), ensure_ascii=False)
 alld = [d['name'] for d in raw['directors']]
 print('matched', sum(1 for d in alld if d in res), 'of', len(alld))

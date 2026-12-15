@@ -38,3 +38,6 @@ a{color:inherit}
 .fest-item.active{background:var(--accent);color:var(--bg)}
 h2{font-size:18px;margin:18px 0 6px}
 footer{padding:30px 18px 40px}
+
+header .wrap{position:relative}
+.lang{position:absolute;right:18px;top:0;background:none;border:1px solid var(--line);border-radius:14px;padding:2px 12px;font:13px inherit;color:var(--fg);cursor:pointer}

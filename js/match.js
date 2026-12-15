@@ -78,7 +78,6 @@
 
   /* --- Live Wikidata lookups (for films not in the list) --- */
   const WD = 'https://www.wikidata.org/w/api.php';
-  const SPARQL = 'https://query.wikidata.org/sparql';
   async function wdApi(params) {
     const u = WD + '?' + new URLSearchParams({ format: 'json', origin: '*', ...params });
     const r = await fetch(u); if (!r.ok) throw new Error('Wikidata ' + r.status); return r.json();
@@ -112,10 +111,9 @@
     }));
   }
   async function byExternalId(ix, prop, id) {
-    const query = `SELECT ?f WHERE { ?f wdt:${prop} "${id.replace(/"/g, '')}" } LIMIT 5`;
-    const r = await fetch(SPARQL + '?' + new URLSearchParams({ query, format: 'json' }), { headers: { Accept: 'application/sparql-results+json' } });
-    if (!r.ok) throw new Error('Wikidata ' + r.status);
-    const ids = (await r.json()).results.bindings.map(b => b.f.value.split('/').pop());
+    // CirrusSearch haswbstatement via the normal API (gentler rate limits than the SPARQL endpoint)
+    const s = await wdApi({ action: 'query', list: 'search', srsearch: `haswbstatement:${prop}=${id.replace(/[^\w\-]/g, '')}`, srlimit: '5' });
+    const ids = ((s.query || {}).search || []).map(x => x.title);
     if (!ids.length) return [];
     return filmsFromEntities(ix, await getEntities(ids));
   }

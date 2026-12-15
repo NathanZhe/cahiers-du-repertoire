@@ -38,11 +38,32 @@ for d in raw['directors']:
     D.append({'name': d['name'], 'en': en, 'native': (p.get('native') or [''])[0], 'country': d['country'], 'continent': d['continent'],
               'tier': (d['tier'] or '').split('（')[0], 'n': d['n'], 'recent': d['recent'], 'top10': d['top10'], 's4': d['star4'], 's5': d['star5'],
               'span': d['span'], 'last': d['last'], 'rep': d['rep'], 'q': q, 'qhow': how, 'alt': sorted(names - {d['name']})})
+# merge directors that share a Wikidata QID (duplicates in the 总表)
+byq = {}
+merged = {}
+for i, d in enumerate(D):
+    if not d['q']: continue
+    if d['q'] in byq:
+        j = byq[d['q']]; a, b = D[j], d
+        import re as _re
+        cjk = lambda x: bool(_re.search(r'[\u4e00-\u9fff]', x['name']))
+        keep, drop = (a, b) if (cjk(a), a['n'] or 0) >= (cjk(b), b['n'] or 0) else (b, a)
+        if keep is b: D[j], D[i] = b, a; keep, drop = D[j], D[i]
+        keep['alt'] = sorted(set(keep['alt']) | set(drop['alt']) | {drop['name']})
+        keep['n'] = (keep['n'] or 0) + (drop['n'] or 0)
+        for k in ('recent', 'top10', 's4', 's5'): keep[k] = (keep[k] or 0) + (drop[k] or 0)
+        merged[drop['name']] = keep['name']
+    else: byq[d['q']] = i
+if merged:
+    print('merged duplicates:', merged)
+    D = [d for d in D if d['name'] not in merged]
+    idx = {d['name']: k for k, d in enumerate(D)}
+    for a, b in merged.items(): idx[a] = idx[b]
 F = []
 for f in raw['films']:
     e = wd['films'].get(f['db'] or '', {})
     F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
-              'd': [idx[x] for x in f['dirs'] if x in idx], 'dn': [x for x in f['dirs'] if x not in idx],
+              'd': sorted({idx[x] for x in f['dirs'] if x in idx}), 'dn': [x for x in f['dirs'] if x not in idx],
               'db': f['db'], 'lb': e.get('lb'), 'link': f['link'], 'p': f['periods'], 't': f['top10'], 's4': f['s4'], 's5': f['s5']})
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
