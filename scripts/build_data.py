@@ -1,5 +1,5 @@
 """Combine 总表 export + Wikidata matches into the compact lookup.json used by the site and the extension."""
-import re, json, sys, os, time, datetime
+import re, json, collections, sys, os, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wikidata_util import sparql, v, qid
 from opencc import OpenCC
@@ -11,6 +11,10 @@ db_res = json.load(open('build/douban_result.json')) if os.path.exists('build/do
 for name, r in db_res.items():
     if r['status'] in ('verified', 'new_qid', 'qid_corrected'): qmap[name] = (r['qid'], 'douban')
     elif r['status'] == 'qid_unconfirmed': qmap.pop(name, None)
+MAN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manual_names.json')))
+MAN.pop('_note', None)
+for name, r in MAN.items():
+    if r.get('q'): qmap[name] = (r['q'], 'manual')
 missing = sorted({q for q, _ in qmap.values() if q not in wd['people']})
 for i in range(0, len(missing), 300):
     vals = ' '.join(f'wd:{x}' for x in missing[i:i+300])
@@ -34,12 +38,19 @@ for d in raw['directors']:
     L = p.get('labels', {})
     en = L.get('en') or L.get('mul') or L.get('fr') or ''
     dbr = db_res.get(d['name'], {})
-    if dbr.get('en') and not q: en = dbr['en']
+    if d['name'] in MAN: dbr = {'en': MAN[d['name']]['en']}; en = dbr['en']
+    if dbr.get('en') and (not q or not en): en = dbr['en']
+    if not en:  # Wikidata item without en/mul label: first Latin-script alias
+        lat = [a for a in list(L.values()) + p.get('alias', []) if re.fullmatch(r"[A-Za-zÀ-ɏ .'\-]+", a)]
+        en = collections.Counter(a for a in lat if ' ' in a).most_common(1)[0][0] if any(' ' in a for a in lat) else (lat[0] if lat else '')
     names = {d['name']} | ({dbr['en']} if dbr.get('en') else set())
     if q:
         names |= set(L.values()) | set(p.get('alias', [])) | set(p.get('native', []))
         names |= {t2s(x) for x in names}
     names.discard('')
+    if not en:
+        lat = sorted(a for a in names if ' ' in a and re.fullmatch(r"[A-Za-zÀ-ɏ .'\-]+", a))
+        en = lat[0] if lat else ''
     idx[d['name']] = len(D)
     D.append({'name': d['name'], 'en': en, 'native': (p.get('native') or [''])[0], 'country': d['country'], 'continent': d['continent'],
               'tier': (d['tier'] or '').split('（')[0], 'n': d['n'], 'recent': d['recent'], 'top10': d['top10'], 's4': d['star4'], 's5': d['star5'],
