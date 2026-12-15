@@ -26,7 +26,7 @@
         <p>分档按导演入选手册好评片单的片数：<span class="badge b-核心">核心</span> 5 部以上（${a} 位）、<span class="badge b-常客">常客</span> 2–4 部（${b} 位）、<span class="badge b-入选1部">入选1部</span>（${c} 位）。</p>
         <p>导演的中文名来自豆瓣；英文名、原名，以及名单以外影片的导演信息来自豆瓣和 <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>。</p>
         <p>数据版本：${v}（${src}）</p>`,
-      foot: (v, nd, nf) => `数据版本 ${v} · ${nd} 位导演 · ${nf} 部影片 · 非官方的影迷工具，与《电影手册》杂志无关`, toggle: 'EN',
+      foot: (v, nd, nf) => `数据版本 ${v} · ${nd} 位导演 · ${nf} 部影片 · 非官方的影迷工具，与《电影手册》杂志无关 · 海报来自 TMDB（本站使用 TMDB API，但未获 TMDB 认可或认证）`, toggle: 'EN',
     },
     en: {
       title: 'Cahiers du Répertoire', sub: 'Enter a film title, a director, or a Douban / Letterboxd link to see whether the director is favoured by Cahiers du cinéma.',
@@ -50,7 +50,7 @@
         <p>Tiers by number of selected films: <span class="badge b-核心">Core</span> 5 or more (${a}), <span class="badge b-常客">Regular</span> 2–4 (${b}), <span class="badge b-入选1部">One film</span> (${c}).</p>
         <p>Chinese names come from Douban; English and original names, and directors of films not on the list, come from Douban and <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>.</p>
         <p>Data version: ${v} (${src})</p>`,
-      foot: (v, nd, nf) => `Data ${v} · ${nd} directors · ${nf} films · An unofficial fan project, not affiliated with Cahiers du cinéma`, toggle: '中文',
+      foot: (v, nd, nf) => `Data ${v} · ${nd} directors · ${nf} films · An unofficial fan project, not affiliated with Cahiers du cinéma · Posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.`, toggle: '中文',
     }
   };
   let lang = (new URLSearchParams(location.search).get('lang')) || (g.localStorage && localStorage.getItem('lang')) || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
