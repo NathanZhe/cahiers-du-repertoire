@@ -81,6 +81,9 @@ if merged:
 _KANA = re.compile(r'[\u3040-\u30ff]')
 _SPLIT = re.compile(r'^\s*(\S*[\u4e00-\u9fff]\S*(?:\s+\S*[\u4e00-\u9fff]\S*)*)\s+([A-Za-z0-9].*)$')
 ZH_FIX = {'27028934': '15点17分，启程巴黎'}  # 总表里这一行的中文名误填成了《骡子》
+# 总表里链错的豆瓣链接（Nathan 12-15 确认）：(中文名, 原名, 年份) -> (正确中文名, 豆瓣 id 或 None)
+LINK_FIX = {('亲密', 'Close', 2022): ('亲密', '35205617'), ('水中女妖', 'El agua', 2022): ('水的传说', None),
+            ('攻壳机动队', 'Ghost in the Shell', 2017): ('攻壳机动队', '25818101')}
 def fix_title(f):
     zh, orig = (f['zh'] or '').strip(), (f['orig'] or '').strip()
     if f.get('db') in ZH_FIX: zh = ZH_FIX[f['db']]
