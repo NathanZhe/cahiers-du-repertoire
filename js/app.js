@@ -41,8 +41,12 @@
     const d = ix.data.directors[i], [a, b] = L.dname(d);
     const alt = [...new Set([b, d.native].filter(x => x && x !== a))];
     const films = ix.filmsOf[i];
-    return `<div class="card"><h3>${esc(a)}${badge(d)}</h3>
-      ${alt.length ? `<div class="alt">${esc(alt.join(' / '))}</div>` : ''}
+    const ini = esc(([...(d.en || d.name).replace(/[^\p{L}]/gu, '')][0] || '?').toUpperCase());
+    const av = d.img
+      ? `<a class="avatar" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(d.img)}" target="_blank" rel="noopener" title="Wikimedia Commons"><img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d.img)}?width=160" onerror="this.parentNode.outerHTML='<span class=&quot;avatar ini&quot;>${ini}</span>'"></a>`
+      : `<span class="avatar ini">${ini}</span>`;
+    return `<div class="card"><div class="dhead">${av}<div><h3>${esc(a)}${badge(d)}</h3>
+      ${alt.length ? `<div class="alt">${esc(alt.join(' / '))}</div>` : ''}</div></div>
       <div class="stats"><span>${esc(L.country(d.country))} · ${esc(L.continent(d.continent))}</span><span>${t('films', d.n)}</span>
         ${d.recent ? `<span>${t('recent', d.recent)}</span>` : ''}${d.top10 ? `<span>${t('top10', d.top10)}</span>` : ''}
         ${d.s5 ? `<span>${t('s5', d.s5)}</span>` : ''}${d.s4 ? `<span>${t('s4', d.s4)}</span>` : ''}

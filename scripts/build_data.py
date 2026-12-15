@@ -89,6 +89,10 @@ for f in raw['films']:
     F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
               'd': sorted({idx[x] for x in f['dirs'] if x in idx}), 'dn': [x for x in f['dirs'] if x not in idx],
               'db': f['db'], 'lb': e.get('lb'), 'link': f['link'], 'p': f['periods'], 't': f['top10'], 's4': f['s4'], 's5': f['s5']})
+_ip = os.path.join(os.path.dirname(raw_p), 'images.json')
+IMG = json.load(open(_ip)) if os.path.exists(_ip) else {}
+for d in D:
+    if d.get('q') in IMG: d['img'] = IMG[d['q']]
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))
