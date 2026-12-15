@@ -95,6 +95,10 @@ def fix_title(f):
     return zh, orig
 F = []
 for f in raw['films']:
+    fx = LINK_FIX.get((f['zh'], f['orig'], f['year']))
+    if fx:
+        f['zh'], f['db'] = fx
+        f['link'] = f'https://movie.douban.com/subject/{fx[1]}/' if fx[1] else None
     f['zh'], f['orig'] = fix_title(f)
     e = wd['films'].get(f['db'] or '', {})
     F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
