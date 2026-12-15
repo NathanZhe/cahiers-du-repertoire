@@ -1,5 +1,5 @@
 """Combine 总表 export + Wikidata matches into the compact lookup.json used by the site and the extension."""
-import re, json, collections, sys, os, time, datetime
+import urllib.parse, re, json, collections, sys, os, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wikidata_util import sparql, v, qid
 from opencc import OpenCC
@@ -111,6 +111,11 @@ _ip = os.path.join(os.path.dirname(raw_p), 'images.json')
 IMG = json.load(open(_ip)) if os.path.exists(_ip) else {}
 for d in D:
     if d.get('q') in IMG: d['img'] = IMG[d['q']]
+_pp = os.path.join(os.path.dirname(raw_p), 'posters.json')
+POS = json.load(open(_pp)) if os.path.exists(_pp) else {}
+for f in F:
+    p = POS.get(f['db'] or '')
+    if p: f['img'] = p if p.startswith('http') else 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(p) + '?width=300'
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))

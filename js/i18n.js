@@ -6,7 +6,7 @@
   const S = {
     zh: {
       title: '手册好评导演查询', sub: '输入片名、导演名或豆瓣 / Letterboxd 链接，查看导演是否受到《电影手册》好评。',
-      tabBrowse: '浏览导演', bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
+      tabBrowse: '浏览', bmDir: '好评导演', bmFilm: '好评电影', bfFText: '筛选片名或导演…', bfAllTag: '全部影片', bfCountF: n => `共 ${n} 部影片`, bfMoreF: n => `再显示 ${n} 部`, sortYearD: '按年份（新→旧）', sortYearA: '按年份（旧→新）', sortTitle: '按片名', bfEraF: d => `${d} 年代`, bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
       bfEra: d => `${d} 年代有入选`, sortN: '按入选部数', sortRecent: '按近十年入选', sortLast: '按最近入选年份', sortTop10: '按年度十佳次数', sortName: '按名字',
       bfCount: n => `共 ${n} 位导演`, bfMore: n => `再显示 ${n} 位`, share: '复制分享链接', copied: '已复制链接',
       sugDir: '导演', sugFilm: '影片',
@@ -30,7 +30,7 @@
     },
     en: {
       title: 'Cahiers du cinéma Director Lookup', sub: 'Enter a film title, a director, or a Douban / Letterboxd link to see whether the director is favoured by Cahiers du cinéma.',
-      tabBrowse: 'Browse', bfText: 'Filter by name…', bfAllTier: 'All tiers', bfAllCont: 'All continents', bfAllCountry: 'All countries', bfAllEra: 'Any decade',
+      tabBrowse: 'Browse', bmDir: 'Directors', bmFilm: 'Films', bfFText: 'Filter by title or director…', bfAllTag: 'All films', bfCountF: n => `${n} films`, bfMoreF: n => `Show ${n} more`, sortYearD: 'Newest first', sortYearA: 'Oldest first', sortTitle: 'Title', bfEraF: d => `${d}s`, bfText: 'Filter by name…', bfAllTier: 'All tiers', bfAllCont: 'All continents', bfAllCountry: 'All countries', bfAllEra: 'Any decade',
       bfEra: d => `Selected in the ${d}s`, sortN: 'Most films selected', sortRecent: 'Most since 2016', sortLast: 'Most recently selected', sortTop10: 'Most annual top 10s', sortName: 'Name',
       bfCount: n => `${n} directors`, bfMore: n => `Show ${n} more`, share: 'Copy share link', copied: 'Link copied',
       sugDir: 'Director', sugFilm: 'Film',
@@ -63,10 +63,10 @@
     continent: c => lang === 'en' ? (CONTINENT[c] || c) : c,
     tier: c => lang === 'en' ? (TIER[c] || c) : c,
     // primary + secondary display names for a director
-    dname: d => lang === 'en' ? [d.en || d.name, d.en ? d.name : ''] : [d.name, d.en && d.en !== d.name ? d.en : ''],
+    dname: d => lang === 'en' ? [d.en || d.name, ''] : [d.name, d.en && d.en !== d.name ? d.en : ''],
     // film title display
     ftitle: f => lang === 'en'
-      ? ((f.en && f.en !== f.orig) ? `${f.orig}（${f.en}）`.replace('（', ' (').replace('）', ')') : (f.orig || f.zh))
+      ? ((f.en && f.en.toLowerCase() !== (f.orig || '').toLowerCase()) ? `${f.orig}（${f.en}）`.replace('（', ' (').replace('）', ')') : (f.orig || f.zh))
       : (f.zh && f.zh !== f.orig ? `${f.zh}（${f.orig}）` : (f.orig || f.zh)),
   };
 })(window);

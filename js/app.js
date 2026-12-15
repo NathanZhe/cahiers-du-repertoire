@@ -12,7 +12,7 @@
     $('#q').placeholder = t('placeholder');
     $('#lang').textContent = t('toggle');
     $('#share').textContent = t('share');
-    $('#bf-text').placeholder = t('bfText');
+    $('#bf-text').placeholder = t(bState.mode === 'f' ? 'bfFText' : 'bfText');
     if (ix) browseControls();
     if (ix) { $('#status').textContent = t('hint'); about(); }
   }
@@ -59,9 +59,13 @@
     const img = `<img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d.img)}?width=120" onerror="this.parentNode.outerHTML='<span class=&quot;avatar ini&quot;>${ini}</span>'">`;
     return link ? `<a class="avatar" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(d.img)}" target="_blank" rel="noopener" title="Wikimedia Commons">${img}</a>` : `<span class="avatar">${img}</span>`;
   }
+  function poster(f, big) {
+    if (!f.img) return ix.hasPosters && !big ? `<span class="poster none"></span>` : '';
+    return `<span class="poster${big ? ' big' : ''}"><img loading="lazy" alt="" src="${esc(f.img)}" onerror="this.parentNode.classList.add('none');this.remove()"></span>`;
+  }
   function directorCard(i, open) {
     const d = ix.data.directors[i], [a, b] = L.dname(d);
-    const alt = [...new Set([b, d.native].filter(x => x && x !== a))];
+    const alt = [...new Set([b, d.native].filter(x => x && x !== a && !(L.lang === 'en' && /\p{Script=Han}/u.test(x))))];
     const films = ix.filmsOf[i];
     const av = avatar(d, true);
     return `<div class="card"><div class="dhead">${av}<div><h3>${esc(a)}${badge(d)}</h3>
@@ -74,7 +78,7 @@
   }
   function filmCard(fi) {
     const f = ix.data.films[fi];
-    return `<div class="card"><div class="film-title">${filmLine(f)}</div>${f.d.map(dirLine).join('')}${f.dn.map(n => `<div class="dir-line">${t('director')}${esc(n)}</div>`).join('')}<div class="src">${esc(t('inList', f.p.join(L.lang === 'en' ? ', ' : '、')))}</div></div>`;
+    return `<div class="card${f.img ? ' withposter' : ''}">${f.img ? poster(f, true) : ''}<div class="film-title">${filmLine(f)}</div>${f.d.map(dirLine).join('')}${f.dn.map(n => `<div class="dir-line">${t('director')}${esc(n)}</div>`).join('')}<div class="src">${esc(t('inList', f.p.join(L.lang === 'en' ? ', ' : '、')))}</div></div>`;
   }
   function wdCard(f) {
     const ds = f.directors.map(x => x.idx != null ? dirLine(x.idx) : `<div class="dir-line">${t('director')}${esc(x.name)}${noBadge()}</div>`).join('');
@@ -147,7 +151,7 @@
   }
 
   // ---------- browse ----------
-  const bState = { ready: false, shown: 60, open: new Set() };
+  const bState = { ready: false, shown: 60, open: new Set(), mode: 'd' };
   const RANK = { '核心': 0, '常客': 1, '入选1部': 2 };
   function opt(v, label, cur) { return `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`; }
   function browseControls() {
@@ -158,14 +162,21 @@
     $('#bf-cont').innerHTML = opt('', t('bfAllCont'), cont) + Object.keys(ccnt).filter(Boolean).sort((a, b) => ccnt[b] - ccnt[a]).map(x => opt(x, `${L.continent(x)} (${ccnt[x]})`, cont)).join('');
     $('#bf-country').innerHTML = opt('', t('bfAllCountry'), cur('#bf-country')) + Object.keys(cnt).filter(Boolean).sort((a, b) => cnt[b] - cnt[a]).map(x => opt(x, `${L.country(x)} (${cnt[x]})`, cur('#bf-country'))).join('');
     const decs = []; for (let y = 2020; y >= 1910; y -= 10) decs.push(String(y));
-    $('#bf-era').innerHTML = opt('', t('bfAllEra'), cur('#bf-era')) + decs.map(x => opt(x, t('bfEra', x), cur('#bf-era'))).join('');
-    const sorts = [['n', 'sortN'], ['recent', 'sortRecent'], ['last', 'sortLast'], ['top10', 'sortTop10'], ['name', 'sortName']];
-    $('#bf-sort').innerHTML = sorts.map(([v, k]) => opt(v, t(k), cur('#bf-sort') || 'n')).join('');
+    const fm = bState.mode === 'f';
+    $('#bf-era').innerHTML = opt('', t('bfAllEra'), cur('#bf-era')) + decs.map(x => opt(x, t(fm ? 'bfEraF' : 'bfEra', x), cur('#bf-era'))).join('');
+    $('#bf-tag').hidden = !fm;
+    $('#bf-tag').innerHTML = [['', 'bfAllTag'], ['t', 'tagTop10'], ['s5', 'tagS5'], ['s4', 'tagS4']].map(([v, k]) => opt(v, t(k), cur('#bf-tag'))).join('');
+    const sorts = fm ? [['yd', 'sortYearD'], ['ya', 'sortYearA'], ['title', 'sortTitle']] : [['n', 'sortN'], ['recent', 'sortRecent'], ['last', 'sortLast'], ['top10', 'sortTop10'], ['name', 'sortName']];
+    const cs = cur('#bf-sort'), def = sorts[0][0];
+    $('#bf-sort').innerHTML = sorts.map(([v, k]) => opt(v, t(k), sorts.some(x => x[0] === cs) ? cs : def)).join('');
+    $('#bf-text').placeholder = t(fm ? 'bfFText' : 'bfText');
+    document.querySelectorAll('#tab-browse .seg button').forEach(b => b.classList.toggle('on', b.dataset.m === bState.mode));
     bState.ready = true;
   }
   function yearsOf(i) { return ix.filmsOf[i].map(f => ix.data.films[f].year).filter(Boolean); }
   function browse() {
     if (!bState.ready) browseControls();
+    if (bState.mode === 'f') return browseFilms();
     const D = ix.data.directors, v = id => $(id).value;
     const q = M.norm(v('#bf-text')), tier = v('#bf-tier'), cont = v('#bf-cont'), ctry = v('#bf-country'), era = +v('#bf-era'), sort = v('#bf-sort') || 'n';
     let list = D.map((d, i) => i).filter(i => {
@@ -189,9 +200,44 @@
     }).join('') + (list.length > shown.length ? `<button id="bf-more" class="ghost">${esc(t('bfMore', Math.min(60, list.length - shown.length)))}</button>` : '');
     $('#bf-list').querySelectorAll('.brow').forEach(el => el.onclick = () => { const i = +el.dataset.i; bState.open.has(i) ? bState.open.delete(i) : bState.open.add(i); browse(); });
     const more = $('#bf-more'); if (more) more.onclick = () => { bState.shown += 60; browse(); };
-    setURL({ bt: tier, bc: cont, bn: ctry, be: v('#bf-era'), bs: sort === 'n' ? '' : sort, bq: v('#bf-text') });
+    setURL({ bm: null, bg: null, bt: tier, bc: cont, bn: ctry, be: v('#bf-era'), bs: sort === 'n' ? '' : sort, bq: v('#bf-text') });
   }
-  ['#bf-tier', '#bf-country', '#bf-era', '#bf-sort'].forEach(id => $(id).onchange = () => { bState.shown = 60; browse(); });
+
+  function filmRow(fi) {
+    const f = ix.data.films[fi], D = ix.data.directors;
+    const tags = [f.t ? t('tagTop10') : '', f.s5 ? t('tagS5') : f.s4 ? t('tagS4') : ''].filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('');
+    const dirs = [...f.d.map(i => L.dname(D[i])[0]), ...f.dn].join(L.lang === 'en' ? ', ' : '、');
+    return `<div class="brow frow" data-f="${fi}">${poster(f)}<div><span class="nm">${esc(L.ftitle(f))}</span>${tags}<div class="alt">${esc(dirs)}</div></div><div class="meta">${f.year || ''}</div></div>`;
+  }
+  function browseFilms() {
+    const F = ix.data.films, D = ix.data.directors, v = id => $(id).value;
+    const q = M.norm(v('#bf-text')), tier = v('#bf-tier'), cont = v('#bf-cont'), ctry = v('#bf-country'), era = +v('#bf-era'), tag = v('#bf-tag'), sort = v('#bf-sort') || 'yd';
+    const list = F.map((f, i) => i).filter(i => {
+      const f = F[i], ds = f.d.map(j => D[j]);
+      if (tier && !ds.some(d => d.tier === tier)) return false;
+      if (cont && !ds.some(d => d.continent === cont)) return false;
+      if (ctry && !ds.some(d => d.country === ctry)) return false;
+      if (era && !(f.year >= era && f.year < era + 10)) return false;
+      if (tag && !f[tag] && !(tag === 's4' && f.s5)) return false;
+      if (q && ![f.zh, f.orig, f.en, ...f.dn, ...ds.flatMap(d => [d.name, d.en, d.native])].some(x => x && M.norm(x).includes(q))) return false;
+      return true;
+    });
+    const tt = f => L.lang === 'en' ? (f.orig || f.zh) : (f.zh || f.orig);
+    if (sort === 'title') list.sort((a, b) => tt(F[a]).localeCompare(tt(F[b]), L.lang === 'en' ? 'en' : 'zh-Hans-CN'));
+    else list.sort((a, b) => ((F[a].year || 0) - (F[b].year || 0)) * (sort === 'ya' ? 1 : -1) || tt(F[a]).localeCompare(tt(F[b])));
+    $('#bf-count').textContent = t('bfCountF', list.length);
+    const shown = list.slice(0, bState.shown);
+    $('#bf-list').innerHTML = shown.map(i => filmRow(i) + (bState.open.has('f' + i) ? `<div class="bopen">${filmCard(i)}</div>` : '')).join('')
+      + (list.length > shown.length ? `<button id="bf-more" class="ghost">${esc(t('bfMoreF', Math.min(60, list.length - shown.length)))}</button>` : '');
+    $('#bf-list').querySelectorAll('.frow').forEach(el => el.onclick = () => { const k = 'f' + el.dataset.f; bState.open.has(k) ? bState.open.delete(k) : bState.open.add(k); browse(); });
+    const more = $('#bf-more'); if (more) more.onclick = () => { bState.shown += 60; browse(); };
+    setURL({ bm: 'f', bt: tier, bc: cont, bn: ctry, be: v('#bf-era'), bg: tag, bs: sort === 'yd' ? '' : sort, bq: v('#bf-text') });
+  }
+  document.querySelectorAll('#tab-browse .seg button').forEach(b => b.onclick = () => {
+    if (bState.mode === b.dataset.m) return;
+    bState.mode = b.dataset.m; bState.shown = 60; bState.open.clear(); browseControls(); browse();
+  });
+  ['#bf-tier', '#bf-country', '#bf-era', '#bf-tag', '#bf-sort'].forEach(id => $(id).onchange = () => { bState.shown = 60; browse(); });
   $('#bf-cont').onchange = () => { bState.shown = 60; $('#bf-country').value = ''; browseControls(); browse(); };
   $('#bf-text').oninput = () => { bState.shown = 60; browse(); };
 
@@ -253,10 +299,11 @@
   applyStatic();
   $('#status').textContent = t('loading');
   fetch('data/lookup.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
-    ix = M.buildIndex(data); applyStatic();
+    ix = M.buildIndex(data); ix.hasPosters = data.films.some(f => f.img); applyStatic();
     const u = new URLSearchParams(location.search), h = u.get('q') || new URLSearchParams(location.hash.slice(1)).get('q');
+    if (u.get('bm') === 'f') bState.mode = 'f';
     browseControls();
-    for (const [k, id] of [['bt', '#bf-tier'], ['bc', '#bf-cont'], ['bn', '#bf-country'], ['be', '#bf-era'], ['bs', '#bf-sort'], ['bq', '#bf-text']]) if (u.get(k)) { $(id).value = u.get(k); if (k === 'bc') browseControls(); }
+    for (const [k, id] of [['bg', '#bf-tag'], ['bt', '#bf-tier'], ['bc', '#bf-cont'], ['bn', '#bf-country'], ['be', '#bf-era'], ['bs', '#bf-sort'], ['bq', '#bf-text']]) if (u.get(k)) { $(id).value = u.get(k); if (k === 'bc') browseControls(); }
     if (h) { $('#q').value = h; run(); }
     if (u.get('tab')) showTab(u.get('tab'));
   }).catch(e => { $('#status').textContent = t('loadFail') + e.message; });
