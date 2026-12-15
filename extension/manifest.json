@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "手册好评导演标注",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "在豆瓣电影和 Letterboxd 的影片页面上，标出导演是否受到《电影手册》好评。",
   "permissions": ["storage"],
   "host_permissions": ["https://nathanzhe.github.io/*"],
