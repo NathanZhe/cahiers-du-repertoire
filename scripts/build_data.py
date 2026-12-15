@@ -96,17 +96,62 @@ def fix_title(f):
         orig = rest
     if zh.endswith((' ' + orig)): zh = zh[:-len(orig)].strip()
     return zh, orig
+_ff = json.load(open(os.path.join(os.path.dirname(__file__), 'film_fixes.json')))
+_dp = os.path.join(os.path.dirname(raw_p), 'douban_pages.json')
+DPAGE = json.load(open(_dp)) if os.path.exists(_dp) else {}
+_HAN = re.compile(r'[\u4e00-\u9fff]')
+def split_douban(title):
+    # 豆瓣标题 "中文名 原名"：第一段含汉字就是中文名，其余是原名；没有汉字时中外文相同
+    a = title.split(' ', 1)
+    if _HAN.search(a[0]) and len(a) == 2: return a[0], a[1]
+    return title, title
+PERIOD_END = {'Bazin/Doniol-Valcroze/Rivette': 1968, 'Comolli/Daney': 1980, 'Toubiana': 1990, 'Jousse/de Baecque/Tesson': 2002, 'Frodon': 2009, 'Delorme': 2020, 'Uzal': 9999}
 F = []
 for f in raw['films']:
+    nd = _ff['relink'].get(f['db'] or '')
+    if nd and nd != f['db']:
+        f['db'] = nd; f['link'] = f'https://movie.douban.com/subject/{nd}/'
     fx = LINK_FIX.get((f['zh'], f['orig'], f['year']))
     if fx:
         f['zh'], f['db'] = fx
         f['link'] = f'https://movie.douban.com/subject/{fx[1]}/' if fx[1] else None
     f['zh'], f['orig'] = fix_title(f)
+    pg = DPAGE.get(f['db'] or '')
+    if pg:  # 豆瓣页面上核对过的标题和年份为准
+        f['zh'], f['orig'] = split_douban(pg['title'])
+        if pg.get('year'): f['year'] = pg['year']
+    if (f['db'] or '') in _ff.get('year', {}): f['year'] = _ff['year'][f['db']]
+    if f['year']:  # 时期早于影片年份的不可能是这部片
+        f['periods'] = [p for p in f['periods'] if PERIOD_END.get(p, 9999) >= f['year'] - 1]
     e = wd['films'].get(f['db'] or '', {})
     F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
               'd': sorted({idx[x] for x in f['dirs'] if x in idx}), 'dn': [x for x in f['dirs'] if x not in idx],
               'db': f['db'], 'lb': e.get('lb'), 'link': f['link'], 'p': f['periods'], 't': f['top10'], 's4': f['s4'], 's5': f['s5']})
+# 同一个豆瓣编号的行合并（链接纠正后会出现重复）
+_seen = {}; _F = []
+for x in F:
+    k = x['db']
+    if k and k in _seen:
+        y = _seen[k]
+        y['p'] = sorted(set(y['p']) | set(x['p'])); y['t'] |= x['t']; y['s4'] |= x['s4']; y['s5'] |= x['s5']
+        y['d'] = sorted(set(y['d']) | set(x['d'])); y['dn'] = sorted(set(y['dn']) | set(x['dn']))
+        continue
+    if k: _seen[k] = x
+    _F.append(x)
+F = _F
+# 合并/纠正后按影片重新统计每位导演的数字
+_by = collections.defaultdict(list)
+for x in F:
+    for i in x['d']: _by[i].append(x)
+for i, d in enumerate(D):
+    fs = _by[i]; ys = sorted(x['year'] for x in fs if x['year'])
+    if d['n'] == len(fs): continue
+    d['n'] = len(fs); d['top10'] = sum(x['t'] for x in fs); d['s4'] = sum(x['s4'] for x in fs); d['s5'] = sum(x['s5'] for x in fs)
+    d['recent'] = sum(1 for y in ys if y >= 2016); d['last'] = ys[-1] if ys else None
+    d['span'] = f'{ys[0]}–{ys[-1]}' if ys else ''
+    d['tier'] = '核心' if d['n'] >= 5 else '常客' if d['n'] >= 2 else '入选1部'
+    rec = sorted([x for x in fs if x['year']], key=lambda x: -x['year'])[:3]
+    d['rep'] = '；'.join(f"{x['zh']}（{x['orig']}，{x['year']}）" if x['orig'] != x['zh'] else f"{x['zh']}（{x['year']}）" for x in rec)
 _ip = os.path.join(os.path.dirname(raw_p), 'images.json')
 IMG = json.load(open(_ip)) if os.path.exists(_ip) else {}
 for d in D:
