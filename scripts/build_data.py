@@ -1,5 +1,5 @@
 """Combine 总表 export + Wikidata matches into the compact lookup.json used by the site and the extension."""
-import json, sys, os, time, datetime
+import re, json, sys, os, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wikidata_util import sparql, v, qid
 from opencc import OpenCC
@@ -65,8 +65,26 @@ if merged:
     D = [d for d in D if d['name'] not in merged]
     idx = {d['name']: k for k, d in enumerate(D)}
     for a, b in merged.items(): idx[a] = idx[b]
+
+# Fix Douban titles split in the wrong place, e.g. zh '双峰' + orig '第一季 Twin Peaks Season 1'
+_KANA = re.compile(r'[\u3040-\u30ff]')
+_SPLIT = re.compile(r'^\s*(\S*[\u4e00-\u9fff]\S*(?:\s+\S*[\u4e00-\u9fff]\S*)*)\s+([A-Za-z0-9].*)$')
+ZH_FIX = {'27028934': '15点17分，启程巴黎'}  # 总表里这一行的中文名误填成了《骡子》
+def fix_title(f):
+    zh, orig = (f['zh'] or '').strip(), (f['orig'] or '').strip()
+    if f.get('db') in ZH_FIX: zh = ZH_FIX[f['db']]
+    m = _SPLIT.match(orig)
+    if m and not _KANA.search(orig):
+        pre, rest = m.group(1), m.group(2)
+        if zh == orig or not zh: zh = pre
+        elif pre not in zh:
+            zh = zh + pre if zh[-1] in ':：，,' else zh + ' ' + pre
+        orig = rest
+    if zh.endswith((' ' + orig)): zh = zh[:-len(orig)].strip()
+    return zh, orig
 F = []
 for f in raw['films']:
+    f['zh'], f['orig'] = fix_title(f)
     e = wd['films'].get(f['db'] or '', {})
     F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
               'd': sorted({idx[x] for x in f['dirs'] if x in idx}), 'dn': [x for x in f['dirs'] if x not in idx],
