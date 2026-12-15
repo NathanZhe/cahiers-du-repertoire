@@ -1,0 +1,49 @@
+"""Combine 总表 export + Wikidata matches into the compact lookup.json used by the site and the extension."""
+import json, sys, os, time, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from wikidata_util import sparql, v, qid
+from opencc import OpenCC
+t2s = OpenCC('t2s').convert
+raw_p, wd_p, dm_p, bn_p, out_p = sys.argv[1:6]
+raw = json.load(open(raw_p)); wd = json.load(open(wd_p)); dm = json.load(open(dm_p)); bn = json.load(open(bn_p))
+qmap = {**{k: (q, 'film') for k, q in dm.items()}, **{k: (q, 'name') for k, q in bn['unique'].items()}}
+missing = sorted({q for q, _ in qmap.values() if q not in wd['people']})
+for i in range(0, len(missing), 300):
+    vals = ' '.join(f'wd:{x}' for x in missing[i:i+300])
+    for b in sparql(f'''SELECT ?d ?l ?lang ?kind WHERE {{ VALUES ?d {{{vals}}}
+      {{ ?d rdfs:label ?l BIND("label" AS ?kind) }} UNION {{ ?d skos:altLabel ?l BIND("alias" AS ?kind) }} UNION {{ ?d wdt:P1559 ?l BIND("native" AS ?kind) }}
+      BIND(lang(?l) AS ?lang)
+      FILTER(?kind = "native" || ?lang IN ("en","fr","de","es","it","pt","zh","zh-hans","zh-cn","zh-hant","zh-tw","zh-hk","ja","ko","ru")) }}'''):
+        p = wd['people'].setdefault(qid(v(b, 'd')), {'labels': {}, 'alias': [], 'native': []})
+        k, l, lang = v(b, 'kind'), v(b, 'l'), v(b, 'lang')
+        if k == 'label': p['labels'][lang] = l
+        elif k == 'alias' and l not in p['alias']: p['alias'].append(l)
+        elif k == 'native' and l not in p['native']: p['native'].append(l)
+    time.sleep(1)
+for q in missing: wd['people'].setdefault(q, {'labels': {}, 'alias': [], 'native': []})
+json.dump(wd, open(wd_p, 'w'), ensure_ascii=False)
+
+D = []; idx = {}
+for d in raw['directors']:
+    q, how = qmap.get(d['name'], (None, None))
+    p = wd['people'].get(q, {}) if q else {}
+    L = p.get('labels', {})
+    en = L.get('en') or L.get('mul') or L.get('fr') or ''
+    names = {d['name']}
+    if q:
+        names |= set(L.values()) | set(p.get('alias', [])) | set(p.get('native', []))
+        names |= {t2s(x) for x in names}
+    names.discard('')
+    idx[d['name']] = len(D)
+    D.append({'name': d['name'], 'en': en, 'native': (p.get('native') or [''])[0], 'country': d['country'], 'continent': d['continent'],
+              'tier': (d['tier'] or '').split('（')[0], 'n': d['n'], 'recent': d['recent'], 'top10': d['top10'], 's4': d['star4'], 's5': d['star5'],
+              'span': d['span'], 'last': d['last'], 'rep': d['rep'], 'q': q, 'qhow': how, 'alt': sorted(names - {d['name']})})
+F = []
+for f in raw['films']:
+    e = wd['films'].get(f['db'] or '', {})
+    F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
+              'd': [idx[x] for x in f['dirs'] if x in idx], 'dn': [x for x in f['dirs'] if x not in idx],
+              'db': f['db'], 'lb': e.get('lb'), 'link': f['link'], 'p': f['periods'], 't': f['top10'], 's4': f['s4'], 's5': f['s5']})
+out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
+json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))

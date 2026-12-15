@@ -1,0 +1,40 @@
+:root{--bg:#faf8f4;--fg:#1d1b18;--muted:#7a746b;--line:#e4dfd6;--card:#fff;--core:#a3242b;--reg:#c27a1a;--one:#4f6d8a;--none:#9a958c;--accent:#1d1b18}
+@media (prefers-color-scheme:dark){:root{--bg:#161513;--fg:#ece8e1;--muted:#9a948a;--line:#2e2b27;--card:#1e1c19;--core:#e0565d;--reg:#e0a04a;--one:#7fa2c4;--none:#77726b;--accent:#ece8e1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);padding:28px 0 0}
+h1{margin:0;font:600 26px/1.2 "Songti SC","Noto Serif CJK SC",Georgia,serif;letter-spacing:.02em}
+.sub{color:var(--muted);margin:6px 0 16px}
+nav{display:flex;gap:4px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;font:inherit;color:var(--muted);cursor:pointer}
+.tab.active{color:var(--fg);border-color:var(--fg)}
+.panel{display:none;padding:22px 0}.panel.active{display:block}
+textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);resize:vertical}
+.row{display:flex;align-items:center;gap:14px;margin:10px 0 18px;flex-wrap:wrap}
+button.primary{background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:8px 22px;font:inherit;cursor:pointer}
+.chk{color:var(--muted);font-size:13px}
+.muted{color:var(--muted);font-size:13px}
+.q{margin:22px 0 8px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.q b{color:var(--fg);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:8px 0}
+.card h3{margin:0 0 2px;font-size:17px}
+.card .alt{color:var(--muted);font-size:13px}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12px;color:#fff;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.b-核心{background:var(--core)}.b-常客{background:var(--reg)}.b-入选1部{background:var(--one)}.b-none{background:var(--none)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:6px 0}
+.stats b{color:var(--fg)}
+.rep{font-size:13px;margin-top:4px}
+details{margin-top:6px;font-size:13px}
+details summary{cursor:pointer;color:var(--muted)}
+ul.films{margin:6px 0 0;padding-left:18px}
+ul.films li{margin:2px 0}
+.dir-line{margin:4px 0}
+.film-title{font-weight:600}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px;color:var(--muted)}
+a{color:inherit}
+.src{font-size:12px;color:var(--muted)}
+.fest-item{display:inline-block;margin:0 8px 8px 0;padding:4px 12px;border:1px solid var(--line);border-radius:16px;cursor:pointer;background:var(--card)}
+.fest-item.active{background:var(--accent);color:var(--bg)}
+h2{font-size:18px;margin:18px 0 6px}
+footer{padding:30px 18px 40px}

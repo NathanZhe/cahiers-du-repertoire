@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "手册好评导演标注",
+  "version": "0.1.0",
+  "description": "在豆瓣电影和 Letterboxd 的影片页面上，标出导演是否受到《电影手册》好评。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://nathanzhe.github.io/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://movie.douban.com/subject/*"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle" },
+    { "matches": ["https://letterboxd.com/film/*", "https://letterboxd.com/*/film/*"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle" }
+  ],
+  "action": { "default_title": "手册好评导演查询", "default_popup": "popup.html" }
+}

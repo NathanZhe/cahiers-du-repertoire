@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手册好评导演查询</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>手册好评导演查询</h1>
+    <p class="sub">输入片名、导演名或豆瓣 / Letterboxd 链接，查看导演是否受到《电影手册》好评。</p>
+    <nav>
+      <button class="tab active" data-tab="search">查询</button>
+      <button class="tab" data-tab="fest">电影节</button>
+      <button class="tab" data-tab="about">说明</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="tab-search" class="panel active">
+    <textarea id="q" rows="4" placeholder="每行一条，可以一次查多条，例如：&#10;花样年华&#10;Hong Sang-soo&#10;Anatomie d'une chute 2023&#10;https://movie.douban.com/subject/1291557/"></textarea>
+    <div class="row">
+      <button id="go" class="primary">查询</button>
+      <label class="chk"><input type="checkbox" id="live" checked> 名单里查不到时，联网查 Wikidata</label>
+      <span id="status" class="muted"></span>
+    </div>
+    <div id="results"></div>
+  </section>
+  <section id="tab-fest" class="panel">
+    <div id="fest-list"></div>
+    <div id="fest-body"></div>
+  </section>
+  <section id="tab-about" class="panel">
+    <div id="about"></div>
+  </section>
+</main>
+<footer class="wrap muted" id="foot"></footer>
+<script src="js/match.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
