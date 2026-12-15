@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>手册好评导演查询</title>
-<link rel="stylesheet" href="css/style.css?v=7">
-<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(t&&/^[a-z]+$/.test(t)){document.write('<link rel="stylesheet" href="css/themes/'+t+'.css?v=7">');document.documentElement.className="theme-"+t;}})();</script>
+<link rel="stylesheet" href="css/style.css?v=8">
+<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(t&&/^[a-z]+$/.test(t)){document.write('<link rel="stylesheet" href="css/themes/'+t+'.css?v=8">');document.documentElement.className="theme-"+t;}})();</script>
 </head>
 <body>
 <header>
@@ -15,6 +15,7 @@
     <p class="sub" data-i18n="sub">输入片名、导演名或豆瓣 / Letterboxd 链接，查看导演是否受到《电影手册》好评。</p>
     <nav>
       <button class="tab active" data-tab="search" data-i18n="tabSearch">查询</button>
+      <button class="tab" data-tab="browse" data-i18n="tabBrowse">浏览导演</button>
       <button class="tab" data-tab="fest" data-i18n="tabFest">电影节</button>
       <button class="tab" data-tab="about" data-i18n="tabAbout">说明</button>
     </nav>
@@ -22,13 +23,26 @@
 </header>
 <main class="wrap">
   <section id="tab-search" class="panel active">
-    <textarea id="q" rows="4"></textarea>
+    <div class="qwrap"><textarea id="q" rows="4" autocomplete="off" spellcheck="false"></textarea><div id="sugg" class="sugg" hidden></div></div>
     <div class="row">
       <button id="go" class="primary" data-i18n="go">查询</button>
       <label class="chk"><input type="checkbox" id="live" checked> <span data-i18n="live"></span></label>
       <span id="status" class="muted"></span>
+      <button id="share" class="ghost" hidden></button>
     </div>
     <div id="results"></div>
+  </section>
+  <section id="tab-browse" class="panel">
+    <div class="filters">
+      <input id="bf-text" type="search">
+      <select id="bf-tier"></select>
+      <select id="bf-cont"></select>
+      <select id="bf-country"></select>
+      <select id="bf-era"></select>
+      <select id="bf-sort"></select>
+    </div>
+    <div id="bf-count" class="muted"></div>
+    <div id="bf-list"></div>
   </section>
   <section id="tab-fest" class="panel">
     <div id="fest-list"></div>
@@ -39,8 +53,8 @@
   </section>
 </main>
 <footer class="wrap muted" id="foot"></footer>
-<script src="js/match.js?v=7"></script>
-<script src="js/i18n.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/match.js?v=8"></script>
+<script src="js/i18n.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>

@@ -1,11 +1,15 @@
 (function (g) {
   'use strict';
-  const COUNTRY = {'中国':'China','中国台湾':'Taiwan (China)','中国香港':'Hong Kong (China)','丹麦':'Denmark','乌克兰':'Ukraine','乌兹别克斯坦':'Uzbekistan','乌拉圭':'Uruguay','乍得':'Chad','亚美尼亚':'Armenia','以色列':'Israel','伊拉克':'Iraq','伊朗':'Iran','俄罗斯':'Russia','保加利亚':'Bulgaria','克罗地亚':'Croatia','冰岛':'Iceland','几内亚':'Guinea','几内亚比绍':'Guinea-Bissau','刚果（金）':'DR Congo','加拿大':'Canada','匈牙利':'Hungary','北马其顿':'North Macedonia','南非':'South Africa','卢旺达':'Rwanda','印度':'India','印度尼西亚':'Indonesia','危地马拉':'Guatemala','叙利亚':'Syria','吉尔吉斯斯坦':'Kyrgyzstan','哈萨克斯坦':'Kazakhstan','哥伦比亚':'Colombia','哥斯达黎加':'Costa Rica','喀麦隆':'Cameroon','土耳其':'Turkey','埃及':'Egypt','埃塞俄比亚':'Ethiopia','塔吉克斯坦':'Tajikistan','塞内加尔':'Senegal','塞尔维亚':'Serbia','墨西哥':'Mexico','多米尼加':'Dominican Republic','奥地利':'Austria','委内瑞拉':'Venezuela','尼日利亚':'Nigeria','尼日尔':'Niger','尼泊尔':'Nepal','巴勒斯坦':'Palestine','巴基斯坦':'Pakistan','巴拉圭':'Paraguay','巴西':'Brazil','布基纳法索':'Burkina Faso','希腊':'Greece','德国':'Germany','意大利':'Italy','拉脱维亚':'Latvia','挪威':'Norway','捷克':'Czechia','摩洛哥':'Morocco','斯洛伐克':'Slovakia','斯洛文尼亚':'Slovenia','斯里兰卡':'Sri Lanka','新加坡':'Singapore','新西兰':'New Zealand','日本':'Japan','智利':'Chile','柬埔寨':'Cambodia','格鲁吉亚':'Georgia','比利时':'Belgium','毛里塔尼亚':'Mauritania','沙特阿拉伯':'Saudi Arabia','法国':'France','波兰':'Poland','波黑':'Bosnia and Herzegovina','泰国':'Thailand','海地':'Haiti','澳大利亚':'Australia','爱尔兰':'Ireland','爱沙尼亚':'Estonia','玻利维亚':'Bolivia','瑞典':'Sweden','瑞士':'Switzerland','科特迪瓦':'Ivory Coast','科索沃':'Kosovo','秘鲁':'Peru','突尼斯':'Tunisia','立陶宛':'Lithuania','约旦':'Jordan','缅甸':'Myanmar','罗马尼亚':'Romania','美国':'United States','芬兰':'Finland','苏丹':'Sudan','英国':'United Kingdom','荷兰':'Netherlands','莱索托':'Lesotho','菲律宾':'Philippines','葡萄牙':'Portugal','西班牙':'Spain','贝宁':'Benin','赞比亚':'Zambia','越南':'Vietnam','阿塞拜疆':'Azerbaijan','阿富汗':'Afghanistan','阿尔及利亚':'Algeria','阿根廷':'Argentina','韩国':'South Korea','马来西亚':'Malaysia','马里':'Mali','黎巴嫩':'Lebanon'};
+  const COUNTRY = {'中国':'China','中国台湾':'Taiwan, China','中国香港':'Hong Kong, China','丹麦':'Denmark','乌克兰':'Ukraine','乌兹别克斯坦':'Uzbekistan','乌拉圭':'Uruguay','乍得':'Chad','亚美尼亚':'Armenia','以色列':'Israel','伊拉克':'Iraq','伊朗':'Iran','俄罗斯':'Russia','保加利亚':'Bulgaria','克罗地亚':'Croatia','冰岛':'Iceland','几内亚':'Guinea','几内亚比绍':'Guinea-Bissau','刚果（金）':'DR Congo','加拿大':'Canada','匈牙利':'Hungary','北马其顿':'North Macedonia','南非':'South Africa','卢旺达':'Rwanda','印度':'India','印度尼西亚':'Indonesia','危地马拉':'Guatemala','叙利亚':'Syria','吉尔吉斯斯坦':'Kyrgyzstan','哈萨克斯坦':'Kazakhstan','哥伦比亚':'Colombia','哥斯达黎加':'Costa Rica','喀麦隆':'Cameroon','土耳其':'Turkey','埃及':'Egypt','埃塞俄比亚':'Ethiopia','塔吉克斯坦':'Tajikistan','塞内加尔':'Senegal','塞尔维亚':'Serbia','墨西哥':'Mexico','多米尼加':'Dominican Republic','奥地利':'Austria','委内瑞拉':'Venezuela','尼日利亚':'Nigeria','尼日尔':'Niger','尼泊尔':'Nepal','巴勒斯坦':'Palestine','巴基斯坦':'Pakistan','巴拉圭':'Paraguay','巴西':'Brazil','布基纳法索':'Burkina Faso','希腊':'Greece','德国':'Germany','意大利':'Italy','拉脱维亚':'Latvia','挪威':'Norway','捷克':'Czechia','摩洛哥':'Morocco','斯洛伐克':'Slovakia','斯洛文尼亚':'Slovenia','斯里兰卡':'Sri Lanka','新加坡':'Singapore','新西兰':'New Zealand','日本':'Japan','智利':'Chile','柬埔寨':'Cambodia','格鲁吉亚':'Georgia','比利时':'Belgium','毛里塔尼亚':'Mauritania','沙特阿拉伯':'Saudi Arabia','法国':'France','波兰':'Poland','波黑':'Bosnia and Herzegovina','泰国':'Thailand','海地':'Haiti','澳大利亚':'Australia','爱尔兰':'Ireland','爱沙尼亚':'Estonia','玻利维亚':'Bolivia','瑞典':'Sweden','瑞士':'Switzerland','科特迪瓦':'Ivory Coast','科索沃':'Kosovo','秘鲁':'Peru','突尼斯':'Tunisia','立陶宛':'Lithuania','约旦':'Jordan','缅甸':'Myanmar','罗马尼亚':'Romania','美国':'United States','芬兰':'Finland','苏丹':'Sudan','英国':'United Kingdom','荷兰':'Netherlands','莱索托':'Lesotho','菲律宾':'Philippines','葡萄牙':'Portugal','西班牙':'Spain','贝宁':'Benin','赞比亚':'Zambia','越南':'Vietnam','阿塞拜疆':'Azerbaijan','阿富汗':'Afghanistan','阿尔及利亚':'Algeria','阿根廷':'Argentina','韩国':'South Korea','马来西亚':'Malaysia','马里':'Mali','黎巴嫩':'Lebanon'};
   const CONTINENT = {'亚洲':'Asia','北美洲':'North America','南美洲':'South America','大洋洲':'Oceania','欧洲':'Europe','非洲':'Africa'};
   const TIER = {'核心':'Core','常客':'Regular','入选1部':'One film'};
   const S = {
     zh: {
       title: '手册好评导演查询', sub: '输入片名、导演名或豆瓣 / Letterboxd 链接，查看导演是否受到《电影手册》好评。',
+      tabBrowse: '浏览导演', bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
+      bfEra: d => `${d} 年代有入选`, sortN: '按入选部数', sortRecent: '按近十年入选', sortLast: '按最近入选年份', sortTop10: '按年度十佳次数', sortName: '按名字',
+      bfCount: n => `共 ${n} 位导演`, bfMore: n => `再显示 ${n} 位`, share: '复制分享链接', copied: '已复制链接',
+      sugDir: '导演', sugFilm: '影片',
       tabSearch: '查询', tabFest: '电影节', tabAbout: '说明', go: '查询', live: '名单里查不到时，联网查 Wikidata',
       placeholder: '每行一条，可以一次查多条，例如：\n花样年华\nHong Sang-soo\nAnatomie d\'une chute 2023\nhttps://movie.douban.com/subject/1291557/',
       loading: '正在加载数据…', hint: 'Ctrl/⌘ + Enter 也可以查询', loadFail: '数据加载失败：',
@@ -26,6 +30,10 @@
     },
     en: {
       title: 'Cahiers du cinéma Director Lookup', sub: 'Enter a film title, a director, or a Douban / Letterboxd link to see whether the director is favoured by Cahiers du cinéma.',
+      tabBrowse: 'Browse', bfText: 'Filter by name…', bfAllTier: 'All tiers', bfAllCont: 'All continents', bfAllCountry: 'All countries', bfAllEra: 'Any decade',
+      bfEra: d => `Selected in the ${d}s`, sortN: 'Most films selected', sortRecent: 'Most since 2016', sortLast: 'Most recently selected', sortTop10: 'Most annual top 10s', sortName: 'Name',
+      bfCount: n => `${n} directors`, bfMore: n => `Show ${n} more`, share: 'Copy share link', copied: 'Link copied',
+      sugDir: 'Director', sugFilm: 'Film',
       tabSearch: 'Search', tabFest: 'Festivals', tabAbout: 'About', go: 'Search', live: 'Look up Wikidata when not on the list',
       placeholder: 'One per line, several at once, e.g.:\nIn the Mood for Love\nHong Sang-soo\nAnatomie d\'une chute 2023\nhttps://letterboxd.com/film/past-lives/',
       loading: 'Loading data…', hint: 'Ctrl/⌘ + Enter also searches', loadFail: 'Could not load data: ',
@@ -53,6 +61,7 @@
     t(k, ...a) { const v = S[lang][k]; return typeof v === 'function' ? v(...a) : v; },
     country: c => lang === 'en' ? (COUNTRY[c] || c) : c,
     continent: c => lang === 'en' ? (CONTINENT[c] || c) : c,
+    tier: c => lang === 'en' ? (TIER[c] || c) : c,
     // primary + secondary display names for a director
     dname: d => lang === 'en' ? [d.en || d.name, d.en ? d.name : ''] : [d.name, d.en && d.en !== d.name ? d.en : ''],
     // film title display
