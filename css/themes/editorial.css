@@ -18,3 +18,9 @@ button.primary{background:var(--fg);color:var(--bg);border-radius:0;letter-spaci
 .stats,.muted,.src{font-family:-apple-system,"PingFang SC",sans-serif}
 .lang{border-radius:0;border-color:var(--fg)}
 footer{text-align:center;border-top:3px double var(--fg);margin-top:40px}
+.sub{text-wrap:balance}
+.fest-item{border-radius:0;background:transparent;border-color:var(--fg)}
+.fest-item.active{background:var(--fg);color:var(--bg)}
+h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:4px}
+details summary{font-family:-apple-system,"PingFang SC",sans-serif}
+@media (max-width:640px){h1{font-size:32px}header{padding-top:52px}}
