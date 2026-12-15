@@ -136,7 +136,7 @@
   $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
   applyStatic();
   $('#status').textContent = t('loading');
-  fetch('data/lookup.json').then(r => r.json()).then(data => {
+  fetch('data/lookup.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
     ix = M.buildIndex(data); applyStatic();
     const h = new URLSearchParams(location.hash.slice(1)).get('q');
     if (h) { $('#q').value = h; run(); }
