@@ -1,0 +1,19 @@
+/* C · 资料卡片：档案馆索引卡、等宽字标签、墨蓝 */
+:root{--bg:#e9ebe6;--fg:#1b2430;--muted:#5d6672;--line:#c3c8c0;--card:#fffef9;--core:#1f3a8a;--reg:#5b6f9e;--one:#8a96ad;--none:#b5b9b3;--accent:#1f3a8a}
+body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px}
+header{background:var(--fg);color:#e9ebe6;border:0;padding:30px 0 0}
+header .sub{color:#aab3bf}
+h1{font-family:"SF Mono","Menlo","Noto Sans Mono CJK SC",monospace;font-size:28px;letter-spacing:.02em}
+h1::before{content:"[ ";color:#7f9cf5}h1::after{content:" ]";color:#7f9cf5}
+.tab{color:#aab3bf;font-family:"SF Mono",Menlo,monospace;font-size:13px}
+.tab.active{color:#fff;border-color:#7f9cf5}
+.lang{color:#e9ebe6;border-color:#55606e;font-family:"SF Mono",Menlo,monospace}
+textarea{font-family:"SF Mono",Menlo,monospace;border:1px solid var(--fg);border-radius:2px;background:var(--card)}
+button.primary{background:var(--accent);border-radius:2px;font-family:"SF Mono",Menlo,monospace}
+.q{font-family:"SF Mono",Menlo,monospace;font-size:12px;border-top:1px dashed var(--muted)}
+.card{border:1px solid #b9bdb4;border-top:6px solid var(--accent);border-radius:2px;box-shadow:2px 2px 0 #c9cdc4;position:relative}
+.card::after{content:"";position:absolute;right:14px;top:12px;width:10px;height:10px;border-radius:50%;border:1px solid #b9bdb4}
+.badge{border-radius:2px;font-family:"SF Mono",Menlo,monospace;font-size:11px;text-transform:uppercase}
+.stats{font-family:"SF Mono",Menlo,monospace;font-size:12px}
+.tag{font-family:"SF Mono",Menlo,monospace;border-radius:0}
+footer{font-family:"SF Mono",Menlo,monospace}
