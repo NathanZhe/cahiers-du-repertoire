@@ -7,6 +7,10 @@ t2s = OpenCC('t2s').convert
 raw_p, wd_p, dm_p, bn_p, out_p = sys.argv[1:6]
 raw = json.load(open(raw_p)); wd = json.load(open(wd_p)); dm = json.load(open(dm_p)); bn = json.load(open(bn_p))
 qmap = {**{k: (q, 'film') for k, q in dm.items()}, **{k: (q, 'name') for k, q in bn['unique'].items()}}
+db_res = json.load(open('build/douban_result.json')) if os.path.exists('build/douban_result.json') else {}
+for name, r in db_res.items():
+    if r['status'] in ('verified', 'new_qid', 'qid_corrected'): qmap[name] = (r['qid'], 'douban')
+    elif r['status'] == 'qid_unconfirmed': qmap.pop(name, None)
 missing = sorted({q for q, _ in qmap.values() if q not in wd['people']})
 for i in range(0, len(missing), 300):
     vals = ' '.join(f'wd:{x}' for x in missing[i:i+300])
@@ -29,7 +33,9 @@ for d in raw['directors']:
     p = wd['people'].get(q, {}) if q else {}
     L = p.get('labels', {})
     en = L.get('en') or L.get('mul') or L.get('fr') or ''
-    names = {d['name']}
+    dbr = db_res.get(d['name'], {})
+    if dbr.get('en') and not q: en = dbr['en']
+    names = {d['name']} | ({dbr['en']} if dbr.get('en') else set())
     if q:
         names |= set(L.values()) | set(p.get('alias', [])) | set(p.get('native', []))
         names |= {t2s(x) for x in names}
