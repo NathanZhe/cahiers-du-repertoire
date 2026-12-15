@@ -1,0 +1,1433 @@
+{
+ "name": "圣丹斯电影节 2027",
+ "url": "https://festival.sundance.org/program/films/",
+ "updated": "2026-12-15",
+ "films": [
+  {
+   "title": "20/20",
+   "orig": "",
+   "director": "Michael O’Shea",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Full Moon",
+   "orig": "",
+   "director": "Adinah Dancyger",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "The Alchemy of Being Okay",
+   "orig": "",
+   "director": "Sarah Mokh",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Here for the Weekend",
+   "orig": "",
+   "director": "Jane Casey Modderno",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Braided",
+   "orig": "",
+   "director": "Raisa Bonnet Ocasio",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "The Incredible Heist of Hallelujah Jones",
+   "orig": "",
+   "director": "Victor Gabriel",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Little One",
+   "orig": "",
+   "director": "Alex Kavutskiy",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Transcendent",
+   "orig": "",
+   "director": "Jeremy Redleaf",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Relative",
+   "orig": "",
+   "director": "Lizzy Born",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Triumph of the Will",
+   "orig": "",
+   "director": "Gabriel Nussbaum",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Thirstygirl",
+   "orig": "",
+   "director": "Alexandra Qin",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Verano",
+   "orig": "",
+   "director": "Leo Aguirre",
+   "section": "U.S. Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Animal Mother",
+   "orig": "",
+   "director": "Jessica Kingdon",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Consensus",
+   "orig": "",
+   "director": "Alexandra Forbes Kerry, Jeff Reichert",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "A Bird With A Knife",
+   "orig": "",
+   "director": "Winslow Crane-Murdoch, Cecilia Brown",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "The Ghost Candidate",
+   "orig": "",
+   "director": "Kelly Duane de la Vega",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Bury Me Standing",
+   "orig": "",
+   "director": "Mishka Brown",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Ground Game: The Election of Zohran Mamdani",
+   "orig": "",
+   "director": "Julia Bacha",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Metropolis",
+   "orig": "",
+   "director": "Anupama Srinivasan, Anirban Dutta",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "View From the Floor",
+   "orig": "",
+   "director": "Megan Griffiths, Mindie Lind",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Poster Child",
+   "orig": "",
+   "director": "Patrick James Lynch, Ryan Gielen",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "We Keep Us Safe",
+   "orig": "",
+   "director": "Tasha Van Zandt, Sebastian Zeck",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Time For Teletubbies",
+   "orig": "",
+   "director": "Jeremy Simmons",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "With Woman",
+   "orig": "",
+   "director": "Mia Harvey",
+   "section": "U.S. Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "The Arrival",
+   "orig": "",
+   "director": "Bijan Sheibani",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Immaculate Conception",
+   "orig": "",
+   "director": "Ali Jaberansari",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Daughter of Eden",
+   "orig": "",
+   "director": "Fateme Ahmadi",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "It’s All Going Very Well…",
+   "orig": "",
+   "director": "Tilda Cobham-Hervey",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Girl Beast (Pigedyr)",
+   "orig": "",
+   "director": "Selma Sunniva",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "The Mechanism",
+   "orig": "",
+   "director": "Maidar Jalair",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Memorial",
+   "orig": "",
+   "director": "Sergi Pérez",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Sitora",
+   "orig": "",
+   "director": "Diffan Sina Norman",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Rubberneck",
+   "orig": "",
+   "director": "Maziyar Khatam",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Something Precious",
+   "orig": "",
+   "director": "Margaux Elouagari",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Serra",
+   "orig": "",
+   "director": "Aulona Selmani",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Violence Violence",
+   "orig": "",
+   "director": "Antonia Campbell-Hughes",
+   "section": "World Cinema Dramatic Competition",
+   "d": []
+  },
+  {
+   "title": "Anatomy of Indifference",
+   "orig": "",
+   "director": "Ilinca Calugareanu",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Dawn of the Post Plantation",
+   "orig": "",
+   "director": "Renzo Martens, Ced’art Tamasala",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Because The Night",
+   "orig": "",
+   "director": "Valérie Osouf",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "God of the In-Between",
+   "orig": "",
+   "director": "Archana Atul Phadke",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Blue Sweater With A Yellow Hole",
+   "orig": "",
+   "director": "Tetiana Khodakivska",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Home Movie",
+   "orig": "",
+   "director": "Anu Czerwiński",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "I Want to Kill My Grandfather",
+   "orig": "",
+   "director": "Lilyana Torres",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "The Storyteller",
+   "orig": "",
+   "director": "Bisan Owda",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Sanctuary",
+   "orig": "",
+   "director": "Kathleen Harris",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "This Little Time We Have",
+   "orig": "",
+   "director": "Diogo Barroso",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Sidelines",
+   "orig": "",
+   "director": "Erin Sayder, Rita Baghdadi",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "We Are Birds",
+   "orig": "",
+   "director": "Simon Tucker",
+   "section": "World Cinema Documentary Competition",
+   "d": []
+  },
+  {
+   "title": "Animal",
+   "orig": "",
+   "director": "Milada Těšitelová",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "Isle of Caprice",
+   "orig": "",
+   "director": "Courtney Bush, Will Carington, Jake Goicoechea",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "DED",
+   "orig": "",
+   "director": "Carlos López Estrada",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "Margarethe No Quiere Que La Vean Bailar (Margarethe Doesn’t Want to Be Seen Dancing)",
+   "orig": "",
+   "director": "Gabriel Herrera",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "Gigante",
+   "orig": "",
+   "director": "Canela Reyes, Sebastián Pinzón",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "Peaches",
+   "orig": "",
+   "director": "Jenny Suen",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "UNKNOWNIA",
+   "orig": "",
+   "director": "Dash Shaw",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "Vestibule",
+   "orig": "",
+   "director": "Riley Hooper",
+   "section": "NEXT",
+   "d": []
+  },
+  {
+   "title": "American Volcano: Eruption at Mount St. Helens",
+   "orig": "",
+   "director": "Pedro Kos",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Billy Strings: Light the Way",
+   "orig": "",
+   "director": "Judd Apatow, Chris Wilcha",
+   "section": "Premieres",
+   "d": [
+    286
+   ]
+  },
+  {
+   "title": "The Animated Mind of Oliver Sacks",
+   "orig": "",
+   "director": "Dempsey Rice",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "The Chaperones",
+   "orig": "",
+   "director": "India Donaldson",
+   "section": "Premieres",
+   "d": [
+    1311
+   ]
+  },
+  {
+   "title": "Bill Moyers: A Story Worth Telling",
+   "orig": "",
+   "director": "Kathleen Hughes, Tom Casciato",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Dear Kevin Bacon",
+   "orig": "",
+   "director": "Payman Benz",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Dennis",
+   "orig": "",
+   "director": "Emily Mortimer",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Kate Might Die",
+   "orig": "",
+   "director": "Mercedes Bryce Morgan",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "The Empire of Ebony",
+   "orig": "",
+   "director": "Lisa Cortés",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "KELLY",
+   "orig": "",
+   "director": "Al Hicks",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "FENTANYL, INC.",
+   "orig": "",
+   "director": "Bryan Fogel",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "A Man’s World - The Heidi Fleiss Story",
+   "orig": "",
+   "director": "Andrew Renzi",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Master Thief",
+   "orig": "",
+   "director": "Paul Solet",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Octet",
+   "orig": "",
+   "director": "Lin-Manuel Miranda",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "The Muff-Diving Palace of Wonder",
+   "orig": "",
+   "director": "Madeleine Olnek",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Our Julie",
+   "orig": "",
+   "director": "R.J. Cutler",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "No Way Out",
+   "orig": "",
+   "director": "James Marsh",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Perfect Circle (this is not an R.E.M. documentary)",
+   "orig": "",
+   "director": "Lance Bangs",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "The Puma",
+   "orig": "",
+   "director": "Marcela Said",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Scorn",
+   "orig": "",
+   "director": "Sarah-Violet Bliss",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Rubber Hut",
+   "orig": "",
+   "director": "Hanna Gray Organschi",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Shiver",
+   "orig": "",
+   "director": "Robert Connolly",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Samo Lives",
+   "orig": "",
+   "director": "Julius Onah",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Trust the Man",
+   "orig": "",
+   "director": "Will Graham",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Turpentine",
+   "orig": "",
+   "director": "Craig Zobel",
+   "section": "Premieres",
+   "d": [
+    2240
+   ]
+  },
+  {
+   "title": "Winnie and Nelson: Portrait of a Political Marriage",
+   "orig": "",
+   "director": "Dawn Porter",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Walk of Life",
+   "orig": "",
+   "director": "Werner Herzog",
+   "section": "Premieres",
+   "d": [
+    109
+   ]
+  },
+  {
+   "title": "The World is Split in Two",
+   "orig": "",
+   "director": "Benji Bergmann, Jono Bergmann",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "WHEN THE WALLS CAME DOWN",
+   "orig": "",
+   "director": "Nicholas de Taranto, Danielle Peck",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "The Worst",
+   "orig": "",
+   "director": "Simon Woods",
+   "section": "Premieres",
+   "d": []
+  },
+  {
+   "title": "Bloodsuckers",
+   "orig": "",
+   "director": "Elin Grönblom",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "DEATHMATCH",
+   "orig": "",
+   "director": "Danny Philippou, Michael Philippou",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "Brides",
+   "orig": "",
+   "director": "Chloe Okuno",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "The Land of Nod",
+   "orig": "",
+   "director": "Kyle Edward Ball",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "Crashout",
+   "orig": "",
+   "director": "Nick Annas",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "The Lonely Woman",
+   "orig": "",
+   "director": "Boy Harsher",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "Perfect Girl",
+   "orig": "",
+   "director": "Hong Won-Ki",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "Salsa Sangre",
+   "orig": "",
+   "director": "Nathan Castiel",
+   "section": "Midnight",
+   "d": []
+  },
+  {
+   "title": "Calvin Klein: Inside Out",
+   "orig": "",
+   "director": "Andrew Rossi",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "If They Caught You",
+   "orig": "",
+   "director": "Ophelia Harutyunyan",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "The Favoured",
+   "orig": "",
+   "director": "Ísold Uggadóttir",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "Up to No Good",
+   "orig": "",
+   "director": "Lee Haven Jones",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "I Love LA Season 2",
+   "orig": "",
+   "director": "Rachel Sennott",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "Age of Consent",
+   "orig": "",
+   "director": "Andrew Norman Wilson, Ivy Wolk",
+   "section": "Episodic Pilot Showcase",
+   "d": []
+  },
+  {
+   "title": "Good Daughter",
+   "orig": "",
+   "director": "Vanessa Leigh",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "bags",
+   "orig": "",
+   "director": "Charlie Besso",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "Belly Button",
+   "orig": "",
+   "director": "Abbi Jacobson",
+   "section": "Episodic",
+   "d": []
+  },
+  {
+   "title": "Diamond",
+   "orig": "",
+   "director": "Andy Garcia",
+   "section": "Spotlight",
+   "d": []
+  },
+  {
+   "title": "Queer Edward II",
+   "orig": "",
+   "director": "Theo Rollason",
+   "section": "Spotlight",
+   "d": []
+  },
+  {
+   "title": "Everytime",
+   "orig": "",
+   "director": "Sandra Wollner",
+   "section": "Spotlight",
+   "d": [
+    1475
+   ]
+  },
+  {
+   "title": "Woman Unknown",
+   "orig": "",
+   "director": "May el-Toukhy",
+   "section": "Spotlight",
+   "d": []
+  },
+  {
+   "title": "House of the Wind",
+   "orig": "",
+   "director": "Auguste Bernard Kouemo Yanghu",
+   "section": "Spotlight",
+   "d": []
+  },
+  {
+   "title": "70UP",
+   "orig": "",
+   "director": "Asif Kapadia",
+   "section": "Special Screenings",
+   "d": [
+    1682
+   ]
+  },
+  {
+   "title": "Caustics",
+   "orig": "",
+   "director": "Tyson Houseman",
+   "section": "Special Screenings",
+   "d": []
+  },
+  {
+   "title": "None of This Matters",
+   "orig": "",
+   "director": "Shaina Feinberg",
+   "section": "Special Screenings",
+   "d": []
+  },
+  {
+   "title": "A Spark of Creativity",
+   "orig": "",
+   "director": "Chiké Okonkwo, Chris Advansun",
+   "section": "Special Screenings",
+   "d": []
+  },
+  {
+   "title": "Halima",
+   "orig": "",
+   "director": "Naima Mohamud",
+   "section": "Family Matinee",
+   "d": []
+  },
+  {
+   "title": "The Neverending Pillow Fort",
+   "orig": "",
+   "director": "Allison Brownmoore",
+   "section": "Family Matinee",
+   "d": []
+  },
+  {
+   "title": "Ancestral Intelligence Network: Echolocation",
+   "orig": "",
+   "director": "Jazsalyn",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Bar None",
+   "orig": "",
+   "director": "Elena Rosa",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Artou",
+   "orig": "",
+   "director": "Abderrahmane Sissako",
+   "section": "New Frontier",
+   "d": [
+    618
+   ]
+  },
+  {
+   "title": "BODY IN PLURAL (Telo u množini)",
+   "orig": "",
+   "director": "Marta Popivoda",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Assemblage",
+   "orig": "",
+   "director": "Lance Weiler, Shar Simpson, Nick Fortugno, Josh Corn",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Dust and the Great Divide",
+   "orig": "",
+   "director": "Jonathan Cohrs",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Escape the Internet",
+   "orig": "",
+   "director": "Lucas Rizzotto",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Out of the Ashes",
+   "orig": "",
+   "director": "Rory Mitchell, Nonny de la Peña",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "The Impulse Engine",
+   "orig": "",
+   "director": "May Abdalla, Barry Gene Murphy",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "The Pigeon Ring",
+   "orig": "",
+   "director": "Yuqi Zhang, Shixin Tao",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "An Injury to All",
+   "orig": "",
+   "director": "Travis Wilkerson",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Seven Grams",
+   "orig": "",
+   "director": "Karim Ben Khelifa",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Trees - In Six Parts",
+   "orig": "",
+   "director": "Sam Green",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Voooooo---Peeeeee---",
+   "orig": "",
+   "director": "Hyeunjoo Woo, Jiyun Park",
+   "section": "New Frontier",
+   "d": []
+  },
+  {
+   "title": "Better Luck Tomorrow",
+   "orig": "",
+   "director": "Justin Lin",
+   "section": "Legacy",
+   "d": []
+  },
+  {
+   "title": "Memento",
+   "orig": "",
+   "director": "Christopher Nolan",
+   "section": "Legacy",
+   "d": [
+    132
+   ]
+  },
+  {
+   "title": "Dogtown and Z-Boys",
+   "orig": "",
+   "director": "Stacy Peralta",
+   "section": "Legacy",
+   "d": []
+  },
+  {
+   "title": "Nitrate Kisses",
+   "orig": "",
+   "director": "Barbara Hammer",
+   "section": "Legacy",
+   "d": []
+  },
+  {
+   "title": "Fool’s Fire",
+   "orig": "",
+   "director": "Julie Taymor",
+   "section": "Legacy",
+   "d": []
+  },
+  {
+   "title": "Real Women Have Curves",
+   "orig": "",
+   "director": "Patricia Cardoso",
+   "section": "Legacy",
+   "d": []
+  },
+  {
+   "title": "Swoon",
+   "orig": "",
+   "director": "Tom Kalin",
+   "section": "Legacy",
+   "d": []
+  },
+  {
+   "title": "Y tu mamá también",
+   "orig": "",
+   "director": "Alfonso Cuarón",
+   "section": "Legacy",
+   "d": [
+    1027
+   ]
+  },
+  {
+   "title": "God Loves a Terrier",
+   "orig": "",
+   "director": "Robert Arnett",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "Wild Bird",
+   "orig": "",
+   "director": "Andrew Haigh",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "The Animals",
+   "orig": "",
+   "director": "Calvin Demba",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "States",
+   "orig": "",
+   "director": "Katarzyna Kijek, Przemysław Adamski",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "The Proposal",
+   "orig": "",
+   "director": "Wenceslao Arias, Santiago Tróccoli",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "Unidentified Objects",
+   "orig": "",
+   "director": "Alexandra Stergiou",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "The Wound",
+   "orig": "",
+   "director": "Josie Totah",
+   "section": "Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "Trimmed",
+   "orig": "",
+   "director": "Matty Peacock",
+   "section": "Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Aftertouch",
+   "orig": "",
+   "director": "Levi Verspeek",
+   "section": "Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Brace Yourself",
+   "orig": "",
+   "director": "Chloe Sarbib",
+   "section": "Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Lemongrass",
+   "orig": "",
+   "director": "David Woon",
+   "section": "Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Superfake",
+   "orig": "",
+   "director": "River Gallo",
+   "section": "Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Erresir’",
+   "orig": "",
+   "director": "Aulona Lupa",
+   "section": "Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Donuts",
+   "orig": "",
+   "director": "Shaandiin Tome",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "Book Talk",
+   "orig": "",
+   "director": "Grace Sunny Sun",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "How to Hold Animals",
+   "orig": "",
+   "director": "Paisley Valentine Walsh",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "And If Thuy Didn’t Exist",
+   "orig": "",
+   "director": "Carlo Francisco Manatad",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "Stephanie",
+   "orig": "",
+   "director": "Kob, Taylor Ortega",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "Prospect and Refuge",
+   "orig": "",
+   "director": "Evan Briggs",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "The Chair",
+   "orig": "",
+   "director": "Chloé Aktaş",
+   "section": "Short Film Program 3",
+   "d": []
+  },
+  {
+   "title": "Apple Pie",
+   "orig": "",
+   "director": "Sara Crow",
+   "section": "Short Film Program 4",
+   "d": []
+  },
+  {
+   "title": "Till The Milk Runs Dry",
+   "orig": "",
+   "director": "Kalainithan Kalaichelvan",
+   "section": "Short Film Program 4",
+   "d": []
+  },
+  {
+   "title": "Sundial",
+   "orig": "",
+   "director": "Atheel Elmalik",
+   "section": "Short Film Program 4",
+   "d": []
+  },
+  {
+   "title": "The Performer",
+   "orig": "",
+   "director": "Máté Boegi",
+   "section": "Short Film Program 4",
+   "d": []
+  },
+  {
+   "title": "Jimmy’s Custom Coffin",
+   "orig": "",
+   "director": "James P. Gannon",
+   "section": "Short Film Program 4",
+   "d": []
+  },
+  {
+   "title": "Untitled Woman",
+   "orig": "",
+   "director": "Camille Summers-Valli",
+   "section": "Short Film Program 4",
+   "d": []
+  },
+  {
+   "title": "Angels",
+   "orig": "",
+   "director": "Sam Mandich",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "Ephemeral River",
+   "orig": "",
+   "director": "Bentley Brown, Tahir Ben Mahamat Zene",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "Man Made Lake",
+   "orig": "",
+   "director": "Annie Ning",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "A Tenderness",
+   "orig": "",
+   "director": "Sabrine Khoury",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "How to be a Slut Without Dying",
+   "orig": "",
+   "director": "Daisy Friedman",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "Jed Ain’t Dead",
+   "orig": "",
+   "director": "Anthon Chase Johnson",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "Elderwood",
+   "orig": "",
+   "director": "Luke Gardiner",
+   "section": "Short Film Program 5",
+   "d": []
+  },
+  {
+   "title": "PLEASE",
+   "orig": "",
+   "director": "Anna Mantzaris",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Uka-uka",
+   "orig": "",
+   "director": "Henri Veermäe",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Intellectual Power",
+   "orig": "",
+   "director": "Carl Jones",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "The Ineffable Hum",
+   "orig": "",
+   "director": "John Christopher Kelley",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Andrew Ganvickton",
+   "orig": "",
+   "director": "Joseph Pelling",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "La veritat et rebutja, Cornelius",
+   "orig": "",
+   "director": "Marc Torices, Khris Cembe",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Adgwa-Ata",
+   "orig": "",
+   "director": "Zsuzsanna Kreif",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Invisible Harvests",
+   "orig": "",
+   "director": "Stephanie Dudley",
+   "section": "Animated Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Miner",
+   "orig": "",
+   "director": "Edgar Dubrovskiy",
+   "section": "Documentary Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "A Month in Minnesota",
+   "orig": "",
+   "director": "Annie Sundberg",
+   "section": "Documentary Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "The Battle of Chiaraje",
+   "orig": "",
+   "director": "Alex Fischman Cárdenas",
+   "section": "Documentary Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "Florence from Ohio",
+   "orig": "",
+   "director": "Stevie Wang",
+   "section": "Documentary Short Film Program 1",
+   "d": []
+  },
+  {
+   "title": "New Trees",
+   "orig": "",
+   "director": "Brian Imakura Guthmann",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "And Counting",
+   "orig": "",
+   "director": "Arielle C. Knight",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "The Death and Life of Martha Roth",
+   "orig": "",
+   "director": "David Roth, Jennifer Roth",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "The Boys Who Never Saw The Snow",
+   "orig": "",
+   "director": "Adam Rayan",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "The Kid in the Green Tights",
+   "orig": "",
+   "director": "Theodore Collatos",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Anonymous Confidant",
+   "orig": "",
+   "director": "Candice Vallantin",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Loud",
+   "orig": "",
+   "director": "Balder Ljunggren, Joel Viksten Abrahamsson",
+   "section": "Documentary Short Film Program 2",
+   "d": []
+  },
+  {
+   "title": "Lookalike",
+   "orig": "",
+   "director": "Amber Steigelfest",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Fingerbang",
+   "orig": "",
+   "director": "Yeonwoo Kim",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Blueberry",
+   "orig": "",
+   "director": "J Wang",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Forerunner",
+   "orig": "",
+   "director": "Jared Lank",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Black Egg",
+   "orig": "",
+   "director": "Gus Reed",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Dog House",
+   "orig": "",
+   "director": "Brian Niles",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Bagman",
+   "orig": "",
+   "director": "Connor Gaston, Vaughn Gaston",
+   "section": "Midnight Short Film Program",
+   "d": []
+  },
+  {
+   "title": "i wonder shall i fly",
+   "orig": "",
+   "director": "Harlan Banks",
+   "section": "New Frontier Short Film Program",
+   "d": []
+  },
+  {
+   "title": "The Chinese Lady",
+   "orig": "",
+   "director": "Yuge Zhou",
+   "section": "New Frontier Short Film Program",
+   "d": []
+  },
+  {
+   "title": "They Began to Speak",
+   "orig": "",
+   "director": "Caroline Monnet",
+   "section": "New Frontier Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Ãsheghetam",
+   "orig": "",
+   "director": "Filmsaaz",
+   "section": "New Frontier Short Film Program",
+   "d": []
+  },
+  {
+   "title": "Celestial Attraction",
+   "orig": "",
+   "director": "Agathe Simon",
+   "section": "New Frontier Short Film Program",
+   "d": []
+  },
+  {
+   "title": "I Fear I Dissolve My Voice",
+   "orig": "",
+   "director": "Sky Hopinka",
+   "section": "New Frontier Short Film Program",
+   "d": []
+  }
+ ],
+ "name_en": "Sundance Film Festival 2027"
+}

@@ -21,7 +21,7 @@ for (const r of rows) {
   const g = k => (col(k) >= 0 ? r[col(k)] || '' : '').trim();
   const dirs = g('director').split(/\s*(?:\/|,|，|、| and | & )\s*/).filter(Boolean);
   const d = [];
-  for (const n of dirs) { const i = M.directorByName(ix, n); if (i != null) { d.push(i); const D = ix.data.directors[i]; if (M.norm(n) !== M.norm(D.name) && M.norm(n) !== M.norm(D.en)) unsure.push(`${n} → ${D.name} / ${D.en}`); } }
+  for (const n of dirs) { const i = M.directorByName(ix, n); if (i != null) { const D = ix.data.directors[i]; if (M.norm(n) !== M.norm(D.name) && M.norm(n) !== M.norm(D.en) && !(D.alt || []).some(a => M.norm(a) === M.norm(n))) unsure.push(`${n} → ${D.name} / ${D.en}（未采用，确认后手动加）`); else d.push(i); } }
   films.push({ title: g('title'), orig: g('orig'), director: g('director'), section: g('section'), d });
 }
 const dir = path.join(root, 'data/festivals'); fs.mkdirSync(dir, { recursive: true });
