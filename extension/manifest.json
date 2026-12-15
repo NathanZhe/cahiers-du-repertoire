@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "手册名录 · Cahiers du Répertoire",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "在豆瓣电影和 Letterboxd 的影片页面上，标出导演是否受到《电影手册》好评。非官方工具。",
   "permissions": [
     "storage"

@@ -1,7 +1,7 @@
 importScripts('match.js');
 const M = self.CahiersMatch;
-const REMOTE = 'https://nathanzhe.github.io/cahiers-directors/data/lookup.json';
-const SITE = 'https://nathanzhe.github.io/cahiers-directors/';
+const REMOTE = 'https://nathanzhe.github.io/cahiers-du-repertoire/data/lookup.json';
+const SITE = 'https://nathanzhe.github.io/cahiers-du-repertoire/';
 const DAY = 24 * 3600 * 1000;
 let ixPromise = null;
 

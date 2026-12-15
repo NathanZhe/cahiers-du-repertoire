@@ -4,7 +4,7 @@
 
 查询一部电影的导演是否受到《电影手册》（Cahiers du cinéma）好评。
 
-- 网页：https://nathanzhe.github.io/cahiers-directors/
+- 网页：https://nathanzhe.github.io/cahiers-du-repertoire/
 - Chrome 插件：`extension/` 文件夹，在豆瓣电影和 Letterboxd 影片页的导演名旁边加标签。
 
 ## 安装插件（自用）
