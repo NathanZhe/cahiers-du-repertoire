@@ -4,5 +4,11 @@
   "name": "圣丹斯电影节 2027",
   "file": "sundance-2027.json",
   "name_en": "Sundance Film Festival 2027"
+ },
+ {
+  "id": "slamdance-2027",
+  "name": "Slamdance 电影节 2027",
+  "file": "slamdance-2027.json",
+  "name_en": "Slamdance Film Festival 2027"
  }
 ]
