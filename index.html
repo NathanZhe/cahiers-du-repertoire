@@ -66,16 +66,17 @@
             <textarea id="q" aria-label="查询 / Search" rows="1" autocomplete="off" spellcheck="false"></textarea>
             <div id="sugg" class="sugg" hidden></div>
           </div>
-          <button id="batchToggle">
-            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M1 3h2m3 0h11M1 9h2m3 0h11M1 15h2m3 0h11" /></svg
-            ><span data-zh="批量查询" data-en="Batch search">批量查询</span></button
-          ><button id="go" class="primary" data-i18n="go">查询</button>
+          <button id="go" class="primary" data-i18n="go">查询</button>
         </div>
 
         <div class="row">
           <label class="chk"><input type="checkbox" id="live" /> <span data-i18n="live"></span></label>
           <span role="status" id="status" class="muted"></span>
+          <button id="batchToggle">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 3h2m3 0h11M1 9h2m3 0h11M1 15h2m3 0h11" /></svg
+            ><span data-zh="批量查询" data-en="Batch search">批量查询</span></button>
+
           <button id="share" hidden></button>
         </div>
         <div id="batchBox" hidden>

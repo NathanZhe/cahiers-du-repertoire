@@ -1723,7 +1723,7 @@ body:not(.cover) header:after {
   }
 }
 
-.cover #tab-search.typing:not(.multi) .row {
+.cover #tab-search:not(.multi) .row {
   display: flex;
   margin-top: -12px;
 }
@@ -1932,10 +1932,11 @@ body:not(.cover) header:after {
     background: center/contain no-repeat
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath d='M2 13H30M19 2L30 13L19 24' fill='none' stroke='%23ffd420' stroke-width='2.4'/%3E%3C/svg%3E");
   }
-  .cover #tab-search.typing:not(.multi) .row {
+  .cover #tab-search:not(.multi) .row {
     position: absolute;
     top: calc(438 * var(--u));
     left: calc(52 * var(--u));
+    width: calc(555 * var(--u));
     margin: 0;
   }
   .cover .sugg {
@@ -3294,3 +3295,17 @@ html[lang=en] .cover .mast .intro { letter-spacing:.035em; text-wrap:balance; }
   .cover #caption { max-width: calc(100% - 24px); }
   .cover #featureTitle .ft-meta { font-size: 0.9em; }
 }
+
+/* 批量查询从搜索框里移出来，放到下面一行右侧，避免误点（Claude 12-16） */
+#tab-search .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#tab-search .row #batchToggle,
+body.cover #tab-search .row #batchToggle {
+  position: static; margin-left: auto; height: auto; min-height: 0; width: auto;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 14px; border: 1.5px solid currentColor !important; border-radius: 999px;
+  background: transparent; color: inherit; font-size: 14px; font-weight: 600; line-height: 1.2;
+  white-space: nowrap; transform: none; min-width: 0 !important; flex: none; justify-content: center;
+}
+#tab-search .row #batchToggle svg { width: 14px; height: 14px; flex: none; }
+#tab-search .row #batchToggle:hover { background: rgb(0 0 0 / 8%); text-decoration: none; }
+#tab-search .row #share { margin-left: 0; }
