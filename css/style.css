@@ -2362,6 +2362,7 @@ select:focus-visible {
 :where(html[data-theme="dark"]) .cover #batchBox .primary {
   color: var(--y);
 }
+:where(html[data-theme="dark"]) body:not(.cover) #go,
 :where(html[data-theme="dark"]) body:not(.cover) #batchBox .primary,
 :where(html[data-theme="dark"]) .fest-item.active {
   color: #151510;
@@ -2519,4 +2520,101 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
   .film-by .avatar { width: 46px; height: 46px; }
   .more-films { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
   .film-links a:not(.credit) { padding: 5px 11px; }
+}
+
+/* Shared detail actions and director filmography */
+#copy-detail {
+  position: absolute;
+  top: 22px;
+  right: clamp(70px, calc(5vw + 48px), 112px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+.film-sheet .crumb { margin-right: 148px; }
+.portrait {
+  display: grid;
+  grid-template-columns: clamp(130px, 16vw, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 4.3%;
+}
+.portrait .avatar {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  grid-row: span 2;
+  font: bold clamp(40px, 5vw, 64px) var(--serif);
+}
+.bio, .director-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: var(--muted);
+}
+.bio { margin-top: 12px; }
+.bio .badge { margin: 0; }
+.director-stats {
+  grid-column: 2;
+  font-size: 14px;
+  align-self: start;
+}
+.director-stats b { color: var(--fg); font: bold 1.35em Georgia, serif; }
+.film-wall {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 26px 16px;
+}
+.rank-label {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+}
+.rank-label span {
+  font: bold 12px/1.4 -apple-system, sans-serif;
+  background: var(--y);
+  color: #151510;
+  padding: 3px 8px;
+}
+@media (max-width: 940px) {
+  .film-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) {
+  .query { position: relative; }
+  .cover .query #go { min-width: 40px; }
+  .query .qwrap { position: static; }
+  .query #sugg {
+    inset: calc(100% + 5px) 0 auto;
+    margin: 0;
+    max-height: min(38dvh, 300px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+  .query #sugg .k { flex: none; }
+  .brow > div { min-width: 0; overflow-wrap: anywhere; }
+  .brow .meta { flex-shrink: 0; max-width: 34%; }
+}
+@media (max-width: 700px) {
+  #copy-detail { top: 13px; right: 58px; font-size: 12px; }
+  .film-sheet .crumb { margin-right: 125px; }
+  .portrait { grid-template-columns: 76px minmax(0,1fr); gap: 14px; }
+  .portrait .avatar { grid-row: auto; align-self: start; }
+  .portrait h2 { font-size: 25px; }
+  .bio { gap: 4px 9px; font-size: 13px; }
+  .director-stats { grid-column: 1/-1; gap: 4px 14px; font-size: 13px; }
+  html[lang="zh-CN"] .director-stats { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; }
+  .film-wall { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 10px; }
+  .film-wall .movie strong { font-size: 13px; }
+  .rank-label span { font-size: 11px; padding: 2px 5px; }
+}
+@media (max-width: 480px) {
+  body:not(.cover) header .wrap { column-gap: 10px; }
+  body:not(.cover) #theme { margin-left: auto; }
+  header .lang, header .logo { flex: none; }
+  header nav { min-width: 0; }
+  .film-wall .pin { top: 4px; right: 4px; }
 }
