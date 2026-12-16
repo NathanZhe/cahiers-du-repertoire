@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页剧照审阅（366 张）</title><meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
+header{padding:16px 20px;position:sticky;top:0;background:#111e;z-index:2}
+h1{margin:0 0 4px;font-size:20px}p{margin:0;color:#aaa}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:12px 20px 40px}
+figure{margin:0;position:relative}img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222;cursor:zoom-in}
+figcaption{font-size:13px;color:#ccc;padding:4px 0}b{color:#fc0;margin-right:6px}
+figure.bad img{opacity:.25}figure.bad figcaption{text-decoration:line-through}
+button{position:absolute;top:6px;right:6px;background:#000a;color:#fff;border:1px solid #fff6;border-radius:4px;padding:4px 8px;cursor:pointer}
+#out{width:100%;margin-top:8px;background:#222;color:#fc0;border:0;padding:6px;font:13px monospace}
+dialog{padding:0;border:0;background:#000;max-width:96vw}dialog img{width:auto;max-width:96vw;max-height:92vh;aspect-ratio:auto}
+</style></head><body>
+<header><h1>首页轮换剧照候选（366 张）</h1><p>点图片看大图。不好看的点右上角「换掉」，编号会出现在下面的框里，把框里的内容复制给 Claude 就行。</p><input id="out" readonly placeholder="要换掉的编号"></header>
+<main id="g"></main><dialog id="dl"><img id="big" alt=""></dialog>
+<script>
+{
+const bad = new Set();
+const out = document.getElementById('out'), g = document.getElementById('g');
+Promise.all([fetch('../data/stills.json').then(r => r.json()), fetch('../data/lookup.json').then(r => r.json())]).then(([S, L]) => {
+  const by = new Map(L.films.map(f => [f.db, f]));
+  g.innerHTML = S.stills.map(([db, p], i) => {
+    const f = by.get(db) || {}, d = (f.d || []).map(j => L.directors[j].name).join(' / ');
+    const t = String(f.zh || '').replace(/[<&]/g, ''), o = String(f.orig || '').replace(/[<&]/g, '');
+    return `<figure data-i="${i + 1}"><img loading="lazy" src="${S.base}w780${p}" data-big="${S.base}w1280${p}" alt=""><button>换掉</button><figcaption><b>${i + 1}</b>${t}${o && o !== t ? ' · ' + o : ''} · ${f.year || ''} · ${d.replace(/[<&]/g, '')}</figcaption></figure>`;
+  }).join('');
+});
+g.addEventListener('click', e => {
+  const fig = e.target.closest('figure'); if (!fig) return;
+  if (e.target.tagName === 'BUTTON') { const i = +fig.dataset.i; bad.has(i) ? bad.delete(i) : bad.add(i); fig.classList.toggle('bad'); out.value = [...bad].sort((a, b) => a - b).join(','); }
+  else if (e.target.tagName === 'IMG') { document.getElementById('big').src = e.target.dataset.big; document.getElementById('dl').showModal(); }
+});
+document.getElementById('dl').addEventListener('click', e => e.currentTarget.close());
+}
+</script></body></html>
