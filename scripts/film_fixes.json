@@ -29,5 +29,60 @@
  "year": {
   "2313170": 1994,
   "24525283": 2014
- }
+ },
+ "new_directors": [
+  {
+   "name": "克里斯托弗·列昂",
+   "en": "Cristóbal León",
+   "country": "智利",
+   "continent": "南美洲"
+  },
+  {
+   "name": "乔奎因·科西纳",
+   "en": "Joaquín Cociña",
+   "country": "智利",
+   "continent": "南美洲"
+  },
+  {
+   "name": "Lea Hartlaub",
+   "en": "Lea Hartlaub",
+   "country": "德国",
+   "continent": "欧洲"
+  },
+  {
+   "name": "Hadrien La Vapeur",
+   "en": "Hadrien La Vapeur",
+   "country": "法国",
+   "continent": "欧洲"
+  },
+  {
+   "name": "Corto Vaclav",
+   "en": "Corto Vaclav",
+   "country": "法国",
+   "continent": "欧洲"
+  }
+ ],
+ "dirs": {
+  "35524360": [
+   "克里斯托弗·列昂",
+   "乔奎因·科西纳"
+  ],
+  "36691426": [
+   "Lea Hartlaub"
+  ],
+  "4210334": [
+   "Pippo Delbono"
+  ],
+  "26295857": [
+   "阿诺·戴普勒尚"
+  ],
+  "33426012": [
+   "Hadrien La Vapeur",
+   "Corto Vaclav"
+  ]
+ },
+ "drop": [
+  "26884340"
+ ],
+ "_note_dirs": "Nathan 12-16 确认：北族人、人类文明史中的长颈鹿、la paura、青春的三段回忆、Kongo 的导演；失物招领 Lou 不在片单里，删除"
 }

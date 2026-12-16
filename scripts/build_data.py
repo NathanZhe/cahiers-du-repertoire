@@ -106,8 +106,16 @@ def split_douban(title):
     if _HAN.search(a[0]) and len(a) == 2: return a[0], a[1]
     return title, title
 PERIOD_END = {'Bazin/Doniol-Valcroze/Rivette': 1968, 'Comolli/Daney': 1980, 'Toubiana': 1990, 'Jousse/de Baecque/Tesson': 2002, 'Frodon': 2009, 'Delorme': 2020, 'Uzal': 9999}
+# 总表导演写错、由 Nathan 确认过的修正：新增导演、整行删除、改导演
+for nd_ in _ff.get('new_directors', []):
+    if nd_['name'] in idx: continue
+    idx[nd_['name']] = len(D)
+    D.append({'name': nd_['name'], 'en': nd_.get('en', ''), 'native': '', 'country': nd_['country'], 'continent': nd_['continent'],
+              'tier': '', 'n': 0, 'recent': 0, 'top10': 0, 's4': 0, 's5': 0, 'span': '', 'last': None, 'rep': '', 'q': nd_.get('q'), 'qhow': 'manual' if nd_.get('q') else None,
+              'alt': [nd_['en']] if nd_.get('en') else []})
 F = []
 for f in raw['films']:
+    if (f['db'] or '') in _ff.get('drop', []): continue
     nd = _ff['relink'].get(f['db'] or '')
     if nd and nd != f['db']:
         f['db'] = nd; f['link'] = f'https://movie.douban.com/subject/{nd}/'
@@ -121,6 +129,7 @@ for f in raw['films']:
         f['zh'], f['orig'] = split_douban(pg['title'])
         if pg.get('year'): f['year'] = pg['year']
     if (f['db'] or '') in _ff.get('year', {}): f['year'] = _ff['year'][f['db']]
+    if (f['db'] or '') in _ff.get('dirs', {}): f['dirs'] = _ff['dirs'][f['db']]
     if f['year']:  # 时期早于影片年份的不可能是这部片
         f['periods'] = [p for p in f['periods'] if PERIOD_END.get(p, 9999) >= f['year'] - 1]
     e = wd['films'].get(f['db'] or '', {})
@@ -152,6 +161,13 @@ for i, d in enumerate(D):
     d['tier'] = '核心' if d['n'] >= 5 else '常客' if d['n'] >= 2 else '入选1部'
     rec = sorted([x for x in fs if x['year']], key=lambda x: -x['year'])[:3]
     d['rep'] = '；'.join(f"{x['zh']}（{x['orig']}，{x['year']}）" if x['orig'] != x['zh'] else f"{x['zh']}（{x['year']}）" for x in rec)
+# 没有影片的导演（修正后）去掉，影片里的导演下标重新编号
+_keep = [i for i, d in enumerate(D) if _by[i]]
+if len(_keep) < len(D):
+    print('dropped directors without films:', [D[i]['name'] for i in range(len(D)) if not _by[i]])
+    _map = {o: n for n, o in enumerate(_keep)}
+    D = [D[i] for i in _keep]
+    for x in F: x['d'] = [_map[i] for i in x['d']]
 _ip = os.path.join(os.path.dirname(raw_p), 'images.json')
 IMG = json.load(open(_ip)) if os.path.exists(_ip) else {}
 for d in D:
