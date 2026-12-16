@@ -8,7 +8,44 @@
   }
   const CJK = /[぀-ヿ㐀-鿿가-힯]/;
 
+  // data/site.json is a compact copy of lookup.json (scripts/compact_lookup.py): restore omitted defaults in place.
+  function expandData(data) {
+    if (!data.compact) return data;
+    const P = data.imgPrefix || '';
+    data.films.forEach(f => {
+      if (f.t === undefined) f.t = false;
+      if (f.s4 === undefined) f.s4 = false;
+      if (f.s5 === undefined) f.s5 = false;
+      if (!f.dn) f.dn = [];
+      if (f.lb === undefined) f.lb = null;
+      if (f.en === undefined) f.en = '';
+      if (f.link === undefined) f.link = f.db ? 'https://movie.douban.com/subject/' + f.db + '/' : null;
+      if (f.img && !/^https?:/.test(f.img)) f.img = P + f.img;
+    });
+    data.directors.forEach(d => { if (!d.alt) d.alt = []; });
+    delete data.compact;
+    return data;
+  }
+
+  // Index extra director name variants (data/alt.json: [[director index, [names]]]) after the first load.
+  function addAlt(ix, alt) {
+    for (const [i, names] of alt || []) {
+      const d = ix.data.directors[i];
+      if (!d) continue;
+      for (const a of names) {
+        if (!d.alt.includes(a)) d.alt.push(a);
+        const k = norm(a);
+        if (k.length < 2) continue;
+        let arr = ix.byName.get(k);
+        if (!arr) ix.byName.set(k, arr = []);
+        if (!arr.includes(i)) { arr.push(i); arr.sort((x, y) => x - y); }
+      }
+    }
+    return ix;
+  }
+
   function buildIndex(data) {
+    expandData(data);
     const byName = new Map(), byTitle = new Map(), byDb = new Map(), byLb = new Map(), byQ = new Map();
     const add = (m, k, v) => { if (!k) return; let a = m.get(k); if (!a) m.set(k, a = []); if (!a.includes(v)) a.push(v); };
     const filmsOf = data.directors.map(() => []);
@@ -138,5 +175,5 @@
     return rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
   }
 
-  g.CahiersMatch = { norm, buildIndex, parseLine, lookupLocal, lookupWikidata, directorByName, letterboxdCSV };
+  g.CahiersMatch = { norm, buildIndex, parseLine, lookupLocal, lookupWikidata, directorByName, letterboxdCSV, expandData, addAlt };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

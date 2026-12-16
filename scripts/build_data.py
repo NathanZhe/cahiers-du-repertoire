@@ -296,3 +296,9 @@ print('top10 lists', len(_lists), 'editors', len(_eds), 'picks', len(_er), 'pick
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))
+
+# derived files for the website: compact data (site.json + alt.json) and statistics page
+import runpy as _runpy, os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__))
+_runpy.run_path(_os.path.join(_here, 'compact_lookup.py'))
+_runpy.run_path(_os.path.join(_here, 'build_stats.py'))

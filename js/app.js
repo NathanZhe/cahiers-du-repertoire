@@ -2093,10 +2093,12 @@
   });
   applyStatic();
   $('#status').textContent = t('loading');
-  Promise.all([readJSON('data/lookup.json'), cachedFile('data/names.json')])
+  Promise.all([readJSON('data/site.json'), cachedFile('data/names.json')])
     .then(([data, names]) => {
       filmNames = names;
       ix = M.buildIndex(data);
+      // extra director name variants (other scripts/languages) load after first paint
+      readJSON('data/alt.json').then(alt => M.addAlt(ix, alt)).catch(() => {});
       countOptions();
       setupCover();
       applyStatic();
