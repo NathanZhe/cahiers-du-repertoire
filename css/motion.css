@@ -39,35 +39,6 @@ html.motion body:not(.cover) header .wrap nav button.tab.active { border-bottom-
 .motion .programme-card img { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .motion .programme-card:hover img { transform: scale(1.045); }
 
-/* ---------- Cover still: push-in, cursor drift, film grain, caption rise ---------- */
-.motion #gallery { overflow: hidden; }
-.motion #gallery > img, .motion #gallery > .frame {
-  animation: still-in 1.6s cubic-bezier(.2,.8,.2,1) both, push-in 38s 1.6s ease-in-out infinite alternate both;
-  translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px);
-  transition: translate 1.2s cubic-bezier(.2,.8,.2,1);
-  transform-origin: 50% 45%;
-}
-@keyframes still-in { from { opacity: 0; scale: 1.08; filter: blur(8px) saturate(.6); } to { opacity: 1; scale: 1.02; filter: none; } }
-@keyframes push-in { from { scale: 1.02; } to { scale: 1.09; } }
-html.motion body.cover #feature::before {
-  content: ''; position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1s steps(6) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-4%); }
-  60% { transform: translate(-4%,-1%); } 80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); }
-}
-.motion #featureTitle .ft-title, .motion #featureTitle .ft-meta, .motion #seq { animation: cap-in .9s .5s cubic-bezier(.2,.8,.2,1) both; }
-.motion #featureTitle .ft-meta { animation-delay: .65s; }
-.motion #seq { animation-delay: .4s; }
-@keyframes cap-in { from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
-
-.motion .still-under { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.motion .still-under > img, .motion .still-under > .frame { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.02; }
-.motion #gallery > .swap-in { animation: swap-in .9s ease both, push-in 38s .9s ease-in-out infinite alternate both !important; }
-@keyframes swap-in { from { opacity: 0; scale: 1.02; } to { opacity: 1; scale: 1.02; } }
-
 /* ---------- Watchlist ---------- */
 .fly-dot { position: fixed; z-index: 9999; width: 14px; height: 14px; border-radius: 50%; background: var(--y, #f7c928); box-shadow: 0 0 0 3px #f7c92855; pointer-events: none; }
 .motion #saved-count.bump { animation: bump .5s cubic-bezier(.3,1.6,.5,1); display: inline-block; }

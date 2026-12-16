@@ -87,17 +87,6 @@
     document.addEventListener('pointerleave', () => active?.classList.remove('tilt'));
   }
 
-  /* 5. Cover still: slow drift with the cursor (the still itself does a slow push-in in CSS). */
-  const feature = document.getElementById('feature');
-  if (feature && finePointer) {
-    feature.addEventListener('pointermove', (e) => {
-      const r = feature.getBoundingClientRect();
-      feature.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-      feature.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-    }, { passive: true });
-    feature.addEventListener('pointerleave', () => { feature.style.setProperty('--px', 0); feature.style.setProperty('--py', 0); });
-  }
-
   /* 7. Adding to the watchlist: a small disc flies to the 想看 counter. */
   document.addEventListener('click', (e) => {
     const b = e.target.closest?.('button[data-save]');
@@ -191,30 +180,6 @@
     }
     detailBody.querySelectorAll('.director-sheet .film-wall:not(.strip)').forEach(strip);
   }).observe(detailBody, { childList: true, subtree: true });
-
-  /* Cover still swap (随机 / 回到今日): app.js empties #gallery, then inserts the new still
-     once it has loaded. Keep the old still underneath until the new one has faded in,
-     so the cover cross-fades instead of flashing to black. */
-  const gallery = document.getElementById('gallery');
-  if (gallery && feature) {
-    const under = document.createElement('div');
-    under.className = 'still-under';
-    under.setAttribute('aria-hidden', 'true');
-    gallery.before(under);
-    let clearTimer = 0;
-    new MutationObserver((records) => {
-      for (const r of records) for (const n of r.removedNodes) {
-        if (n.nodeType !== 1) continue;
-        clearTimeout(clearTimer);
-        under.replaceChildren(n);            // the outgoing still stays visible behind
-        n.style.animation = 'none';
-      }
-      if (gallery.firstElementChild && under.firstElementChild) {
-        gallery.firstElementChild.classList.add('swap-in');
-        clearTimer = setTimeout(() => under.replaceChildren(), 1000);
-      }
-    }).observe(gallery, { childList: true });
-  }
 
   /* Watch for whatever app.js renders next. */
   new MutationObserver((records) => {
