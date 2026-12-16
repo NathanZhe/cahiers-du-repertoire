@@ -30,10 +30,9 @@
   function parseLine(line) {
     const s = line.trim();
     if (!s) return null;
-    let m = s.match(/douban\.com\/(?:subject|movie\/subject)\/(\d+)/);
-    if (m) return { kind: 'douban', id: m[1], raw: s };
-    m = s.match(/letterboxd\.com\/(?:[^\/\s]+\/)?film\/([^\/\s?#]+)/);
-    if (m) return { kind: 'letterboxd', id: m[1], raw: s };
+    // 只按片名和导演名检索：任何链接（豆瓣、Letterboxd、IMDb 等）都不识别，返回 kind 'link'、查不到结果
+    if (/https?:\/\/|www\.|\b(?:douban\.com|letterboxd\.com|boxd\.it|imdb\.com|themoviedb\.org)\b|^tt\d{5,}$/i.test(s)) return { kind: 'link', raw: s };
+    let m;
     let text = s, year = null;
     m = s.match(/^(.*?)[\s(（\[]*((?:18|19|20)\d\d)[)）\]]*\s*$/);
     if (m && norm(m[1]).length > 0) { text = m[1]; year = +m[2]; }
@@ -42,8 +41,7 @@
 
   /* Local lookup. Returns {directors:[idx], films:[idx], fuzzy:bool} */
   function lookupLocal(ix, q) {
-    if (q.kind === 'douban') return { directors: [], films: ix.byDb.get(q.id) || [] };
-    if (q.kind === 'letterboxd') return { directors: [], films: ix.byLb.get(q.id) || [] };
+    if (q.kind !== 'text') return { directors: [], films: [], link: q.kind === 'link' };
     const k = norm(q.text);
     if (!k) return { directors: [], films: [] };
     let directors = (ix.byName.get(k) || []).slice();
@@ -118,8 +116,7 @@
     return filmsFromEntities(ix, await getEntities(ids));
   }
   async function lookupWikidata(ix, q) {
-    if (q.kind === 'douban') return byExternalId(ix, 'P4529', q.id);
-    if (q.kind === 'letterboxd') return byExternalId(ix, 'P6127', q.id);
+    if (q.kind !== 'text') return [];
     const lang = CJK.test(q.text) ? 'zh' : 'en';
     const s = await wdApi({ action: 'wbsearchentities', search: q.text, language: lang, uselang: lang, type: 'item', limit: '12' });
     const ids = (s.search || []).map(x => x.id);

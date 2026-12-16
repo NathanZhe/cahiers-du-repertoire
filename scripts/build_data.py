@@ -186,6 +186,29 @@ if os.path.exists(_tp): POS.update(json.load(open(_tp)))  # TMDB first, Wikidata
 for f in F:
     p = POS.get(f['db'] or '')
     if p: f['img'] = p if p.startswith('http') else 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(p) + '?width=300'
+# TMDB 简介（已按导演+年份/片名核对过的匹配）：按豆瓣编号末两位分片写到 data/overviews/NN.json，影片带 ov=1 表示有简介
+_op = os.path.join(os.path.dirname(raw_p), 'tmdb_overviews.json')
+if os.path.exists(_op):
+    _t2s = OpenCC('t2s')
+    OV = json.load(open(_op)); shards = collections.defaultdict(dict)
+    for f in F:
+        v = OV.get(f['db'] or '')
+        if not v: continue
+        tr = v.get('tr', {})
+        zh = next((tr[k]['o'] for k in ('zh-CN', 'zh-SG') if tr.get(k, {}).get('o')), '')
+        if not zh:
+            zt = next((tr[k]['o'] for k in ('zh-TW', 'zh-HK') if tr.get(k, {}).get('o')), '')
+            zh = _t2s.convert(zt) if zt else ''
+        en = v.get('en') or ''
+        zh, en = (re.sub(r'\n{2,}', '\n', re.sub(r'[ \t]*(?:\u3000\u3000|\r?\n)[\s\u3000]*', '\n', x)).strip() for x in (zh, en))
+        if not f['en'] and v.get('en_title') and v['en_title'] != f['orig']: f['en'] = v['en_title']
+        if zh or en:
+            shards[f['db'][-2:].rjust(2, '0')][f['db']] = {k: x for k, x in (('zh', zh), ('en', en)) if x}
+            f['ov'] = 1
+    od = os.path.join(os.path.dirname(out_p), 'overviews'); os.makedirs(od, exist_ok=True)
+    for fn in os.listdir(od): os.remove(os.path.join(od, fn))
+    for k, m in shards.items(): json.dump(m, open(os.path.join(od, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('overviews', sum(len(m) for m in shards.values()), 'shards', len(shards))
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))
