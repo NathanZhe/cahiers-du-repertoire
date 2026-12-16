@@ -2618,3 +2618,130 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
   header nav { min-width: 0; }
   .film-wall .pin { top: 4px; right: 4px; }
 }
+
+/* Film search results */
+#share, #copyBatch {
+  margin-left: auto;
+  border: none;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#share:hover, #copyBatch:hover { color: var(--fg); }
+.result-film {
+  --serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  column-gap: 40px;
+  row-gap: 20px;
+  padding: 32px;
+  margin: 28px 0;
+  border-radius: 10px;
+  align-items: start;
+  line-height: 1.75;
+  transition: border-color .18s;
+}
+.result-film:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--muted) 65%, var(--line));
+}
+.result-film > * { grid-column: 2; min-width: 0; }
+.result-film .result-poster {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  position: relative;
+}
+.result-poster .pin { position: absolute; top: 10px; right: 10px; }
+.result-heading h2 {
+  margin: 0;
+  font: bold 35px/1.25 var(--serif);
+}
+.result-heading .original { color: var(--muted); font-size: 17px; }
+.result-heading .film-tags { margin-top: 18px; }
+.preview-text:not([hidden]) {
+  text-wrap: pretty;
+  max-width: 41em;
+  margin: 0;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.result-credits {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.result-director, .result-director > div, .result-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+}
+.result-director > div, .result-actions { flex-wrap: wrap; }
+.result-director .avatar { width: 40px; height: 40px; flex: none; }
+.result-director .author { font-weight: 700; font-size: 16px; color: var(--fg); }
+.result-director .badge { margin: 0; }
+.result-actions { gap: 10px 22px; font-size: 14px; }
+.result-actions [data-film] {
+  font-weight: 600;
+  color: var(--accent);
+  border: 1px solid;
+  padding: 5px 15px;
+  border-radius: 6px;
+}
+.result-actions [data-film]:hover { color: #151510; background: var(--y); border-color: var(--y); }
+.result-actions a { color: var(--muted); text-decoration: none; }
+.result-actions a:hover, .save-text:hover { text-decoration: underline; }
+.save-text[aria-pressed='true'] { color: var(--accent); }
+
+/* Keep hidden actions keyboard-accessible and reserve their space. */
+:is(.tile, .result-film) [data-save] {
+  transition: opacity .16s, transform .16s;
+  z-index: 2;
+}
+@media (hover: hover) {
+  :is(.tile, .result-film):not(:hover, :focus-within) [data-save][aria-pressed='false'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tile:is(:hover, :focus-within) .art {
+    outline: 2px solid var(--fg);
+    outline-offset: 1px;
+  }
+}
+@media (hover: none) {
+  :is(.tile, .result-film) .pin[aria-pressed='false'] {
+    width: 26px;
+    height: 26px;
+    font-size: 18px;
+    line-height: 26px;
+    opacity: .68;
+  }
+  .save-text { font-size: 13px; }
+}
+@media (max-width: 700px) {
+  .result-film {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px 14px;
+    padding: 16px;
+    margin: 18px 0;
+  }
+  .result-film .result-poster { grid-row: 1; }
+  .result-film > :is(.preview-text, .result-credits, .result-actions) { grid-column: 1/-1; }
+  .result-poster .pin { right: 4px; top: 4px; }
+  .result-heading h2 { font-size: 25px; }
+  .result-heading .original { font-size: 15px; }
+  .result-heading .film-tags { margin-top: 12px; gap: 6px; }
+  .result-heading .film-tags span { font-size: 12px; padding: 2px 8px; }
+  .result-director, .result-director > div { gap: 4px 10px; }
+  .result-director > div { font-size: 13px; }
+  .result-actions { column-gap: 12px; }
+  html[lang="en"] .result-actions { column-gap: 9px; font-size: 13px; }
+  html[lang="en"] .result-actions [data-film] { padding-inline: 7px; }
+  .result-actions [data-film] { padding: 6px 10px; }
+}
