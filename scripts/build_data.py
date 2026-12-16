@@ -227,6 +227,16 @@ if os.path.exists(_rp):
         for x in v.split(','):
             m = re.match(r'(\d{4}s?)\.(\d+)(t?)$', x)
             if m: RANK.setdefault(k, []).append(dict({'y': int(m[1]) if m[1].isdigit() else m[1], 'n': int(m[2])}, **({'tie': True} if m[3] else {})))
+# 「年度十佳」只认《电影手册》杂志当年的年度十佳榜（top10_ranks.txt，来自手册历年十佳豆列）；年代十佳、编辑个人十佳不算
+_T_KEEP = set(_ff.get('top10_keep', []))   # 榜单缺年份时人工确认保留的
+_tchg = []
+for f in F:
+    nt = bool(f['db'] and any(isinstance(r['y'], int) for r in RANK.get(f['db'], []))) or (f['db'] in _T_KEEP)
+    if nt != f['t']: _tchg.append((f['db'], f['zh'], f['year'], f['t'], nt))
+    f['t'] = nt
+for i, d in enumerate(D): d['top10'] = sum(F[j]['t'] for j in range(len(F)) if i in F[j]['d'])
+print('top10 flag changes', len(_tchg))
+json.dump(_tchg, open(os.path.join(_bdir if '_bdir' in dir() else 'build', 'top10_changes.json'), 'w'), ensure_ascii=False)
 _t2s = OpenCC('t2s'); shards = collections.defaultdict(dict)
 _clean = lambda x: re.sub(r'\s*(\[[^\]]{1,30}\]|【[^】]{1,30}】|\(TIFF\))\s*$', '', re.sub(r'\n{2,}', '\n', re.sub(r'[ \t]*(?:\u3000\u3000|\r?\n)[\s\u3000]*', '\n', x)).strip()).strip()
 for f in F:
@@ -256,7 +266,7 @@ for f in F:
             ent['cast'] = [c['n'] for c in x['cast']]
             ce = CEN.get(db) or []
             ent['cast_en'] = [ce[i] if i < len(ce) and ce[i] else c['n'] for i, c in enumerate(x['cast'])]
-    if db in RANK and f['t']: f['r'] = RANK[db]
+    if db in RANK: f['r'] = RANK[db]
     if db in ED: ent['ed'] = ED[db]
     if ent:
         shards[db[-2:].rjust(2, '0')][db] = ent; f['ov'] = 1
