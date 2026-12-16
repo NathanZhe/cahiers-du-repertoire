@@ -274,12 +274,19 @@ for db, rs in RANK.items():
 _ky = lambda k: (int(k[:4]), k.endswith('s'))
 json.dump({k: sorted(v, key=lambda x: x['n']) for k, v in sorted(_lists.items(), key=lambda kv: _ky(kv[0]))},
           open(os.path.join(_ddir, 'top10.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+_dix = {}
+for i, dd in enumerate(D):
+    for nm in (dd['name'], dd.get('en'), dd.get('native')):
+        if nm: _dix.setdefault(nm, i)
 _eds = collections.defaultdict(list)
 for e, y, n, t, d, db in _er:
     db = _rk(db) if db else ''
     x = {'y': y, 'n': n}
     if db in _fdb: x['db'] = db
-    else: x.update({k: v for k, v in (('t', t), ('d', d)) if v})
+    else:
+        x.update({k: v for k, v in (('t', t), ('d', d)) if v})
+        di = [_dix[nm] for nm in (d or '').split(' / ') if nm in _dix]
+        if di: x['di'] = di  # 网站上有的导演：可点
     _eds[e].append(x)
 _ys = lambda v: [int(str(x['y'])[:4]) for x in v]
 _ed_out = {'editors': sorted(({'e': e, 'n': len(v), 'from': min(_ys(v)), 'to': max(_ys(v))} for e, v in _eds.items()), key=lambda x: (x['from'], x['e'])),

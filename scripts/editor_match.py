@@ -6,6 +6,11 @@ def _n(s):
     return re.sub(r'[\W_]+', '', ''.join(c for c in s if not unicodedata.combining(c)))
 def _close(a, b):
     return bool(a) and (a == b or (len(a) == len(b) >= 3 and sum(x != y for x, y in zip(a, b)) == 1))
+MANUAL = {('青春：春', '王兵'): '37014303'}  # 豆瓣片名就叫《青春》
+def _variants(t):
+    v = {t}
+    if ' ' in t: a, b = t.split(' ', 1); v |= {a, b}
+    return {_n(x) for x in v if x}
 def match_rows(F, D, rows, skip=()):
     bydir = collections.defaultdict(set); bytitle = collections.defaultdict(set)
     for i, f in enumerate(F):
@@ -16,8 +21,10 @@ def match_rows(F, D, rows, skip=()):
     out = {}
     for r, (e, y, n, t, d, db) in enumerate(rows):
         if db or (t, d) in skip: continue
-        yy = int(str(y)[:4]); tn = _n(t)
-        c = [i for i in bydir.get(_n(d), ()) if any(_close(tn, _n(F[i][k])) for k in ('zh', 'orig', 'en') if F[i].get(k))] if d else []
+        if (t, d) in MANUAL: out[r] = MANUAL[(t, d)]; continue
+        yy = int(str(y)[:4]); tv = _variants(t); tn = _n(t)
+        ds = set().union(*[bydir.get(_n(x), set()) for x in d.split(' / ')]) if d else set()
+        c = [i for i in ds if any(_close(a, _n(F[i][k])) for a in tv for k in ('zh', 'orig', 'en') if F[i].get(k))]
         if not d:
             c = [i for i in bytitle.get(tn, ()) if F[i]['year'] and abs(F[i]['year'] - yy) <= 1]
         if len(c) == 1: out[r] = F[c[0]]['db']
