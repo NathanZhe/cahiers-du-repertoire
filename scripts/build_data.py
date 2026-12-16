@@ -225,6 +225,8 @@ _pp = os.path.join(os.path.dirname(raw_p), 'posters.json')
 POS = json.load(open(_pp)) if os.path.exists(_pp) else {}
 _tp = os.path.join(os.path.dirname(raw_p), 'tmdb_posters.json')
 if os.path.exists(_tp): POS.update(json.load(open(_tp)))  # TMDB first, Wikidata P3383 as fallback
+_tv = os.path.join(os.path.dirname(raw_p), 'tmdb_posters_v.json')   # 核对过的 TMDB 条目的海报最优先（tmdb_posters_verified.py）
+if os.path.exists(_tv): POS.update({k: v for k, v in json.load(open(_tv)).items() if v})
 for f in F:
     p = POS.get(f['db'] or '')
     if p: f['img'] = p if p.startswith('http') else 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(p) + '?width=300'

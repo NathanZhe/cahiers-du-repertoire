@@ -19,7 +19,8 @@
   "36919141": "35332339",
   "37232736": "36995761",
   "10462573": "10455693",
-  "30271221": "1293381"
+  "30271221": "1293381",
+  "25846884": "3215571"
  },
  "year": {
   "2313170": 1994,
@@ -968,6 +969,11 @@
    "title": "Biùtiful cauntri",
    "year": 2007,
    "into": "33968954"
+  },
+  {
+   "title": "Visite ou Mémoires et confessions",
+   "year": 1982,
+   "into": "5050158"
   }
  ],
  "_note_nodb_link": "没有豆瓣编号的行（多来自 Allociné）在豆瓣搜到的条目：键为 原中文名列|年份，内置浏览器搜豆瓣、片名+年份+导演核对",
@@ -1294,23 +1300,6 @@
     14,
     28,
     18
-   ]
-  },
-  "Visite ou Mémoires et confessions|1982": {
-   "tmdb": 338636,
-   "zh": "访问：记忆与告白",
-   "en": "Visit, or Memories and Confessions",
-   "imdb": "tt0084870",
-   "img": "https://image.tmdb.org/t/p/w185/1tMlCorBC5SRtQm5Nz6kakABH4.jpg",
-   "rt": 68,
-   "c": [
-    "PT"
-   ],
-   "lg": [
-    "pt"
-   ],
-   "g": [
-    99
    ]
   }
  }
