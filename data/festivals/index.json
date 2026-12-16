@@ -29,19 +29,5 @@
   "films": 201,
   "listed": 9,
   "images": 146
- },
- {
-  "id": "slamdance-2027",
-  "name": "Slamdance 电影节 2027",
-  "file": "slamdance-2027.json",
-  "name_en": "Slamdance Film Festival 2027",
-  "start": "2027-02-18",
-  "end": "2027-02-24",
-  "city": "美国加州洛杉矶",
-  "city_en": "Los Angeles, California, USA",
-  "site": "https://slamdance.com/",
-  "films": 133,
-  "listed": 1,
-  "images": 48
  }
 ]

@@ -1356,7 +1356,9 @@
     const fmt = new Intl.DateTimeFormat(tr('zh-CN','en-US'), {
       timeZone:'UTC', year:'numeric', month:'short', day:'numeric'
     });
-    if (start.slice(0,7) !== end.slice(0,7)) return fmt.formatRange(a,b);
+    const Y = d => d.getUTCFullYear(), Mo = d => d.getUTCMonth()+1, D = d => d.getUTCDate();
+    if (start.slice(0,7) !== end.slice(0,7)) return tr(
+      `${Y(a)} 年 ${Mo(a)} 月 ${D(a)} 日 – ${Y(b) !== Y(a) ? Y(b) + ' 年 ' : ''}${Mo(b)} 月 ${D(b)} 日`, fmt.formatRange(a,b));
     return tr(`${a.getUTCFullYear()} 年 ${a.getUTCMonth()+1} 月 ${a.getUTCDate()} 日 – ${b.getUTCDate()} 日`,
       fmt.formatRange(a,b));
   }
