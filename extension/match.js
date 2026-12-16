@@ -126,5 +126,17 @@
     return films.slice(0, 6);
   }
 
-  g.CahiersMatch = { norm, buildIndex, parseLine, lookupLocal, lookupWikidata, directorByName };
+  // 想看片单 → Letterboxd 导入用的 CSV（https://letterboxd.com/about/importing-data/）
+  // Letterboxd 按 LetterboxdURI > imdbID > Title+Year(+Directors) 的顺序匹配影片
+  function letterboxdCSV(ix, films) {
+    const q = v => { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const rows = [['LetterboxdURI', 'imdbID', 'Title', 'Year', 'Directors']];
+    for (const f of films) {
+      const ds = (f.d || []).map(i => ix.data.directors[i]).map(d => d.en || d.native || d.name).concat(f.dn || []);
+      rows.push([f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : '', f.imdb || '', f.en || f.orig || f.zh, f.year || '', ds.join(', ')]);
+    }
+    return rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+  }
+
+  g.CahiersMatch = { norm, buildIndex, parseLine, lookupLocal, lookupWikidata, directorByName, letterboxdCSV };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
