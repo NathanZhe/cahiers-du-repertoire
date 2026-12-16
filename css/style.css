@@ -417,7 +417,7 @@ button.ghost {
   --line: #ded9c8;
   --muted: #665f50;
   --accent: #191812;
-  --y: #ffbe45;
+  --y: #ffd420;
   --core: #9e382e;
   --reg: #885719;
   --one: #42645f;
@@ -1416,7 +1416,7 @@ body.cover {
   flex: none;
   margin: 0 8px 0 4px;
   background: center/contain no-repeat
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23ffbe45' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='m16 16 8 8'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23ffd420' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='m16 16 8 8'/%3E%3C/svg%3E");
 }
 .cover .query:focus-within {
   box-shadow:
@@ -1440,7 +1440,7 @@ body.cover {
   font-size: clamp(13px, 1.3vw, 20px);
   padding: 0 1.4vw;
   border: 0;
-  border-left: 1px solid #ffbe4588;
+  border-left: 1px solid #ffd42088;
   font-weight: 400;
   border-radius: 0;
 }
@@ -1846,7 +1846,7 @@ body:not(.cover) header:after {
     grid-template-columns: 51.25vw 48.75vw;
     grid-template-rows: calc(109 * var(--u)) calc(683 * var(--u)) auto auto;
     min-height: 0;
-    background: #ffbe45;
+    background: #ffd420;
     --fg: #151510;
     color: #151510;
   }
@@ -1970,7 +1970,7 @@ body:not(.cover) header:after {
     top: calc(22 * var(--u));
     margin: 0;
     background: center/contain no-repeat
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23ffbe45' stroke-width='2.3'%3E%3Ccircle cx='12' cy='13' r='10'/%3E%3Cpath d='m19 20 8 8'/%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23ffd420' stroke-width='2.3'%3E%3Ccircle cx='12' cy='13' r='10'/%3E%3Cpath d='m19 20 8 8'/%3E%3C/svg%3E");
   }
   .cover .qwrap {
     margin-left: calc(67 * var(--u));
@@ -1988,7 +1988,7 @@ body:not(.cover) header:after {
   .cover #batchToggle {
     display: block;
     flex: 0 0 calc(110 * var(--u));
-    border-left: calc(1 * var(--u)) solid #ffbe456b;
+    border-left: calc(1 * var(--u)) solid #ffd4206b;
     text-align: left;
     padding: 0 0 0 calc(18 * var(--u));
     font:
@@ -2007,7 +2007,7 @@ body:not(.cover) header:after {
     height: calc(26 * var(--u));
     margin-left: calc(14 * var(--u));
     background: center/contain no-repeat
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath d='M2 13H30M19 2L30 13L19 24' fill='none' stroke='%23ffbe45' stroke-width='2.4'/%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath d='M2 13H30M19 2L30 13L19 24' fill='none' stroke='%23ffd420' stroke-width='2.4'/%3E%3C/svg%3E");
   }
   .cover #tab-search.typing:not(.multi) .row {
     position: absolute;
@@ -2183,7 +2183,7 @@ body:not(.cover) header:after {
   }
 }
 
-/* Reading surfaces follow the OS theme. The amber cover and header use dark ink. */
+/* Reading surfaces follow the OS theme. The yellow cover and header use dark ink. */
 #shelf,
 dialog {
   --line: #ded9c8;
@@ -2330,7 +2330,7 @@ select:focus-visible {
     --muted: #c4bead;
     --line: #514d42;
     --card: #292822;
-    --accent: #ffbe45;
+    --accent: #ffd420;
     --reg: #895221;
   }
   .cover {
