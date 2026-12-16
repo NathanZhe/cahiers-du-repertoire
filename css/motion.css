@@ -63,23 +63,6 @@ html.motion body.cover #feature::before {
 .motion #seq { animation-delay: .4s; }
 @keyframes cap-in { from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
 
-/* ---------- Detail sheet ---------- */
-.motion dialog#detail[open] { animation: sheet-in .5s cubic-bezier(.2,.8,.2,1); }
-@keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(.985); } }
-.motion dialog#detail[open]::backdrop { animation: veil .4s ease both; }
-@keyframes veil { from { opacity: 0; } }
-.motion.vt-film dialog#detail[open] { animation: none; }
-::view-transition-group(poster) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.8,.2,1); z-index: 100; }
-::view-transition-old(poster), ::view-transition-new(poster) { height: 100%; object-fit: cover; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; } /* only the poster moves: no page cross-fade */
-/* sections inside the sheet arrive one after another */
-.motion #detail.anim-in #detail-body .film-sheet > *, .motion #detail.anim-in #detail-body .film-lead > div > * { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
-.motion #detail-body .film-lead > div > :nth-child(2) { animation-delay: .06s; }
-.motion #detail-body .film-lead > div > :nth-child(3) { animation-delay: .12s; }
-.motion #detail-body .film-lead > div > :nth-child(4) { animation-delay: .18s; }
-.motion #detail-body .film-lead > div > :nth-child(n+5) { animation-delay: .24s; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-
 /* ---------- Watchlist ---------- */
 .fly-dot { position: fixed; z-index: 9999; width: 14px; height: 14px; border-radius: 50%; background: var(--y, #f7c928); box-shadow: 0 0 0 3px #f7c92855; pointer-events: none; }
 .motion #saved-count.bump { animation: bump .5s cubic-bezier(.3,1.6,.5,1); display: inline-block; }
@@ -102,8 +85,7 @@ html.motion body.cover #feature::before {
 
 /* ================= Round 2 (trimmed 12-16 per Nathan) ================= */
 /* Detail sheet: entrance animations run once; parts app.js swaps in later don't restart them. */
-.motion #detail-body .no-anim, .motion #detail-body .no-anim * { animation: none !important; }
-.motion #detail.anim-in #detail-body :is(.film-tags > span, .bio .badge) { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) .4s backwards; }
+.motion #detail.anim-in #detail-body :is(.film-tags > span, .bio .badge, .rank-label span) { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) .4s backwards; }
 @keyframes stamp { 0% { opacity: 0; transform: scale(2) rotate(-10deg); } 60% { opacity: 1; transform: scale(.95) rotate(-1deg); } 100% { transform: none; } }
 
 /* Director film walls: one horizontal row, scroll / drag sideways, motion blur when fast. */

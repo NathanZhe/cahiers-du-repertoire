@@ -11,7 +11,7 @@
   const ease = 'cubic-bezier(.2,.8,.2,1)';
 
   /* 1. Scroll reveal: cards rise in, a few at a time, as they enter the view. */
-  const REVEAL = '.tile, .programme-card, .fest-person, .programme-list li, .editor-grid > *, .stat-bars, .ranking, .decades, .stat-facts > div, .metrics > div, .brow, .film-sheet > section, .film-lead, .portrait';
+  const REVEAL = '.tile, .programme-card, .fest-person, .programme-list li, .editor-grid > *, .stat-bars, .ranking, .decades, .stat-facts > div, .metrics > div, .brow';
   let batch = 0, batchTimer = 0;
   const shown = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -31,7 +31,7 @@
     const list = node.matches(REVEAL) ? [node] : [];
     list.push(...node.querySelectorAll(REVEAL));
     for (const el of list) {
-      if (el.classList.contains('rv')) continue;
+      if (el.classList.contains('rv') || el.closest('#detail')) continue; // the detail sheet appears as-is
       el.classList.add('rv');
       shown.observe(el);
     }
@@ -96,30 +96,6 @@
       feature.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
     }, { passive: true });
     feature.addEventListener('pointerleave', () => { feature.style.setProperty('--px', 0); feature.style.setProperty('--py', 0); });
-  }
-
-  /* 6. Clicking a poster: it flies into the detail sheet (View Transitions, where supported). */
-  let flying = false;
-  if (document.startViewTransition) {
-    document.addEventListener('click', (e) => {
-      if (flying || e.defaultPrevented || e.button) return;
-      const b = e.target.closest?.('button[data-film]');
-      const img = b?.querySelector('.art img, .programme-art img') || (b?.matches('.list-title, .fest-film') && b.closest('article,li')?.querySelector('.art img'));
-      if (!b || !img || b.closest('#detail-body')) return;
-      e.stopImmediatePropagation();
-      img.style.viewTransitionName = 'poster';
-      root.classList.add('vt-film');
-      const t = document.startViewTransition(() => {
-        img.style.viewTransitionName = '';
-        flying = true; b.click(); flying = false;
-        const target = document.querySelector('#detail-body .film-lead .art img');
-        if (target) target.style.viewTransitionName = 'poster';
-      });
-      t.finished.finally(() => {
-        root.classList.remove('vt-film');
-        document.querySelectorAll('#detail-body img').forEach((x) => (x.style.viewTransitionName = ''));
-      });
-    }, true);
   }
 
   /* 7. Adding to the watchlist: a small disc flies to the 想看 counter. */
@@ -214,17 +190,23 @@
   // Detail sheet: app.js renders a film twice (at once, then again when the synopsis
   // arrives) and swaps part of the sheet. Re-inserted parts would restart their
   // entrance animation, which read as a flash. Only the first render animates.
-  let enterTimer = 0;
+  // Only the tags (年度十佳, Allociné 四星…) fly in. If app.js swaps the tags while they
+  // are still flying, the new ones carry on from the same moment instead of restarting.
+  const TAGS = '.film-tags > span, .bio .badge, .rank-label span';
+  const dlg = document.getElementById('detail');
+  let openedAt = 0, enterTimer = 0;
   if (detailBody) new MutationObserver((records) => {
-    const opening = !document.getElementById('detail').classList.contains('anim-in') &&
-      records.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && n.matches('article')));
+    const added = records.flatMap((r) => [...r.addedNodes]).filter((n) => n.nodeType === 1);
+    const opening = !dlg.classList.contains('anim-in') && added.some((n) => n.matches('article'));
     if (opening) {
-      const d = document.getElementById('detail');
-      d.classList.add('anim-in');
+      openedAt = performance.now();
+      dlg.classList.add('anim-in');
       clearTimeout(enterTimer);
-      enterTimer = setTimeout(() => d.classList.remove('anim-in'), 1100);
-    } else {
-      for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 1) n.classList.add('no-anim');
+      enterTimer = setTimeout(() => dlg.classList.remove('anim-in'), 1200);
+    } else if (dlg.classList.contains('anim-in')) {
+      const elapsed = performance.now() - openedAt;
+      for (const n of added) for (const t of [...(n.matches(TAGS) ? [n] : []), ...n.querySelectorAll(TAGS)])
+        t.style.animationDelay = Math.round(400 - elapsed) + 'ms';
     }
     detailBody.querySelectorAll('.director-sheet .film-wall:not(.strip)').forEach(strip);
   }).observe(detailBody, { childList: true, subtree: true });
