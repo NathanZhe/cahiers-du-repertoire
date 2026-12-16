@@ -30,3 +30,31 @@ for db in sorted(spare, key=score, reverse=True):
 random.Random(366).shuffle(pick)
 json.dump({'base': 'https://image.tmdb.org/t/p/', 'stills': [[db, good[db]] for db in pick]}, open('data/stills.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('good', len(good), 'stills', len(pick), collections.Counter(dec(F[db]['year']) for db in pick))
+
+# 第二批：冷门作者片 366 张（Nathan 12-16 要求：像《尽管黑夜》《大都会》、斯特劳布、杜拉斯、罗伯特·克拉默这样的片，也要好看），
+# 候选 review/pool-3.json（scripts/tmdb_stills_obscure.py），人工审过不合格的下标 build/stills_bad3_idx.json。
+# 两批交替混在一起：第 0、2、4… 张是第一批，第 1、3、5… 张是冷门片；网站按「距 1970-01-01 的天数 % 总数」取当天那张。
+P3, B3 = json.load(open('review/pool-3.json')), set(json.load(open('build/stills_bad3_idx.json')))
+O = json.load(open('build/stills_obscure.json'))
+g3 = collections.OrderedDict((db, p) for i, (db, p) in enumerate(P3) if i not in B3 and db in F and db not in good)
+q3 = {1920: 20, 1930: 24, 1940: 24, 1950: 40, 1960: 56, 1970: 50, 1980: 44, 1990: 36, 2000: 30, 2010: 26, 2020: 16}
+by3 = collections.defaultdict(list)
+for i, db in enumerate(g3): by3[dec(F[db]['year'])].append((i, db))   # pool-3 已按年代内得分排好
+pick3, spare3 = [], []
+for d0, q in q3.items():
+    got = 0
+    for i, db in by3[d0]:
+        if got >= q: spare3.append((i, db)); continue
+        if any(perdir[k] >= 4 for k in F[db]['d']): continue
+        pick3.append(db); got += 1
+        for k in F[db]['d']: perdir[k] += 1
+    print('obscure', d0, len(by3[d0]), got, q)
+for i, db in sorted(spare3):
+    if len(pick3) >= 366: break
+    if any(perdir[k] >= 4 for k in F[db]['d']): continue
+    pick3.append(db); [perdir.__setitem__(k, perdir[k] + 1) for k in F[db]['d']]
+random.Random(733).shuffle(pick3)
+mixed = [x for pair in zip(pick, pick3) for x in pair] + pick[len(pick3):] + pick3[len(pick):]
+both = {**good, **g3}
+json.dump({'base': 'https://image.tmdb.org/t/p/', 'stills': [[db, both[db]] for db in mixed]}, open('data/stills.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('obscure', len(pick3), 'total', len(mixed), collections.Counter(dec(F[db]['year']) for db in pick3))
