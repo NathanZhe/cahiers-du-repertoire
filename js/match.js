@@ -58,7 +58,7 @@
       add(byTitle, norm(f.zh), i); add(byTitle, norm(f.orig), i); add(byTitle, norm(f.en), i);
       if (f.db) add(byDb, f.db, i);
       if (f.lb) add(byLb, f.lb, i);
-      f.d.forEach(di => filmsOf[di].push(i));
+      if (!f.x) f.d.forEach(di => filmsOf[di].push(i));   // x=1：只在编辑个人十佳里、不是手册好评的片，不算导演的入选作品
     });
     filmsOf.forEach(a => a.sort((x, y) => (data.films[y].year || 0) - (data.films[x].year || 0)));
     return { data, byName, byTitle, byDb, byLb, byQ, filmsOf };

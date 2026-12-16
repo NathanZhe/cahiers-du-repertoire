@@ -19,7 +19,8 @@ async function loadData() {
     return (await fetch(chrome.runtime.getURL('lookup.json'))).json();   // copy bundled with the extension
   }
 }
-function getIndex() { return ixPromise || (ixPromise = loadData().then(M.buildIndex)); }
+// 插件只标手册好评：去掉只在编辑个人十佳里的片（x=1）
+function getIndex() { return ixPromise || (ixPromise = loadData().then(d => { d.films = d.films.filter(f => !f.x); return M.buildIndex(d); })); }
 
 function summary(ix, i) {
   const d = ix.data.directors[i];

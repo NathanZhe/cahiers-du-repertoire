@@ -136,6 +136,8 @@ for f in raw['films']:
 raw['films'] = [f for f in raw['films'] if not f.get('_merged')]
 for f in raw['films']:
     if (f['db'] or '') in _ff.get('drop', []) and not f.get('_added'): continue
+    _nl = None if f['db'] else _ff.get('nodb_link', {}).get(f"{f['zh']}|{f['year']}")
+    if _nl: f['db'] = _nl['db']; f['link'] = f"https://movie.douban.com/subject/{_nl['db']}/"
     nd = None if f.get('_added') else _ff['relink'].get(f['db'] or '')
     if nd and nd != f['db']:
         f['db'] = nd; f['link'] = f'https://movie.douban.com/subject/{nd}/'
@@ -144,6 +146,7 @@ for f in raw['films']:
         f['zh'], f['db'] = fx
         f['link'] = f'https://movie.douban.com/subject/{fx[1]}/' if fx[1] else None
     f['zh'], f['orig'] = fix_title(f)
+    if _nl: f['zh'], f['orig'] = _nl['zh'], _nl['orig']
     pg = DPAGE.get(f['db'] or '')
     if pg:  # 豆瓣页面上核对过的标题和年份为准
         f['zh'], f['orig'] = split_douban(pg['title'])
@@ -189,6 +192,26 @@ if len(_keep) < len(D):
     _map = {o: n for n, o in enumerate(_keep)}
     D = [D[i] for i in _keep]
     for x in F: x['d'] = [_map[i] for i in x['d']]
+# 只在编辑个人十佳里出现、不是手册好评的片（scripts/editor_films.json，由 editor_resolve.py 生成）：x=1，不计入任何统计
+_sdir = os.path.dirname(os.path.abspath(__file__))
+_EF = json.load(open(os.path.join(_sdir, 'editor_films.json'))) if os.path.exists(os.path.join(_sdir, 'editor_films.json')) else {}
+_have = {x['db'] for x in F if x['db']}
+_nidx = {}
+for i, dd in enumerate(D):
+    for nm in [dd['name'], dd.get('en'), dd.get('native')] + list(dd.get('alt') or []):
+        if nm: _nidx.setdefault(nm, i)
+# 网站界面支持 x=1 之前（Codex 第十一轮）先不放进数据：EDITOR_ONLY=0
+if os.environ.get('EDITOR_ONLY', '1') == '0': _EF = {}
+for db, e in _EF.items():
+    if db in _have: continue
+    e2 = wd['films'].get(db, {})
+    x = {'zh': e['zh'], 'orig': e['orig'], 'en': e2.get('en') or '', 'year': e['year'],
+         'd': sorted({_nidx[n] for n in e['dirs'] if n in _nidx}), 'dn': [n for n in e['dirs'] if n not in _nidx],
+         'db': db, 'lb': e2.get('lb'), 'link': None if e.get('dh') else f'https://movie.douban.com/subject/{db}/',
+         'p': [], 't': False, 's4': False, 's5': False, 'x': 1}
+    if e.get('imdb'): x['imdb'] = e['imdb']
+    F.append(x)
+print('editor-only films', sum(1 for x in F if x.get('x')))
 _ip = os.path.join(os.path.dirname(raw_p), 'images.json')
 IMG = json.load(open(_ip)) if os.path.exists(_ip) else {}
 for d in D:
@@ -215,6 +238,8 @@ _er = _ld(os.path.join(_sd, 'editor_rows.json'), {'rows': []})['rows']
 sys.path.insert(0, _sd); from editor_match import match_rows
 # 自动对上时会错的几行（片名相同但不是同一部 / 原表导演或年份写错），不对
 _skip = {('审判', '奥逊·威尔斯'), ('蓝胡子', '凯瑟琳·布雷亚'), ('细细的红线', '泰伦斯·马力克'), ('入侵', 'Emmanuel Bourdieu'), ('宿命吾爱：第二部', '阿布戴·柯西胥')}
+_EDB = _ld(os.path.join(_sd, 'editor_douban.json'), {})   # editor_resolve.py：豆瓣/TMDB 查到的编号
+_er = [r[:5] + [r[5] or _EDB.get(f"{r[3]}|{r[4] or ''}", '')] for r in _er]
 _em = match_rows(F, D, _er, _skip)
 _er = [r[:5] + [_em.get(i, r[5])] for i, r in enumerate(_er)]
 for i, db in _em.items():

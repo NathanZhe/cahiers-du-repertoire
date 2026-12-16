@@ -923,6 +923,129 @@
    "title": "Pan pleure pas",
    "year": 2014,
    "into": "25825912"
+  },
+  {
+   "title": "Aimer perdre",
+   "year": 2025,
+   "into": "36593125"
+  },
+  {
+   "title": "Hayat",
+   "year": 2024,
+   "into": "36547906"
+  },
+  {
+   "title": "Izolyatsia",
+   "year": 2024,
+   "into": "39050720"
+  },
+  {
+   "title": "Déserts",
+   "year": 2022,
+   "into": "35427331"
+  },
+  {
+   "title": "Normale",
+   "year": 2022,
+   "into": "35172494"
+  },
+  {
+   "title": "Le Bel été",
+   "year": 2018,
+   "into": "34458930"
+  },
+  {
+   "title": "Merveilles à Montfermeil",
+   "year": 2018,
+   "into": "30237243"
+  },
+  {
+   "title": "The World is Full of Secrets",
+   "year": 2018,
+   "into": "33432131"
+  },
+  {
+   "title": "Biùtiful cauntri",
+   "year": 2007,
+   "into": "33968954"
   }
- ]
+ ],
+ "_note_nodb_link": "没有豆瓣编号的行（多来自 Allociné）在豆瓣搜到的条目：键为 原中文名列|年份，内置浏览器搜豆瓣、片名+年份+导演核对",
+ "nodb_link": {
+  "Chicas tristes|2026": {
+   "db": "35503140",
+   "zh": "悲伤女孩",
+   "orig": "Chicas tristes"
+  },
+  "Des Fleurs pour Tokyo|2025": {
+   "db": "37317387",
+   "zh": "新的景色",
+   "orig": "見はらし世代"
+  },
+  "Mektoub my Love : Canto Due|2025": {
+   "db": "36219471",
+   "zh": "宿命，吾爱：第二部",
+   "orig": "Mektoub, My Love: Canto Due"
+  },
+  "Souvent l'hiver se mutine|2025": {
+   "db": "37935758",
+   "zh": "Souvent l'hiver se mutine",
+   "orig": "Souvent l'hiver se mutine"
+  },
+  "Still Playing|2025": {
+   "db": "37355036",
+   "zh": "苟活模式",
+   "orig": "على قيد الحياة"
+  },
+  "L'échappée Belle|2023": {
+   "db": "37291637",
+   "zh": "L'échappée Belle",
+   "orig": "L'échappée Belle"
+  },
+  "Lettre errante|2023": {
+   "db": "36801333",
+   "zh": "游移的字母",
+   "orig": "Lettre errante"
+  },
+  "欢愉|2021": {
+   "db": "30274825",
+   "zh": "欢愉",
+   "orig": "Pleasure"
+  },
+  "In the Courtyard|2014": {
+   "db": "21965446",
+   "zh": "庭院情缘",
+   "orig": "Dans la cour"
+  },
+  "Ma mondialisation|2006": {
+   "db": "36596853",
+   "zh": "Ma mondialisation",
+   "orig": "Ma mondialisation"
+  },
+  "借刀杀人|2004": {
+   "db": "1308762",
+   "zh": "借刀杀人",
+   "orig": "Collateral"
+  },
+  "Classified People|1987": {
+   "db": "34797418",
+   "zh": "Classified People",
+   "orig": "Classified People"
+  },
+  "Rapture|1979": {
+   "db": "2278780",
+   "zh": "狂喜",
+   "orig": "Arrebato"
+  },
+  "活活生吞|1976": {
+   "db": "5353608",
+   "zh": "活活生吞",
+   "orig": "Eaten Alive"
+  },
+  "Under Capricorn|1949": {
+   "db": "1302653",
+   "zh": "风流夜合花",
+   "orig": "Under Capricorn"
+  }
+ }
 }

@@ -13,7 +13,7 @@ for f in L['films']:
     for k, v in (('t', False), ('s4', False), ('s5', False), ('dn', []), ('lb', None), ('en', '')):
         if g.get(k) == v: g.pop(k)
     if f['db'] and f['link'] == f'https://movie.douban.com/subject/{f["db"]}/': g.pop('link')
-    elif not f['link']: g.pop('link')
+    elif not f['link'] and not f['db']: g.pop('link')   # 有豆瓣编号但 link 为空（豆瓣不收录）：保留 null
     if (g.get('img') or '').startswith(P): g['img'] = g['img'][len(P):]
     F.append(g)
 D, ALT = [], []

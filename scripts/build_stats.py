@@ -2,6 +2,7 @@
 Labels: countries/languages/genres via data/names.json codes; directors via lookup directors index."""
 import json, collections as C
 L = json.load(open('data/lookup.json')); F, D = L['films'], L['directors']
+F = [f for f in F if not f.get('x')]  # 只在编辑个人十佳里的片不计入统计
 PER = ['Bazin/Doniol-Valcroze/Rivette', 'Comolli/Daney', 'Toubiana', 'Jousse/de Baecque/Tesson', 'Frodon', 'Delorme', 'Uzal']
 top = lambda c, n: [[k, v] for k, v in c.most_common(n)]
 def block(fs):
