@@ -2010,8 +2010,8 @@
     });
     const tt = movieName;
     if (sort === 'pick') {
-      const picks = new Map(curated.map((i, rank) => [F[i], rank]));
-      const score = (f) => picks.get(f) ?? curated.length + (!f.img ? 100 : 0) + (f.t ? 0 : f.s5 ? 1 : 2);
+      // No pinned covers any more (Nathan 12-16): top-10 → Allociné 5★ → 4★ → rest, each newest first.
+      const score = (f) => (!f.img ? 100 : 0) + (f.t ? 0 : f.s5 ? 1 : 2);
       list.sort((a, b) => score(F[a]) - score(F[b]) || (F[b].year || 0) - (F[a].year || 0));
     } else if (sort === 'random') shuffle(list);
     else if (sort === 'ranks')
