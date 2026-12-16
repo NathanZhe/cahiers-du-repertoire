@@ -411,7 +411,7 @@
     const u = new URLSearchParams(location.search);
     if ('q' in o && !o.batch) u.delete('batch');
     if (o.q || ('tab' in o && o.tab !== 'browse'))
-      for (const k of ['bm', 'bg', 'bt', 'bc', 'bn', 'be', 'by', 'bs', 'bq']) u.delete(k);
+      for (const k of ['bm', 'bg', 'bt', 'bc', 'bn', 'be', 'by', 'bs', 'bq', ...filmKeys, 'seed']) u.delete(k);
 
     for (const [k, v] of Object.entries(o)) {
       if (v) u.set(k, v);
@@ -1218,6 +1218,65 @@
 
   // ---------- browse ----------
   const bState = { ready: false, shown: 60, mode: 'f' };
+  const filmKeys = ['genre', 'production', 'language', 'runtime', 'period'];
+  const facets = { genre: ['g','genres'], production: ['c','countries'], language: ['lg','languages'], period: ['p'] };
+  let filmNames, seed;
+  const optionsByFacet = {};
+  function countOptions() {
+    for (const [key, [field]] of Object.entries(facets)) {
+      const counts = new Map();
+      for (const f of ix.data.films) {
+        for (const code of new Set(f[field] || [])) counts.set(code, (counts.get(code) || 0) + 1);
+      }
+      optionsByFacet[key] = [...counts].sort((a,b) => b[1] - a[1]);
+    }
+  }
+  function filmControls(fm) {
+    const labels = {
+      genre: tr('全部类型', 'All genres'), production: tr('制片国家/地区', 'Production country'),
+      language: tr('全部语言', 'All languages'), period: tr('好评时期', 'Editorial era')
+    };
+    for (const key of filmKeys) $('#bf-' + key).hidden = !fm;
+    if (!fm) return;
+    for (const [key, [, group]] of Object.entries(facets)) {
+      const control = $('#bf-' + key);
+      const current = control.value;
+      control.innerHTML = opt('', labels[key], current) + optionsByFacet[key].map(([code, count]) => {
+        const name = filmNames[group]?.[code]?.[tr(0,1)] || code;
+        return opt(String(code), name + ' (' + count + ')', current);
+      }).join('');
+    }
+    const runtime = $('#bf-runtime');
+    runtime.innerHTML = [
+      ['', tr('全部片长','All runtimes')], ['short', tr('短片 · < 40 分钟','Short · < 40 min')],
+      ['medium', tr('中片 · 40–69 分钟','Medium · 40–69 min')], ['long', tr('长片 · ≥ 70 分钟','Feature · ≥ 70 min')]
+    ].map(([k,label]) => opt(k,label,runtime.value)).join('');
+  }
+  function filterSummary() {
+    const controls = [...document.querySelectorAll('#filters select:not([hidden])')];
+    const active = controls.filter(el => el.selectedIndex > 0).length;
+    for (const el of controls) {
+      el.title = el.selectedOptions[0]?.textContent || '';
+      el.classList.toggle('chosen', el.selectedIndex > 0);
+    }
+    $('#filter-toggle').textContent = tr('筛选','Filters') + (active ? ' · ' + active : '');
+  }
+  $('#filter-toggle').onclick = e => {
+    const open = $('#filters').classList.toggle('expanded');
+    e.currentTarget.setAttribute('aria-expanded', open);
+  };
+  // A shared seed keeps the same order on pagination, reload and shared links.
+  function shuffle(list) {
+    if (!seed) seed = crypto.getRandomValues(new Uint32Array(1))[0] || 1;
+    let x = seed;
+    for (let i = list.length - 1; i > 0; i--) {
+      x ^= x << 13;
+      x ^= x >>> 17;
+      x ^= x << 5;
+      const j = Math.floor((x >>> 0) / 4294967296 * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
   const RANK = { 核心: 0, 常客: 1, 入选1部: 2 };
   function opt(v, label, cur) {
     return `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
@@ -1225,6 +1284,8 @@
   function browseControls() {
     const D = ix.data.directors,
       cur = (id) => $(id).value;
+    const fm = bState.mode === 'f';
+    filmControls(fm);
     const cont = cur('#bf-cont'),
       cnt = {},
       ccnt = {};
@@ -1236,27 +1297,25 @@
       opt('', t('bfAllTier'), cur('#bf-tier')) +
       ['核心', '常客', '入选1部'].map((x) => opt(x, L.tier(x), cur('#bf-tier'))).join('');
     $('#bf-cont').innerHTML =
-      opt('', t('bfAllCont'), cont) +
+      opt('', fm ? tr('导演所属大洲','Continent') : t('bfAllCont'), cont) +
       Object.keys(ccnt)
         .filter(Boolean)
         .sort((a, b) => ccnt[b] - ccnt[a])
         .map((x) => opt(x, `${L.continent(x)} (${ccnt[x]})`, cont))
         .join('');
     $('#bf-country').innerHTML =
-      opt('', t('bfAllCountry'), cur('#bf-country')) +
+      opt('', fm ? tr('导演国籍','Director country') : t('bfAllCountry'), cur('#bf-country')) +
       Object.keys(cnt)
         .filter(Boolean)
         .sort((a, b) => cnt[b] - cnt[a])
         .map((x) => opt(x, `${L.country(x)} (${cnt[x]})`, cur('#bf-country')))
         .join('');
-    const decs = [];
-    for (let y = 2020; y >= 1910; y -= 10) decs.push(String(y));
-    const fm = bState.mode === 'f';
+    const years = [...new Set(ix.data.films.map(f => f.year).filter(Boolean))].sort((a,b) => b-a);
+    const decs = [...new Set(years.map(y => String(Math.floor(y / 10) * 10)))];
     $('#bf-era').innerHTML =
       opt('', t('bfAllEra'), cur('#bf-era')) +
       decs.map((x) => opt(x, t(fm ? 'bfEraF' : 'bfEra', x), cur('#bf-era'))).join('');
     $('#bf-year').hidden = !fm;
-    const years = [...new Set(ix.data.films.map(f => f.year).filter(Boolean))].sort((a,b) => b-a);
     $('#bf-year').innerHTML = opt('', tr('全部年份', 'All years'), '') +
       years.map(y => opt(String(y), y, cur('#bf-year'))).join('');
     $('#bf-tag').hidden = !fm;
@@ -1274,6 +1333,8 @@
           ['yd', 'sortYearD'],
           ['ya', 'sortYearA'],
           ['title', 'sortTitle'],
+          ['ranks', 'sortRanks'],
+          ['random', 'sortRandom'],
         ]
       : [
           ['n', 'sortN'],
@@ -1304,6 +1365,7 @@
   }
   function browse() {
     if (!bState.ready) browseControls();
+    filterSummary();
     $('#bf-list').classList.toggle('grid', bState.mode === 'f');
     if (bState.mode === 'f') return browseFilms();
     const D = ix.data.directors,
@@ -1356,6 +1418,8 @@
       };
     setURL({
       bm: 'd',
+      ...Object.fromEntries(filmKeys.map(k => [k, null])),
+      seed: null,
       by: null,
       bg: null,
       bt: tier,
@@ -1392,6 +1456,8 @@
       year = +v('#bf-year'),
       tag = v('#bf-tag'),
       sort = v('#bf-sort') || 'yd';
+    const values = Object.fromEntries(filmKeys.map(k => [k, v('#bf-' + k)]));
+    const {genre, production, language, period, runtime} = values;
     const list = F.map((f, i) => i).filter((i) => {
       const f = F[i],
         ds = f.d.map((j) => D[j]);
@@ -1400,7 +1466,12 @@
       if (ctry && !ds.some((d) => d.country === ctry)) return false;
       if (era && !(f.year >= era && f.year < era + 10)) return false;
       if (year && f.year !== year) return false;
-      if (tag && !f[tag] && !(tag === 's4' && f.s5)) return false;
+      if (tag && !f[tag]) return false;
+      if (genre && !f.g?.includes(+genre)) return false;
+      if (production && !f.c?.includes(production)) return false;
+      if (language && !f.lg?.includes(language)) return false;
+      if (period && !f.p?.includes(period)) return false;
+      if (runtime && (!f.rt || runtime !== (f.rt < 40 ? 'short' : f.rt < 70 ? 'medium' : 'long'))) return false;
       if (
         q &&
         ![f.zh, f.orig, f.en, ...f.dn, ...ds.flatMap((d) => [d.name, d.en, d.native])].some(
@@ -1410,12 +1481,15 @@
         return false;
       return true;
     });
-    const tt = (f) => (L.lang === 'en' ? f.orig || f.zh : f.zh || f.orig);
+    const tt = movieName;
     if (sort === 'pick') {
       const picks = new Map(curated.map((i, rank) => [F[i], rank]));
       const score = (f) => picks.get(f) ?? curated.length + (!f.img ? 100 : 0) + (f.t ? 0 : f.s5 ? 1 : 2);
       list.sort((a, b) => score(F[a]) - score(F[b]) || (F[b].year || 0) - (F[a].year || 0));
-    } else if (sort === 'title')
+    } else if (sort === 'random') shuffle(list);
+    else if (sort === 'ranks')
+      list.sort((a,b) => (F[b].r?.length || 0) - (F[a].r?.length || 0) || F[b].year - F[a].year);
+    else if (sort === 'title')
       list.sort((a, b) => tt(F[a]).localeCompare(tt(F[b]), L.lang === 'en' ? 'en' : 'zh-Hans-CN'));
     else
       list.sort(
@@ -1438,6 +1512,8 @@
       };
     setURL({
       bm: 'f',
+      ...values,
+      seed: sort === 'random' ? seed : null,
       bt: tier,
       bc: cont,
       bn: ctry,
@@ -1458,9 +1534,10 @@
         browse();
       })
   );
-  ['#bf-tier', '#bf-country', '#bf-era', '#bf-year', '#bf-tag', '#bf-sort'].forEach(
+  [...filmKeys.map(k => '#bf-' + k), '#bf-tier', '#bf-country', '#bf-era', '#bf-year', '#bf-tag', '#bf-sort'].forEach(
     (id) =>
       ($(id).onchange = () => {
+        if (id === '#bf-sort') seed = null;
         bState.shown = 60;
         browse();
       })
@@ -1620,9 +1697,11 @@
   });
   applyStatic();
   $('#status').textContent = t('loading');
-  readJSON('data/lookup.json')
-    .then((data) => {
+  Promise.all([readJSON('data/lookup.json'), cachedFile('data/names.json')])
+    .then(([data, names]) => {
+      filmNames = names;
       ix = M.buildIndex(data);
+      countOptions();
       setupCover();
       applyStatic();
       const record = readRecord();
@@ -1632,7 +1711,9 @@
         h = u.get('q') || new URLSearchParams(location.hash.slice(1)).get('q');
       if (u.get('bm') === 'd' || (u.get('tab') === 'browse' && !u.get('bm'))) bState.mode = 'd';
       browseControls();
+      seed = Number(u.get('seed')) >>> 0;
       for (const [k, id] of [
+        ...filmKeys.map(k => [k, '#bf-' + k]),
         ['bg', '#bf-tag'],
         ['bt', '#bf-tier'],
         ['bc', '#bf-cont'],
