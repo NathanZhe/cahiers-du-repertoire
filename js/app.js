@@ -209,12 +209,11 @@
       updateSave();
       return;
     }
-    if ('film' in d) openFilm(+d.film);
-    if ('director' in d) detail(directorCard(+d.director, true));
+    if ('film' in d) openRecord('film', +d.film);
+    if ('director' in d) openRecord('director', +d.director);
     if ('jump' in d) {
       bState.mode = d.jump;
       bState.shown = 60;
-      bState.open.clear();
       document.querySelectorAll('.filters input,.filters select').forEach((n) => (n.value = ''));
       browseControls();
       $('.tab[data-tab="browse"]').click();
@@ -228,10 +227,106 @@
       document.querySelector('[data-jump="' + bState.mode + '"]').click();
     }
   });
-  $('#close').onclick = () => $('#detail').close();
-  $('#detail').onclick = (e) => {
-    if (e.target === $('#detail')) $('#detail').close();
+  // Keep one history entry for the dialog, including when switching between records.
+  const dialog = $('#detail');
+  function openRecord(kind, index, fromHistory = false) {
+    const film = kind === 'film';
+    const key = film ? ix.data.films[index].db : ix.data.directors[index].name;
+    if (key && !fromHistory) {
+      const url = new URL(location.href);
+      url.searchParams.delete('film');
+      url.searchParams.delete('director');
+      url.searchParams.set(kind, key);
+      if (L.lang === 'en') url.searchParams.set('lang', 'en');
+      if (history.state?.record) history.replaceState({ record: true }, '', url);
+      else history.pushState({ record: true }, '', url);
+    }
+    $('#copy-detail').hidden = !key;
+    $('#copy-detail').textContent = tr('复制链接', 'Copy link');
+    if (film) openFilm(index);
+    else openDirector(index);
+  }
+  function readRecord() {
+    const u = new URLSearchParams(location.search);
+    if (u.get('film')) {
+      const i = ix.data.films.findIndex(f => String(f.db || '') === u.get('film'));
+      if (i >= 0) return ['film', i];
+    }
+    if (u.get('director')) {
+      const i = ix.data.directors.findIndex(d => d.name === u.get('director'));
+      if (i >= 0) return ['director', i];
+    }
+  }
+  function closeRecord() {
+    if (!dialog.open) return;
+    dialog.close();
+    if (history.state?.record) history.back();
+  }
+  window.addEventListener('popstate', () => {
+    if (!ix) return;
+    const record = readRecord();
+    if (record) openRecord(...record, true);
+    else dialog.close();
+  });
+  dialog.oncancel = e => {
+    e.preventDefault();
+    closeRecord();
   };
+  $('#close').onclick = closeRecord;
+  dialog.onclick = e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeRecord();
+  };
+  $('#copy-detail').onclick = async e => {
+    const button = e.currentTarget;
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url === location.href) button.textContent = t('copied');
+    } catch {
+      prompt(tr('复制链接', 'Copy link'), url);
+    }
+  };
+
+  function directorTile(fi) {
+    const f = ix.data.films[fi], title = movieName(f);
+    const ranks = (f.r || []).map(({y, n, tie}) => {
+      const year = /s$/.test(y) ? tr(String(y).slice(0,-1) + ' 年代', y) : y;
+      return '<span>' + esc(year + ' · ' + (tie ? tr('并列', 'Joint ') : '') + '#' + n) + '</span>';
+    });
+    if (!ranks.length && f.t) ranks.push('<span>' + t('tagTop10') + '</span>');
+    return `<article class="tile"><button class="movie" data-film="${fi}">
+      <span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}
+      ${ranks.length ? '<span class="rank-label">' + ranks.join('') + '</span>' : ''}</span>
+      <strong>${esc(title)}</strong>${f.year ? '<small>' + esc(f.year) + '</small>' : ''}
+      </button>${saveButton(fi)}</article>`;
+  }
+  function openDirector(i) {
+    const d = ix.data.directors[i], [name] = L.dname(d);
+    const native = L.lang === 'zh' ? d.native || d.en : '';
+    const place = [L.country(d.country), L.continent(d.continent)].filter(Boolean).join(' · ');
+    const stats = [d.n && t('films', d.n), d.top10 && t('top10', d.top10),
+      d.s5 && t('s5', d.s5), d.s4 && t('s4', d.s4)].filter(Boolean);
+    const films = ix.data.films;
+    const ids = [...ix.filmsOf[i]].sort((a,b) => (films[b].year || 0) - (films[a].year || 0));
+    detail(`<article class="film-sheet director-sheet">
+      <div class="crumb">${esc(t('title'))} · ${t('bmDir')} &gt; ${esc(name)}</div>
+      <div class="portrait">${avatar(d, true, 400)}
+        <div><h2 id="director-name">${esc(name)}</h2>
+        ${native && native !== name ? '<div class="original">' + esc(native) + '</div>' : ''}
+        <div class="bio">${d.tier ? badge(d) : ''}${place ? '<span>' + esc(place) + '</span>' : ''}
+        ${d.span ? '<span>' + esc(d.span) + '</span>' : ''}</div></div>
+        ${stats.length ? '<div class="director-stats">' + stats.map(x => '<span>' + x + '</span>').join('') + '</div>' : ''}
+      </div>
+      ${ids.length ? `<section><h3>${t('bmFilm')}</h3>
+        <div class="film-wall">${ids.map(directorTile).join('')}</div></section>` : ''}
+      <div class="film-links">${credit()}</div>
+    </article>`);
+    dialog.classList.add('film-view');
+    dialog.setAttribute('aria-labelledby', 'director-name');
+    $('#close').focus({ preventScroll: true });
+  }
   function festMetrics(fest, hit) {
     const names = [...new Set(hit.flatMap((f) => f.d))];
     return (
@@ -380,12 +475,12 @@
       [a, b] = L.dname(d);
     return `<div class="dir-line">${t('director')}<button class="author" data-director="${i}">${esc(a)} ↗</button>${b ? ` <span class="alt">${esc(b)}</span>` : ''}${badge(d)} <span class="muted">${esc(t('dirLine', d.n, L.country(d.country)))}</span></div>`;
   }
-  function avatar(d, link) {
+  function avatar(d, link, size = 120) {
     const ini = esc(
       ([...(L.lang === 'en' ? d.en || d.name : d.name).replace(/[^\p{L}]/gu, '')][0] || '?').toUpperCase()
     );
     if (!d.img) return `<span class="avatar ini">${ini}</span>`;
-    const img = `<img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d.img)}?width=120" onerror="this.parentNode.outerHTML='<span class=&quot;avatar ini&quot;>${ini}</span>'">`;
+    const img = `<img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d.img)}?width=${size}" onerror="this.parentNode.outerHTML='<span class=&quot;avatar ini&quot;>${ini}</span>'">`;
     return link
       ? `<a class="avatar" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(d.img)}" target="_blank" rel="noopener" title="Wikimedia Commons">${img}</a>`
       : `<span class="avatar">${img}</span>`;
@@ -406,7 +501,7 @@
     ];
     const films = ix.filmsOf[i];
     const av = avatar(d, true);
-    return `<div class="card"><div class="dhead">${av}<div><h3>${esc(a)}${badge(d)}</h3>
+    return `<div class="card"><div class="dhead">${av}<div><h3><button class="author" data-director="${i}">${esc(a)} ↗</button>${badge(d)}</h3>
       ${alt.length ? `<div class="alt">${esc(alt.join(' / '))}</div>` : ''}</div></div>
       <div class="stats"><span>${esc(L.country(d.country))} · ${esc(L.continent(d.continent))}</span><span>${t('films', d.n)}</span>
         ${d.recent ? `<span>${t('recent', d.recent)}</span>` : ''}${d.top10 ? `<span>${t('top10', d.top10)}</span>` : ''}
@@ -502,7 +597,7 @@
   async function openFilm(fi) {
     const f = ix.data.films[fi];
     detail(filmBody(fi, {}, {}));
-    const dialog = $('#detail'), initial = $('.film-sheet');
+    const initial = $('.film-sheet');
     dialog.classList.add('film-view');
     dialog.setAttribute('aria-labelledby', 'film-name');
     $('#close').focus({ preventScroll: true });
@@ -1074,7 +1169,7 @@
   }
 
   // ---------- browse ----------
-  const bState = { ready: false, shown: 60, open: new Set(), mode: 'f' };
+  const bState = { ready: false, shown: 60, mode: 'f' };
   const RANK = { 核心: 0, 常客: 1, 入选1部: 2 };
   function opt(v, label, cur) {
     return `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
@@ -1199,23 +1294,12 @@
         .map((i) => {
           const d = D[i],
             [a, b] = L.dname(d);
-          const row = `<button aria-expanded="${bState.open.has(i)}" class="brow" data-i="${i}">${avatar(d, false)}<div><span class="nm">${esc(a)}</span>${b ? `<span class="alt">${esc(b)}</span>` : ''}${badge(d)}</div><div class="meta">${esc(L.country(d.country))} · ${esc(t('dirLine', d.n, ''))}<br>${esc(d.span || '')}</div></button>`;
-          return row + (bState.open.has(i) ? `<div class="bopen">${directorCard(i, true)}</div>` : '');
+          return `<button aria-haspopup="dialog" class="brow" data-director="${i}">${avatar(d, false)}<div><span class="nm">${esc(a)}</span>${b ? `<span class="alt">${esc(b)}</span>` : ''}${badge(d)}</div><div class="meta">${esc(L.country(d.country))} · ${esc(t('dirLine', d.n, ''))}<br>${esc(d.span || '')}</div></button>`;
         })
         .join('') +
       (list.length > shown.length
         ? `<button id="bf-more" class="ghost">${esc(t('bfMore', Math.min(60, list.length - shown.length)))}</button>`
         : '');
-    $('#bf-list')
-      .querySelectorAll('.brow')
-      .forEach(
-        (el) =>
-          (el.onclick = () => {
-            const i = +el.dataset.i;
-            bState.open.has(i) ? bState.open.delete(i) : bState.open.add(i);
-            browse();
-          })
-      );
     const more = $('#bf-more');
     if (more)
       more.onclick = () => {
@@ -1322,7 +1406,6 @@
         if (!ix || bState.mode === b.dataset.m) return;
         bState.mode = b.dataset.m;
         bState.shown = 60;
-        bState.open.clear();
         browseControls();
         browse();
       })
@@ -1438,7 +1521,9 @@
     sug.items = [];
   }
   $('#q').addEventListener('input', suggest);
-  $('#q').addEventListener('blur', () => setTimeout(() => ($('#sugg').hidden = true), 100));
+  $('#q').addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement !== $('#q')) $('#sugg').hidden = true;
+  }, 100));
   $('#q').addEventListener('keydown', (e) => {
     if ($('#sugg').hidden || !sug.items.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -1492,6 +1577,9 @@
       ix = M.buildIndex(data);
       setupCover();
       applyStatic();
+      const record = readRecord();
+      const restored = !!history.state?.record;
+      if (record) setURL({ film: null, director: null });
       const u = new URLSearchParams(location.search),
         h = u.get('q') || new URLSearchParams(location.hash.slice(1)).get('q');
       if (u.get('bm') === 'd' || (u.get('tab') === 'browse' && !u.get('bm'))) bState.mode = 'd';
@@ -1521,6 +1609,10 @@
         }
       } else if (u.get('tab')) showTab(u.get('tab'));
       else if (u.get('bm')) showTab('browse');
+      if (record) {
+        if (restored) history.replaceState({ record: true }, '', location.href);
+        openRecord(...record);
+      }
     })
     .catch((e) => {
       document.body.classList.remove('cover');
