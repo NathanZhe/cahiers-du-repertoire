@@ -191,29 +191,63 @@ if os.path.exists(_tp): POS.update(json.load(open(_tp)))  # TMDB first, Wikidata
 for f in F:
     p = POS.get(f['db'] or '')
     if p: f['img'] = p if p.startswith('http') else 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(p) + '?width=300'
-# TMDB 简介（已按导演+年份/片名核对过的匹配）：按豆瓣编号末两位分片写到 data/overviews/NN.json，影片带 ov=1 表示有简介
-_op = os.path.join(os.path.dirname(raw_p), 'tmdb_overviews.json')
-if os.path.exists(_op):
-    _t2s = OpenCC('t2s')
-    OV = json.load(open(_op)); shards = collections.defaultdict(dict)
-    for f in F:
-        v = OV.get(f['db'] or '')
-        if not v: continue
+# 详情页数据：TMDB 简介/主演/片长/国家/语言/类型/IMDb（只用核对过的匹配），手册年度十佳名次，编辑个人十佳
+# 简介、主演、编辑十佳按豆瓣编号末两位分片写到 data/overviews/NN.json，影片带 ov=1 表示有分片条目
+_bd = os.path.dirname(raw_p); _sd = os.path.dirname(os.path.abspath(__file__))
+_rl = _ff.get('relink', {})
+_ld = lambda p, d=None: json.load(open(p)) if os.path.exists(p) else d
+_fdb = {f['db'] for f in F if f['db']}
+_rk = lambda k: k if k in _fdb else _rl.get(k, k)  # 已是现有影片的编号就不再 relink（如 1389923 两部《奇遇》）
+CEN = _ld(os.path.join(_bd, 'tmdb_cast_en.json'), {})
+OV = _ld(os.path.join(_bd, 'tmdb_overviews.json'), {}); FACT = _ld(os.path.join(_bd, 'tmdb_facts.json'), {})
+ED = {}
+for k, v in _ld(os.path.join(_sd, 'editor_top10.json'), {'films': {}})['films'].items(): ED.setdefault(_rk(k), []).extend(v)
+RANK = {}
+_rp = os.path.join(_sd, 'top10_ranks.txt')
+if os.path.exists(_rp):
+    for e in open(_rp).read().split():
+        k, v = e.split(':', 1); k = _rk(k)
+        for x in v.split(','):
+            m = re.match(r'(\d{4}s?)\.(\d+)(t?)$', x)
+            if m: RANK.setdefault(k, []).append(dict({'y': int(m[1]) if m[1].isdigit() else m[1], 'n': int(m[2])}, **({'tie': True} if m[3] else {})))
+_t2s = OpenCC('t2s'); shards = collections.defaultdict(dict)
+_clean = lambda x: re.sub(r'\s*(\[[^\]]{1,30}\]|【[^】]{1,30}】|\(TIFF\))\s*$', '', re.sub(r'\n{2,}', '\n', re.sub(r'[ \t]*(?:\u3000\u3000|\r?\n)[\s\u3000]*', '\n', x)).strip()).strip()
+for f in F:
+    db = f['db'] or ''
+    if not db: continue
+    ent = {}
+    v = OV.get(db)
+    if v:
         tr = v.get('tr', {})
         zh = next((tr[k]['o'] for k in ('zh-CN', 'zh-SG') if tr.get(k, {}).get('o')), '')
         if not zh:
             zt = next((tr[k]['o'] for k in ('zh-TW', 'zh-HK') if tr.get(k, {}).get('o')), '')
             zh = _t2s.convert(zt) if zt else ''
-        en = v.get('en') or ''
-        zh, en = (re.sub(r'\n{2,}', '\n', re.sub(r'[ \t]*(?:\u3000\u3000|\r?\n)[\s\u3000]*', '\n', x)).strip() for x in (zh, en))
+        zh, en = _clean(_t2s.convert(zh)), _clean(v.get('en') or '')
         if not f['en'] and v.get('en_title') and v['en_title'] != f['orig']: f['en'] = v['en_title']
-        if zh or en:
-            shards[f['db'][-2:].rjust(2, '0')][f['db']] = {k: x for k, x in (('zh', zh), ('en', en)) if x}
-            f['ov'] = 1
-    od = os.path.join(os.path.dirname(out_p), 'overviews'); os.makedirs(od, exist_ok=True)
-    for fn in os.listdir(od): os.remove(os.path.join(od, fn))
-    for k, m in shards.items(): json.dump(m, open(os.path.join(od, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    print('overviews', sum(len(m) for m in shards.values()), 'shards', len(shards))
+        if zh: ent['zh'] = zh
+        if en: ent['en'] = en
+    x = FACT.get(db)
+    if x:
+        if x.get('runtime'): f['rt'] = x['runtime']
+        if x.get('countries'): f['c'] = x['countries']
+        lg = [l for l in [x.get('olang')] + x.get('langs', []) if l and l != 'xx']
+        if lg: f['lg'] = list(dict.fromkeys(lg))
+        if x.get('genres'): f['g'] = x['genres']
+        if x.get('imdb'): f['imdb'] = x['imdb']
+        if x.get('cast'):
+            ent['cast'] = [c['n'] for c in x['cast']]
+            ce = CEN.get(db) or []
+            ent['cast_en'] = [ce[i] if i < len(ce) and ce[i] else c['n'] for i, c in enumerate(x['cast'])]
+    if db in RANK and f['t']: f['r'] = RANK[db]
+    if db in ED: ent['ed'] = ED[db]
+    if ent:
+        shards[db[-2:].rjust(2, '0')][db] = ent; f['ov'] = 1
+od = os.path.join(os.path.dirname(out_p), 'overviews'); os.makedirs(od, exist_ok=True)
+for fn in os.listdir(od): os.remove(os.path.join(od, fn))
+for k, m in shards.items(): json.dump(m, open(os.path.join(od, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+import shutil; shutil.copy(os.path.join(_sd, 'names.json'), os.path.join(os.path.dirname(out_p), 'names.json'))
+print('detail entries', sum(len(m) for m in shards.values()), 'ranks', sum(1 for f in F if f.get('r')), 'facts', sum(1 for f in F if f.get('rt')), 'editors', sum(1 for m in shards.values() for e in m.values() if 'ed' in e))
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))
