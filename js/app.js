@@ -228,7 +228,7 @@
       midnight = setTimeout(() => renderCover(), Math.max(1, day.next - Date.now() + 50));
     }
     $('#random-still').hidden = !daily;
-    $('#today-still').hidden = true;
+    if (!random) $('#today-still').hidden = true; // keep 回到今日 steady while shuffling
     $('#feature').setAttribute('aria-busy','true');
     if (!random) {
       shownCover = null;

@@ -87,6 +87,17 @@
     document.addEventListener('pointerleave', () => active?.classList.remove('tilt'));
   }
 
+  /* 5. Cover still: slow drift with the cursor (the still itself does a slow push-in in CSS). */
+  const feature = document.getElementById('feature');
+  if (feature && finePointer) {
+    feature.addEventListener('pointermove', (e) => {
+      const r = feature.getBoundingClientRect();
+      feature.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      feature.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    }, { passive: true });
+    feature.addEventListener('pointerleave', () => { feature.style.setProperty('--px', 0); feature.style.setProperty('--py', 0); });
+  }
+
   /* 7. Adding to the watchlist: a small disc flies to the 想看 counter. */
   document.addEventListener('click', (e) => {
     const b = e.target.closest?.('button[data-save]');
