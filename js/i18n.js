@@ -24,10 +24,28 @@
       wdFail: e => `联网查询失败（${e}），请稍后再试。`, festNone: '还没有导入电影节片单。电影节公布片单后会出现在这里。', festLoading: '加载中…',
       festSummary: (n, h) => `共 ${n} 部，其中 <b>${h}</b> 部出自手册好评导演。`, festLink: '官方片单 ↗', festUpdated: d => ' · 更新于 ' + d,
       festRest: n => `其余 ${n} 部（导演不在手册名单）`, festDefault: '片单',
-      about: (nd, nf, a, b, c, v, src) => `<p>名单来自《电影手册》历年好评影片的整理：原始好评片单、各主编时期豆列、历年十佳、Allociné 上的手册四星和五星评分等，共 <b>${nd}</b> 位导演、<b>${nf}</b> 部影片。</p>
-        <p>分档按导演入选手册好评片单的片数：<span class="badge b-核心">核心</span> 5 部以上（${a} 位）、<span class="badge b-常客">常客</span> 2–4 部（${b} 位）、<span class="badge b-入选1部">入选1部</span>（${c} 位）。</p>
-        <p>导演的中文名来自豆瓣；英文名、原名，以及名单以外影片的导演信息来自豆瓣和 <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>。</p>
-        <p>数据版本：${v}（${src}）</p>`,
+      faq: [
+        [
+          "本站和《电影手册》是什么关系？",
+          "没有关系。本站是影迷个人制作的非官方索引，未获《电影手册》认可，不代表其立场。提到刊名仅为说明信息来源。本站不使用杂志的 Logo、封面或版式。想读原文评论，请支持正版。"
+        ],
+        [
+          "本站收录的内容有版权吗？",
+          "本站只收录片名、导演、年份、十佳名次、星级等事实信息，并注明来自哪份片单。不收录、不转载手册的文章和评论。豆列是整理者的劳动成果，本站注明整理者并链接原豆列。"
+        ],
+        [
+          "海报、简介和导演照片来自哪里？",
+          "简介与海报通过 TMDB 公开接口获取，海报版权属于片方或发行方。导演资料来自 Wikidata（公共领域 CC0）。导演照片来自 Wikimedia Commons，版权归各摄影者，按各自许可证使用。"
+        ],
+        [
+          "我们不做哪些事？",
+          "不收费、不放广告、不卖数据。不搬运豆瓣、Letterboxd、Allociné 的评分和短评，只放链接。不提供任何电影的观看或下载资源。"
+        ],
+        [
+          "如果我是权利人或整理者，想修改或删除？",
+          "请通过下方反馈方式联系，我们会在核实后尽快修改或删除。"
+        ]
+      ],
       foot: (v, nd, nf) => `数据版本 ${v} · ${nd} 位导演 · ${nf} 部影片 · 非官方的影迷工具，与《电影手册》杂志无关`, toggle: 'EN',
     },
     en: {
@@ -50,10 +68,28 @@
       wdFail: e => `Online lookup failed (${e}). Please try again later.`, festNone: 'No festival line-ups imported yet. They will appear here once announced.', festLoading: 'Loading…',
       festSummary: (n, h) => `${n} films, <b>${h}</b> by directors favoured by Cahiers.`, festLink: 'Official line-up ↗', festUpdated: d => ' · updated ' + d,
       festRest: n => `Other ${n} films (directors not on the list)`, festDefault: 'Line-up',
-      about: (nd, nf, a, b, c, v, src) => `<p>The list is compiled from films favoured by Cahiers du cinéma over the years: the original selections, lists for each editorial era, the annual top 10s, and Cahiers' 4- and 5-star ratings on Allociné. It covers <b>${nd}</b> directors and <b>${nf}</b> films.</p>
-        <p>Tiers by number of selected films: <span class="badge b-核心">Core</span> 5 or more (${a}), <span class="badge b-常客">Regular</span> 2–4 (${b}), <span class="badge b-入选1部">One film</span> (${c}).</p>
-        <p>Chinese names come from Douban; English and original names, and directors of films not on the list, come from Douban and <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>.</p>
-        <p>Data version: ${v} (${src})</p>`,
+      faq: [
+        [
+          "Is this site affiliated with Cahiers du cinéma?",
+          "No. This independent fan project is neither endorsed by the magazine nor representative of its views. We name the magazine to identify our source and do not use its logo, covers or layouts. Please support the magazine by reading its original reviews on its website."
+        ],
+        [
+          "What material does the index reproduce?",
+          "We record facts such as titles, directors, years, rankings and star ratings, with links to the source lists. We do not reproduce articles or reviews from Cahiers. We credit the curators of the Douban lists and link to their work."
+        ],
+        [
+          "Where do the posters, synopses and portraits come from?",
+          "Posters and synopses come through the TMDB API. Poster rights belong to the producers or distributors. Director data comes from Wikidata (CC0). Portraits from Wikimedia Commons belong to their photographers and are used under their respective licences."
+        ],
+        [
+          "What does this site exclude?",
+          "The site is free, carries no advertising and does not sell data. We link to Douban, Letterboxd and Allociné without copying their user ratings or reviews. We offer no film streams or downloads."
+        ],
+        [
+          "How can a rights holder or curator request a correction or removal?",
+          "Please contact us using the feedback link below. We will review your request and make any necessary changes or removals promptly."
+        ]
+      ],
       foot: (v, nd, nf) => `Data ${v} · ${nd} directors · ${nf} films · An unofficial fan project, not affiliated with Cahiers du cinéma`, toggle: '中文',
     }
   };
