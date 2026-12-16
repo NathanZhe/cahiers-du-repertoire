@@ -720,8 +720,10 @@ nav {
   border-radius: 50%;
   width: 32px;
   height: 32px;
-  line-height: 30px;
-  font-size: 21px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
   box-shadow: 0 1px 5px #19160035;
   transition: transform 0.2s;
 }
@@ -1832,7 +1834,7 @@ body:not(.cover) header:after {
   .cover header .wrap nav {
     display: flex;
     position: absolute;
-    left: calc(193 * var(--u));
+    left: calc(221 * var(--u));
     right: auto;
     top: calc(56 * var(--u));
     transform: translateY(-50%);
@@ -2708,7 +2710,7 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
   #filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #filters:not(.expanded) select { display: none; }
   #filters select { font-size: 14px; }
-  #bf-period { grid-column: 1/-1; }
+
 }
 
 /* Cahiers lists and editors */
@@ -3046,7 +3048,7 @@ header .wrap nav, .list-tabs { justify-content: flex-start; }
   html[lang=en] body header .wrap nav { flex-wrap: wrap; }
 
   html[lang=en] header #saved-count { display: none; }
-  #bf-runtime { grid-column: 1/-1; }
+
 }
 body.cover #tab-search .query, body.cover #tab-search .query :is(#q,#go,#batchToggle,#sugg) {
   outline: none; box-shadow: none; border-radius: 0;
@@ -3147,13 +3149,11 @@ body.cover #tab-search .query :is(#q,#go,#batchToggle,#sugg) { border: none; }
   .programme-card h4 { font-size:15px; }
 }
 .programme-card img.poster-only { object-fit:contain; background:#191814; }
-@media (min-width:760px) {
-  html[lang=en] #bf-runtime { grid-column:span 2; }
-}
+
 
 /* Shared navigation on the cover and inside the archive */
-header { --nav-gap:clamp(11px,1.6vw,24px); --nav-size:clamp(13px,1.15vw,17px); }
-html[lang=en] header { --nav-gap:clamp(8px,.78vw,16px); --nav-size:clamp(12px,1vw,16px); }
+header { --nav-gap:clamp(11px,1.36vw,24px); --nav-size:clamp(14px,1.25vw,18px); }
+html[lang=en] header { --nav-gap:clamp(8px,.7vw,15px); --nav-size:clamp(12px,1.02vw,16px); }
 html body header .wrap nav { gap:var(--nav-gap); align-items:center; }
 html body header .wrap nav button.tab {
   display:block; padding:6px 0; min-height:0; color:#151510;
@@ -3197,9 +3197,42 @@ html body header .wrap nav button.tab:hover { border-bottom-color:#15151088; }
   #more-filters::after { content:' ＋'; }
   #more-filters[aria-expanded=true]::after { content:' −'; }
   #filters.film-filters:not(.show-extra) .extra { display:none; }
-  #filters.film-filters { grid-template-columns:1.35fr repeat(4,minmax(0,1fr)); }
-  #filters.film-filters :is(#bf-text,#bf-sort) { grid-column:auto; }
+  #filters.film-filters { grid-template-columns:repeat(6,minmax(0,1fr)); }
+
   #filters.film-filters .extra { order:1; }
-  #filters.film-filters #bf-runtime { grid-column:span 2; }
-  #filters.film-filters #bf-period { grid-column:span 2; }
+
+}
+
+/* The initial route is known before data is available. */
+.opening-view #tab-search { display:none; }
+.pin svg { display:block; width:58%; height:58%; pointer-events:none; }
+.pick-only {
+  display:inline-block; margin:5px 0; padding:2px 6px; background:var(--y); color:#151510;
+  font-size:12px; line-height:1.45; border-radius:3px; font-weight:600;
+}
+.list-title + .pick-only { margin-inline-start:8px; }
+.records strong + strong { margin-top:12px; }
+#filters.film-filters #bf-sort { grid-column:auto; }
+#filters.film-filters :is(input,select) { height:44px; box-sizing:border-box; text-overflow:ellipsis; }
+@media (min-width:701px) and (max-width:980px) {
+  #filters.film-filters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+.programme-card em { display:block; }
+.programme-list { list-style:none; padding:0; margin:0; }
+.programme-list li { padding:9px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.45; }
+.programme-list span { color:var(--muted); }
+.programme-list span::before { content:' · '; margin-inline:5px; }
+html[lang=en] .cover .mast .intro { letter-spacing:.035em; text-wrap:balance; }
+@media (min-width:760px) {
+  html[lang=en] .cover .mast .intro { font-size:calc(17 * var(--u)); max-width:calc(535 * var(--u)); }
+  .cover header .wrap #lang { font-size:calc(14 * var(--u)); }
+  .cover header .wrap #theme { font-size:calc(18 * var(--u)); }
+}
+@media (min-width:1240px) {
+  html[lang=en] .cover header .wrap nav { left:calc(189 * var(--u)); }
+  html[lang=en] .cover header .logo img.cn { width:calc(104 * var(--u)); margin-top:calc(13 * var(--u)); }
+}
+@media (max-width:759px) {
+  .cover header .wrap #lang { font-size:12px; }
+  .cover header .wrap #theme { font-size:16px; }
 }
