@@ -103,7 +103,10 @@ _HAN = re.compile(r'[\u4e00-\u9fff]')
 def split_douban(title):
     # 豆瓣标题 "中文名 原名"：第一段含汉字就是中文名，其余是原名；没有汉字时中外文相同
     a = title.split(' ', 1)
-    if _HAN.search(a[0]) and len(a) == 2: return a[0], a[1]
+    if _HAN.search(a[0]) and len(a) == 2:
+        m = re.match(r'(第[一二三四五六七八九十百零\d]+季)\s+(.*)', a[1])
+        if m: return a[0] + ' ' + m.group(1), m.group(2)
+        return a[0], a[1]
     return title, title
 PERIOD_END = {'Bazin/Doniol-Valcroze/Rivette': 1968, 'Comolli/Daney': 1980, 'Toubiana': 1990, 'Jousse/de Baecque/Tesson': 2002, 'Frodon': 2009, 'Delorme': 2020, 'Uzal': 9999}
 # 总表导演写错、由 Nathan 确认过的修正：新增导演、整行删除、改导演

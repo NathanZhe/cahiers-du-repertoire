@@ -67,6 +67,12 @@
    "country": "美国",
    "continent": "北美洲",
    "q": "Q295445"
+  },
+  {
+   "name": "Amei Wallach",
+   "en": "Amei Wallach",
+   "country": "美国",
+   "continent": "北美洲"
   }
  ],
  "dirs": {
@@ -86,6 +92,10 @@
   "33426012": [
    "Hadrien La Vapeur",
    "Corto Vaclav"
+  ],
+  "3675105": [
+   "马里昂·卡乔里",
+   "Amei Wallach"
   ]
  },
  "drop": [
