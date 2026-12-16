@@ -103,8 +103,6 @@ html.motion body.cover #feature::before {
 /* ================= Round 2 (trimmed 12-16 per Nathan) ================= */
 /* Detail sheet: entrance animations run once; parts app.js swaps in later don't restart them. */
 .motion #detail-body .no-anim, .motion #detail-body .no-anim * { animation: none !important; }
-.motion #detail.anim-in #detail-body .film-sheet h2 { animation: focus-pull .9s cubic-bezier(.2,.8,.2,1) backwards; }
-@keyframes focus-pull { 0% { filter: blur(10px); opacity: .3; } 60% { filter: blur(1px); opacity: 1; } 100% { filter: none; } }
 .motion #detail.anim-in #detail-body :is(.film-tags > span, .bio .badge) { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) .4s backwards; }
 @keyframes stamp { 0% { opacity: 0; transform: scale(2) rotate(-10deg); } 60% { opacity: 1; transform: scale(.95) rotate(-1deg); } 100% { transform: none; } }
 
