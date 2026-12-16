@@ -359,25 +359,6 @@ button.ghost {
 #bf-more {
   margin: 14px 0;
 }
-.seg {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 10px;
-}
-.seg button {
-  font: 13px inherit;
-  padding: 6px 14px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-.seg button.on {
-  background: var(--fg);
-  color: var(--bg);
-}
 .poster {
   flex: none;
   width: 34px;
@@ -641,25 +622,6 @@ nav {
   padding-top: 25px;
   padding-bottom: 32px;
   line-height: 1.7;
-}
-.seg {
-  border: 0;
-  gap: 23px;
-  overflow: visible;
-  margin-bottom: 22px;
-}
-.seg button {
-  font:
-    bold 22px 'Songti SC',
-    Georgia,
-    serif;
-  padding: 0;
-  border-bottom: 5px solid transparent;
-}
-.seg button.on {
-  color: var(--fg);
-  background: none;
-  border-color: var(--y);
 }
 .reset {
   float: right;
@@ -1012,9 +974,6 @@ dialog .grid {
   }
   .tab {
     font-size: 13px;
-  }
-  .seg button {
-    font-size: 18px;
   }
   .card {
     padding: 10px;
@@ -1418,10 +1377,22 @@ body.cover {
   background: center/contain no-repeat
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23ffd420' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='m16 16 8 8'/%3E%3C/svg%3E");
 }
-.cover .query:focus-within {
-  box-shadow:
-    0 0 0 3px var(--y),
-    0 0 0 5px #11100c;
+/* The yellow page surrounds the field, so keep the focus edge and fill distinct. */
+body.cover .query {
+  border: 3px solid transparent;
+  transition: background-color .15s, border-color .15s;
+}
+body.cover .query:focus-within {
+  border-color: var(--y);
+  background-color: #302b19;
+}
+.cover .query :is(#go, #batchToggle):focus-visible {
+  outline: none;
+  background-color: #665414;
+  color: var(--y);
+}
+@media (forced-colors: active) {
+  body.cover .query:focus-within { border-color: Highlight; }
 }
 .cover #q {
   color: var(--y);
@@ -2204,12 +2175,9 @@ dialog {
 .cover #featureTitle {
   white-space: normal;
 }
-#tab-search:not(.multi) .query:focus-within {
+body:not(.cover) #tab-search:not(.multi) .query:focus-within {
   outline: 2px solid currentColor;
   outline-offset: 3px;
-}
-.cover #tab-search:not(.multi) .query:focus-within {
-  outline-color: #151510;
 }
 .cover .query .sugg {
   color: #151510;
@@ -2424,7 +2392,7 @@ select:focus-visible {
   .cover #theme { width: 23px; }
   .cover header .wrap, .cover nav { gap: 2vw; }
 }
-.filters select {
+.filters select, #list-year {
   appearance: none;
   padding-right: 34px;
   padding-left: 11px;
@@ -2766,16 +2734,32 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
 }
 
 /* Cahiers lists and editors */
-.list-entries, .list-tabs, .list-tools {
+.list-tabs, .list-tools {
   display: flex;
   align-items: center;
   gap: 24px;
 }
-.list-entries { display: inline-flex; margin-left: 28px; vertical-align: top; line-height: 32px; }
-.list-tabs { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-.list-tabs strong { border-bottom: 4px solid var(--y); }
-.list-entries a, .list-tabs a, .list-tools a, .editor-grid a { text-decoration: none; }
-.list-entries a:hover, .list-tabs a:hover, .list-tools a:hover, .list-title:hover,
+.list-tabs {
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  gap: 26px;
+}
+.list-tabs a {
+  font: bold 21px/1.4 'Songti SC', Georgia, serif;
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 8px;
+  border-bottom: 4px solid transparent;
+  white-space: nowrap;
+}
+.list-tabs a:hover, .list-tabs a[aria-current] { color: var(--fg); }
+.list-tabs a[aria-current] { border-color: var(--y); }
+@media (min-width: 701px) {
+  #tab-browse { position: relative; }
+  #tab-browse .reset { position: absolute; top: 31px; right: 0; }
+}
+.list-tools a, .editor-grid a { text-decoration: none; }
+.list-tools a:hover, .list-title:hover,
 .records a { text-decoration: underline; text-underline-offset: 4px; }
 #tab-lists {
   --serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
@@ -2786,7 +2770,16 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
 #list-content h2 { font: bold 26px/1.35 var(--serif); margin: 36px 0 14px; }
 .list-tools { justify-content: space-between; color: var(--muted); }
 .list-tools span { opacity: .55; }
-.list-tools select, #editor-search {
+#list-year {
+  padding: 9px 36px 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#editor-search {
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--fg);
@@ -2825,12 +2818,14 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
 .editor-picks .list-title { font-size: 18px; }
 .editor-picks .original, .editor-picks .list-by { margin: 2px 0 0; font-size: 14px; }
 .unlinked > div:last-child { grid-column: 2/-1; }
+.unlinked .author { color: var(--fg); line-height: 1.8; }
+.unlinked .author:hover { text-decoration-color: var(--y); }
 @media (max-width: 700px) {
-  .list-entries { font-size: 13px; margin-left: 12px; gap: 12px; line-height: 24px; }
   #tab-browse .reset { display: block; float: none; margin-left: auto; margin-bottom: -22px; line-height: 22px; }
-  .list-tabs { gap: 10px; justify-content: space-between; font-size: 14px; }
+  .list-tabs { gap: 6px; justify-content: space-between; margin-bottom: 16px; }
+  .list-tabs a { font-size: clamp(13px, 4vw, 17px); }
   .list-tools { gap: 5px; font-size: 13px; }
-  .list-tools select { padding: 8px 4px; max-width: 48%; font-size: 14px; }
+  #list-year { max-width: 44%; font-size: 14px; }
   #list-content h1 { margin: 22px 0; }
   .ranked li { grid-template-columns: 36px 74px minmax(0,1fr); gap: 12px; padding: 16px 0; }
   .place { font-size: 32px; }

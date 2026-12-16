@@ -396,8 +396,6 @@
     $('#q').placeholder = t('placeholder');
     $('#lang').textContent = t('toggle');
     $('#share').textContent = t('share');
-    $('#list-entries').innerHTML = listLink('top10', 'latest', tr('年度十佳 ↗','Top 10 ↗')) +
-      listLink('editors', 1, tr('编辑 ↗','Editors ↗'));
     $('#bf-text').placeholder = t(bState.mode === 'f' ? 'bfFText' : 'bfText');
     head();
     refreshIssue();
@@ -1258,13 +1256,33 @@
   }
   function listNav(active) {
     const items = [
-      ['bm', 'f', tr('好评电影', 'Films')],
-      ['bm', 'd', tr('好评导演', 'Directors')],
+      ['bm', 'd', t('bmDir')],
+      ['bm', 'f', t('bmFilm')],
       ['top10', 'latest', tr('年度十佳', 'Top 10')],
-      ['editors', 1, tr('编辑', 'Editors')]
+      ['editors', 1, t('editorsPicks')]
     ];
-    return items.map(([key, value, label]) => key === active
-      ? '<strong aria-current="page">' + label + '</strong>' : listLink(key, value, label)).join('');
+    return items.map(([key, value, label]) => {
+      const mode = key === 'bm' ? value : key;
+      const current = mode === active ? ' aria-current="page"' : '';
+      const data = key === 'bm' ? ` data-m="${value}"` : '';
+      return `<a href="${esc(listURL(key, value))}"${data}${current}>${esc(label)}</a>`;
+    }).join('');
+  }
+  function directorLink(i) {
+    return `<button class="author" data-director="${i}">${esc(L.dname(ix.data.directors[i])[0])}</button>`;
+  }
+  function pickDirectors(item) {
+    const ids = (item.di || []).filter(i => Number.isInteger(i) && ix.data.directors[i]);
+    if (!ids.length) return esc(item.d);
+    const names = ids.map(directorLink);
+    // Keep unmatched co-directors as plain credits, even if their names resemble indexed names.
+    const credits = (item.d || '').split(/\s+\/\s+/).filter(Boolean);
+    if (credits.length > ids.length) {
+      for (const name of credits) {
+        if (!ids.includes(M.directorByName(ix, name))) names.push(esc(name));
+      }
+    }
+    return names.join(' · ');
   }
   let dbIndex, listRequest = 0;
   const byRank = (a,b) => (a.n === 'sp' ? Infinity : a.n) - (b.n === 'sp' ? Infinity : b.n);
@@ -1274,11 +1292,14 @@
     const rank = item.n === 'sp' ? '<small>' + tr('特别提及', 'Special mention') + '</small>'
       : esc(item.n) + (item.tie ? '<small>' + tr('并列','tie') + '</small>' : '');
     const number = '<div class="place">' + rank + '</div>';
-    if (!f) return `<li class="unlinked">${number}<div>${esc(item.t)}
-      ${item.d ? '<small>' + esc(item.d) + '</small>' : ''}</div></li>`;
+    if (!f) {
+      const credits = pickDirectors(item);
+      return `<li class="unlinked">${number}<div>${esc(item.t)}
+        ${credits ? '<small>' + credits + '</small>' : ''}</div></li>`;
+    }
     const title = movieName(f);
     const subtitle = [f.orig !== title && f.orig, f.year].filter(Boolean).join(' · ');
-    const directors = f.d.map(i => `<button class="author" data-director="${i}">${esc(L.dname(ix.data.directors[i])[0])}</button>`)
+    const directors = f.d.map(directorLink)
       .concat(f.dn.map(displayName).filter(x => x && x !== '—').map(esc));
     return `<li>${number}
       <button class="list-art" data-film="${fi}" aria-label="${esc(title)}"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span></button>
@@ -1302,7 +1323,7 @@
       : '<span aria-disabled="true">' + label + '</span>';
     const decade = year.endsWith('s');
     return `<div class="list-tools">${step(-1,decade ? tr('← 上一年代','← Earlier') : tr('← 上一年','← Previous'))}
-      <select id="list-year" aria-label="年份 / Year">${all.map(y => opt(y, listName(y), year)).join('')}</select>
+      <select id="list-year" aria-label="年份 / Year">${all.map(y => opt(y, /s$/.test(y) ? tr(y.slice(0,-1) + ' 年代', y) : y, year)).join('')}</select>
       ${step(1,decade ? tr('下一年代 →','Later →') : tr('下一年 →','Next →'))}</div>
       <h1>${esc(listName(year))}</h1>${ranked(data[year])}`;
   }
@@ -1360,7 +1381,7 @@
     } else if (editor) root.innerHTML = editorPage(data,editor);
     else {
       const label = tr('搜索编辑姓名','Search editors');
-      root.innerHTML = `<h1>${tr('编辑个人十佳','Editors’ Top 10 lists')}</h1>
+      root.innerHTML = `<h1>${esc(t('editorsPicks'))}</h1>
         <input type="search" id="editor-search" placeholder="${label}" aria-label="${label}">
         <div id="editor-groups"></div>`;
       $('#editor-search').value = params.get('find') || '';
@@ -1511,9 +1532,7 @@
       )
       .join('');
     $('#bf-text').placeholder = t(fm ? 'bfFText' : 'bfText');
-    document
-      .querySelectorAll('#tab-browse .seg button')
-      .forEach((b) => b.classList.toggle('on', b.dataset.m === bState.mode));
+    $('#browse-tabs').innerHTML = listNav(bState.mode);
     bState.ready = true;
   }
   function yearsOf(i) {
@@ -1680,16 +1699,17 @@
       bq: v('#bf-text'),
     });
   }
-  document.querySelectorAll('#tab-browse .seg button').forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (!ix || bState.mode === b.dataset.m) return;
-        bState.mode = b.dataset.m;
-        bState.shown = 60;
-        browseControls();
-        browse();
-      })
-  );
+  $('#browse-tabs').onclick = e => {
+    const link = e.target.closest('[data-m]');
+    if (!link || !ix || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (bState.mode === link.dataset.m) return;
+    bState.mode = link.dataset.m;
+    bState.shown = 60;
+    browseControls();
+    browse();
+    $('#browse-tabs [aria-current]').focus({preventScroll: true});
+  };
   [...filmKeys.map(k => '#bf-' + k), '#bf-tier', '#bf-country', '#bf-era', '#bf-year', '#bf-tag', '#bf-sort'].forEach(
     (id) =>
       ($(id).onchange = () => {
