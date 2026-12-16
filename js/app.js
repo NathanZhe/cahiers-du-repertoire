@@ -159,12 +159,10 @@
     const f = ix.data.films[fi];
     const title = movieName(f);
     const directors = shortCredits(directorCredits(f), tr('、', ', '), creditName);
-    const parts = [title, directors && '· ' + directors, f.year];
-    $('#featureTitle').replaceChildren(...parts.filter(Boolean).map(text => {
-      const span = document.createElement('span');
-      span.textContent = text;
-      return span;
-    }));
+    // 两层：片名在上（大、粗），导演 · 年份在下（小、淡），长名字截断不挤成一团
+    const line = (cls, text) => { const span = document.createElement('span'); span.className = cls; span.textContent = text; return span; };
+    $('#featureTitle').replaceChildren(line('ft-title', title),
+      line('ft-meta', [directors, f.year].filter(Boolean).join(' · ')));
     $('#seq').textContent = fixed
       ? '0' + ([...fixedCovers.keys()].indexOf(fixed)+1) + ' / 0' + fixedCovers.size
       : random ? t('randomStill') : new Date(date).toLocaleDateString(L.lang, {month:'short',day:'numeric',timeZone:'UTC'});

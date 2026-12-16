@@ -3259,3 +3259,38 @@ html[lang=en] .cover .mast .intro { letter-spacing:.035em; text-wrap:balance; }
   .cover #seq { margin-right:0; }
   .cover #caption { bottom:16px; }
 }
+
+/* 封面剧照说明：片名一层、导演和年份一层，主次分明（Claude 12-16） */
+.cover #featureTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25em;
+  min-width: 0;
+}
+.cover #featureTitle .ft-title {
+  font-weight: 700;
+  font-size: 1.18em;
+  line-height: 1.25;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+.cover #featureTitle .ft-meta {
+  font-weight: 400;
+  font-size: 0.82em;
+  line-height: 1.3;
+  opacity: 0.72;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cover #caption { max-width: min(620px, 92%); }
+@media (max-width: 759px) {
+  .cover #caption { max-width: calc(100% - 24px); }
+  .cover #featureTitle .ft-meta { font-size: 0.9em; }
+}
