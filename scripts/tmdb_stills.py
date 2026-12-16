@@ -26,6 +26,12 @@ with cf.ThreadPoolExecutor(10) as ex:
         if n % 1000 == 0: print(n, flush=True)
 json.dump(C, open(cp, 'w'))
 ex_ = set(sys.argv[sys.argv.index('--exclude') + 1].split(',')) if '--exclude' in sys.argv else set()
+# 人工看过不合格的剧照（海报拼图、带字、宣传照等）：scripts/stills_reject.json {"db": ["/路径", ...] 或 "*"（整部不用）}
+RJ = json.load(open('scripts/stills_reject.json')) if os.path.exists('scripts/stills_reject.json') else {}
+for db, v in C.items():
+    r = RJ.get(db)
+    if r == '*': v['b'] = []
+    elif r: v['b'] = [b for b in v['b'] if b[0] not in r]
 # 候选：有无字高清剧照、TMDB 评分人数 ≥ 400（不太冷门）
 cand = [f for f in films if C.get(f['db'], {}).get('b') and C[f['db']]['vc'] >= 400 and f['db'] not in ex_]
 dec = lambda y: min(max(y // 10 * 10, 1920), 2020)
@@ -34,7 +40,8 @@ assert sum(quota.values()) == 366
 by = collections.defaultdict(list)
 for f in cand: by[dec(f['year'])].append(f)
 pick, perdir = [], collections.Counter()
-score = lambda f: (C[f['db']]['b'][0][1] * 2 + min(C[f['db']]['vc'], 20000) ** 0.5 / 20 + C[f['db']]['va'] / 2 + (1.5 if f['t'] else 0))
+# 偏向手册标记多的片（年度十佳、五星、多个时期），其次是 TMDB 评分；人气只做门槛
+score = lambda f: (C[f['db']]['b'][0][1] + C[f['db']]['va'] / 2 + (3 if f['t'] else 0) + (1.5 if f['s5'] else 0) + 0.7 * len(f['p']) + min(C[f['db']]['vc'], 5000) ** 0.5 / 40)
 spare = []
 for d0, q in quota.items():
     got = 0
