@@ -641,7 +641,7 @@
       f.dn.map(displayName).filter(x => x && x !== '—').map(x => '<p>' + esc(x) + '</p>').join('');
     const links = [
       [tr('豆瓣','Douban'), f.link || (f.db && 'https://movie.douban.com/subject/' + f.db + '/')],
-      ['Letterboxd', f.lb && 'https://letterboxd.com/film/' + f.lb + '/'],
+      ['Letterboxd', f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : f.imdb ? 'https://letterboxd.com/imdb/' + f.imdb + '/' : f.tm ? 'https://letterboxd.com/tmdb/' + f.tm + '/' : null],
       ['IMDb', f.imdb && 'https://www.imdb.com/title/' + f.imdb + '/']
     ].filter(([,url]) => url && /^https?:/.test(url))
       .map(([name,url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${name} ↗</a>`).join('');

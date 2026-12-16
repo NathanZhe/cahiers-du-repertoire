@@ -262,6 +262,7 @@ for f in F:
         if lg: f['lg'] = list(dict.fromkeys(lg))
         if x.get('genres'): f['g'] = x['genres']
         if x.get('imdb'): f['imdb'] = x['imdb']
+        elif x.get('kind') == 'movie' and not f.get('lb'): f['tm'] = x['id']   # Letterboxd 可用 /tmdb/ID 跳转
         if x.get('cast'):
             ent['cast'] = [c['n'] for c in x['cast']]
             ce = CEN.get(db) or []
