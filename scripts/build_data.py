@@ -125,6 +125,15 @@ for d in D:
 # 总表里被并进别的行、由 Nathan 确认拆出来的片
 for af in _ff.get('add_films', []):
     raw['films'].append(dict(af, link=f"https://movie.douban.com/subject/{af['db']}/", _added=True))
+# 没有豆瓣编号、其实是已有影片的重复行（多来自 Allociné）：把四星五星等标记并进目标影片后去掉
+_mg = {(m['title'], m['year']): m['into'] for m in _ff.get('merge', [])}
+_byd = {f['db']: f for f in raw['films'] if f['db']}
+for f in raw['films']:
+    tgt = None if f['db'] else _byd.get(_mg.get((f['zh'], f['year'])))
+    if tgt:
+        for k in ('top10', 's4', 's5'): tgt[k] = tgt.get(k) or f.get(k)
+        tgt['periods'] = list(dict.fromkeys(tgt['periods'] + f['periods'])); f['_merged'] = True
+raw['films'] = [f for f in raw['films'] if not f.get('_merged')]
 for f in raw['films']:
     if (f['db'] or '') in _ff.get('drop', []) and not f.get('_added'): continue
     nd = None if f.get('_added') else _ff['relink'].get(f['db'] or '')
@@ -229,7 +238,7 @@ for f in F:
         if en: ent['en'] = en
     x = FACT.get(db)
     if x:
-        if x.get('runtime'): f['rt'] = x['runtime']
+        if x.get('runtime') and x.get('kind') != 'tv': f['rt'] = x['runtime']  # 剧集只有单集时长，不显示
         if x.get('countries'): f['c'] = x['countries']
         lg = [l for l in [x.get('olang')] + x.get('langs', []) if l and l != 'xx']
         if lg: f['lg'] = list(dict.fromkeys(lg))
