@@ -11,7 +11,7 @@
       } catch {}
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/wordmark.svg?v=13" />
-    <link rel="stylesheet" href="css/style.css?v=17" />
+    <link rel="stylesheet" href="css/style.css?v=18" />
   </head>
   <body class="cover">
     <header>
@@ -101,6 +101,7 @@
           <button data-m="d" class="on" data-i18n="bmDir">好评导演</button
           ><button data-m="f" data-i18n="bmFilm">好评电影</button>
         </div>
+        <div class="list-entries" id="list-entries"></div>
         <button data-reset class="reset" data-zh="清空筛选" data-en="Clear filters">清空筛选</button>
         <button id="filter-toggle" aria-expanded="false" aria-controls="filters"></button>
         <div class="filters" id="filters">
@@ -120,6 +121,10 @@
         </div>
         <div id="bf-count" aria-live="polite" class="muted"></div>
         <div id="bf-list"></div>
+      </section>
+      <section class="panel" id="tab-lists">
+        <div class="list-tabs" id="list-tabs"></div>
+        <div id="list-content"></div>
       </section>
       <section id="tab-fest" class="panel">
         <div id="fest-list"></div>
@@ -158,8 +163,8 @@
       <div id="detail-body"></div>
     </dialog>
     <footer class="wrap muted" id="foot"></footer>
-    <script src="js/match.js?v=17"></script>
-    <script src="js/i18n.js?v=17"></script>
-    <script src="js/app.js?v=17"></script>
+    <script src="js/match.js?v=18"></script>
+    <script src="js/i18n.js?v=18"></script>
+    <script src="js/app.js?v=18"></script>
   </body>
 </html>
