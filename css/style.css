@@ -193,19 +193,6 @@ a {
   font-size: 12px;
   color: var(--muted);
 }
-.fest-item {
-  display: inline-block;
-  margin: 0 8px 8px 0;
-  padding: 4px 12px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  cursor: pointer;
-  background: var(--card);
-}
-.fest-item.active {
-  background: var(--accent);
-  color: var(--bg);
-}
 h2 {
   font-size: 18px;
   margin: 18px 0 6px;
@@ -806,15 +793,6 @@ dialog .grid {
   height: auto;
   aspect-ratio: 2/3;
 }
-.fest-item {
-  border-radius: 3px;
-  background: none;
-}
-.fest-item.active {
-  background: var(--y);
-  color: var(--fg);
-  border-color: var(--y);
-}
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1379,12 +1357,11 @@ body.cover {
 }
 /* The yellow page surrounds the field, so keep the focus edge and fill distinct. */
 body.cover .query {
-  border: 3px solid transparent;
+  border: 2px solid #151510;
   transition: background-color .15s, border-color .15s;
 }
 body.cover .query:focus-within {
-  border-color: var(--y);
-  background-color: #302b19;
+  border-color: #aa6900;
 }
 .cover .query :is(#go, #batchToggle):focus-visible {
   outline: none;
@@ -1411,7 +1388,7 @@ body.cover .query:focus-within {
   font-size: clamp(13px, 1.3vw, 20px);
   padding: 0 1.4vw;
   border: 0;
-  border-left: 1px solid #ffd42088;
+
   font-weight: 400;
   border-radius: 0;
 }
@@ -1853,10 +1830,21 @@ body:not(.cover) header:after {
   .cover .logo img:not(.cn) {
     width: calc(124 * var(--u));
   }
-  .cover nav {
-    display: contents;
+  .cover header .wrap nav {
+    display: flex;
+    position: absolute;
+    left: calc(198 * var(--u));
+    right: auto;
+    top: calc(56 * var(--u));
+    transform: translateY(-50%);
+    gap: calc(24 * var(--u));
+    justify-content: flex-start;
   }
-  .cover header :is(.tab, #lang) {
+  html[lang="en"] .cover header .wrap nav { gap: calc(12 * var(--u)); }
+  html[lang="en"] .cover header .wrap nav button { font-size: calc(14 * var(--u)); }
+  .cover header .wrap nav .tab { position: static; transform: none; margin: 0; }
+
+  .cover header .tab, .cover header #lang {
     position: absolute;
     top: calc(56 * var(--u));
     transform: translateY(-50%);
@@ -1871,15 +1859,6 @@ body:not(.cover) header:after {
   .cover #lang:hover {
     text-decoration: underline;
     text-underline-offset: 0.35em;
-  }
-  .cover .tab[data-tab='browse'] {
-    left: calc(265 * var(--u));
-  }
-  .cover .tab[data-tab='fest'] {
-    left: calc(347 * var(--u));
-  }
-  .cover .tab[data-tab='watch'] {
-    left: calc(442 * var(--u));
   }
   .cover header #lang {
     left: calc(541 * var(--u));
@@ -2110,8 +2089,8 @@ body:not(.cover) header:after {
   }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 760px) {
-  .cover header :is(.tab, #lang),
-  .cover .intro,
+  .cover header #lang,
+  html:not([lang=en]) .cover .intro,
   .cover .totals strong {
     transform: translateY(-50%) !important;
   }
@@ -2331,8 +2310,7 @@ select:focus-visible {
   color: var(--y);
 }
 :where(html[data-theme="dark"]) body:not(.cover) #go,
-:where(html[data-theme="dark"]) body:not(.cover) #batchBox .primary,
-:where(html[data-theme="dark"]) .fest-item.active {
+:where(html[data-theme="dark"]) body:not(.cover) #batchBox .primary {
   color: #151510;
 }
 :where(html[data-theme="dark"]) .filters input,
@@ -2840,18 +2818,6 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
 
 /* About and watchlist export */
 .cover nav .tab[data-tab="about"] { display: block; }
-@media (min-width: 760px) {
-  .cover .tab[data-tab="browse"] { left: calc(213 * var(--u)); }
-  .cover .tab[data-tab="fest"] { left: calc(287 * var(--u)); }
-  .cover .tab[data-tab="watch"] { left: calc(373 * var(--u)); }
-  .cover .tab[data-tab="about"] { left: calc(467 * var(--u)); }
-}
-@media (max-width: 400px) {
-  html[lang="en"] .cover header .wrap, html[lang="en"] .cover nav { gap: 1.6vw; }
-}
-@media (max-width: 354px) {
-  html[lang="en"] .cover nav .tab[data-tab="about"] { display: none; }
-}
 #about {
   max-width: none;
   line-height: 1.8;
@@ -3036,4 +3002,143 @@ html[data-theme=dark] #about .feedback { background: #11100c; }
   #era-card a { text-align: left; }
   #era-card h3 { font-size: 21px; }
   .export-watch { gap: 10px; }
+}
+
+/* Localised masthead and navigation */
+.mast h1 img.en, html[lang=en] .mast h1 img.cn,
+html[lang=en] .cover .logo img:not(.cn) { display: none; }
+html[lang=en] .mast h1 img.en, html[lang=en] .cover .logo img.cn { display: block; }
+html[lang=en] body:not(.cover) .logo img.cn { order: -1; width: 76px; }
+html[lang=en] body:not(.cover) .logo img:not(.cn) { width: 108px; }
+header .wrap nav .tab { margin: 0; padding-inline: 0; }
+header .wrap nav, .list-tabs { justify-content: flex-start; }
+@media (min-width: 760px) {
+  /* Centre the wordmark and caption in the space above the search field. */
+  html[lang=en] .cover .mast {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(349 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(18 * var(--u));
+  }
+  html[lang=en] .cover .mast h1 { position: static; width: calc(449 * var(--u)); }
+  html[lang=en] .cover .mast .intro { position: static; transform: none; text-align: center; }
+  html[lang=en] .cover .logo img.cn { width: calc(124 * var(--u)); margin-top: calc(10 * var(--u)); }
+}
+@media (max-width: 990px) {
+  body:not(.cover) header .wrap { flex-wrap: wrap; gap: 10px; }
+  body:not(.cover) header nav { order: 4; width: 100%; }
+  body:not(.cover) header #theme { margin-left: auto; }
+}
+@media (max-width: 759px) {
+  .cover header .wrap { flex-wrap: wrap; padding-block: 12px 4px; }
+  .cover header #theme { margin-left: auto; }
+  .cover header .wrap nav { flex: 0 0 100%; order: 4; gap: 5vw; }
+  html[lang=en] .cover .logo img.cn { width: 96px; }
+  html[lang=en] .cover #tab-search.active { padding-top: 44px; }
+  html[lang=en] .cover .mast h1 { width: 78%; margin-inline: auto; }
+  html[lang=en] .cover .mast .intro { margin-inline: 0; text-align: center; }
+  html[lang=en] body:not(.cover) .logo img:not(.cn) { width: 88px; }
+  body:not(.cover) header .wrap nav, .list-tabs { gap: 3vw; }
+  html[lang=en] body header .wrap nav { gap: 2.6vw; flex-wrap: wrap; }
+  html[lang=en] header .wrap nav button.tab { font-size: clamp(11px,3.15vw,14px); }
+  html[lang=en] header #saved-count { display: none; }
+  #bf-runtime { grid-column: 1/-1; }
+}
+body.cover #tab-search .query, body.cover #tab-search .query :is(#q,#go,#batchToggle,#sugg) {
+  outline: none; box-shadow: none; border-radius: 0;
+}
+body.cover #tab-search .query :is(#q,#go,#batchToggle,#sugg) { border: none; }
+.cover .query .qwrap { position: static; }
+.cover .query #sugg { inset: calc(100% + 2px) -2px auto; margin: 0; }
+#tab-about.active, #tab-stats.active { animation: none; }
+
+/* Statistics */
+.archive-title { display:flex; align-items:baseline; gap:12px 24px; flex-wrap:wrap; margin: 12px 0 26px; }
+.archive-title h1, .fest-banner :is(h1,h2) { font: bold clamp(34px,5vw,60px)/1.12 Georgia,serif; letter-spacing:-.025em; }
+.archive-title span, #tab-stats small { color:var(--muted); }
+#tab-stats, #fest-body { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+#tab-stats h2, .programme h2 { margin:52px 0 16px; font-size:clamp(22px,2.4vw,32px); }
+#tab-stats h3 { font-size:16px; margin:0 0 14px; line-height:1.45; }
+#tab-stats a, #tab-stats .author { color:inherit; font:inherit; text-decoration:none; text-align:left; }
+#tab-stats :is(a,.author):hover { text-decoration:underline; text-decoration-color:var(--y); text-decoration-thickness:3px; }
+.stat-facts, .stat-grid, .stat-era { display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr)); margin:16px 0; }
+.stat-facts { grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.stat-facts div, .stat-grid > section, .stat-era {
+  background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px;
+}
+.stat-facts div { border-top:4px solid var(--y); padding:14px; color:var(--muted); font-size:13px; }
+.stat-facts strong { display:block; font: bold clamp(28px,3vw,40px)/1.4 Georgia,serif; color:var(--fg); }
+.stat-bars > div, .ranking li { display:flex; align-items:baseline; gap:10px; font-size:14px; line-height:1.45; }
+.stat-bars b, .ranking b { margin-left:auto; }
+.stat-bars > div { flex-wrap:wrap; gap:4px; margin-top:10px; }
+.stat-bars > div:after { content:''; flex:0 0 100%; height:5px; background:linear-gradient(to right,var(--y) var(--share),var(--line) var(--share)); }
+.ranking ol { padding:0; margin:0; }
+.ranking li { padding:8px 0; border-top:1px solid var(--line); }
+.ranking .author { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+#tab-stats .stat-era > div h3 { font: bold 24px/1.25 Georgia,serif; margin:18px 0; }
+.stat-era > div { padding-right:10%; }
+#tab-stats .stat-era > div a { border-bottom:3px solid var(--y); }
+#tab-stats > .stat-bars { columns:2; column-gap:36px; }
+#tab-stats > .stat-bars div { break-inside:avoid; }
+#tab-stats > .stat-bars h3 { column-span:all; }
+.decade-key { color:var(--muted); font-size:13px; margin-bottom:20px; }
+.decade-key:before,.decade-key span:before { content:''; display:inline-block; width:10px; height:10px; background:var(--y); margin-right:6px; }
+.decade-key span:before { margin-left:20px; background:var(--fg); }
+.decades { display:flex; gap:1%; text-align:center; font-size:13px; }
+.decades > div { flex:1; display:grid; gap:4px; }
+.decade-track { height:180px; display:flex; align-items:end; background:color-mix(in srgb,var(--line) 22%,transparent); }
+.decade-track div,.decade-track i { width:100%; height:var(--share); display:flex; align-items:end; background:var(--y); min-height:2px; }
+.decade-track i { background:var(--fg); min-height:0; }
+
+/* Festival directory and programmes */
+#fest-body .fest-banner {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column;
+  align-items:flex-start; justify-content:space-between; gap:70px; padding:clamp(20px,4vw,48px);
+  margin:22px 0; background:#201f1b; color:#fffaf0; text-decoration:none; border-radius:12px;
+}
+.fest-stills,.fest-stills:after { position:absolute; inset:0; display:flex; z-index:-1; }
+.fest-stills:after { content:''; background:linear-gradient(0deg,#080806f5,#080806b3 40%,#08080614 95%); z-index:0; }
+.fest-stills img { width:0; flex:1; object-fit:cover; }
+.fest-banner .fest-badge { background:var(--y); color:#151510; padding:6px 12px; font:bold 13px/1.3 Georgia,serif; text-transform:uppercase; letter-spacing:.08em; }
+.fest-banner :is(h1,h2) { color:inherit; margin:0; max-width:18em; text-wrap:balance; }
+.fest-banner p { margin:14px 0; }
+#fest-body .fest-banner :is(a,strong) { color:var(--y); }
+#fest-body a.fest-banner:hover { outline:3px solid var(--y); }
+.programme h2 { border-bottom:1px solid var(--line); padding-bottom:12px; }
+.highlighted h2 { border-color:var(--y); }
+.programme h3 { margin:26px 0 12px; font: bold 20px Georgia,serif; }
+.programme-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.programme-card { background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+.highlighted .programme-card { border-top:4px solid var(--y); }
+.programme-card img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:center 35%; }
+.programme-card div { padding:15px; font-size:14px; }
+.programme-card h4 { margin:0; font-size:17px; line-height:1.3; }
+.programme-card p,.programme-card em { margin:8px 0; color:var(--muted); }
+.programme-card .author { margin-top:5px; white-space:normal; text-align:left; }
+@media (max-width:900px) {
+  .stat-facts, .programme-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .stat-grid, .stat-era { gap:10px; }
+  .stat-grid > section,.stat-era { padding:14px; }
+}
+@media (max-width:740px) {
+  .stat-facts,.programme-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .stat-grid,.stat-era { grid-template-columns:minmax(0,1fr); gap:18px; }
+  #tab-stats > .stat-bars { columns:1; }
+  .decades { display:grid; gap:8px; }
+  .decades > div { grid-template-columns:46px 1fr 44px 26px; align-items:center; text-align:right; }
+  .decades span { grid-area:1/1; text-align:left; }
+  .decade-track { grid-area:1/2; height:14px; }
+  .decade-track div,.decade-track i { width:var(--share); height:100%; }
+  .decade-track div { min-width:2px; }
+  .fest-stills img:nth-child(n+3) { display:none; }
+  .programme-card div { padding:11px; font-size:13px; }
+  .programme-card h4 { font-size:15px; }
+}
+.programme-card img.poster-only { object-fit:contain; background:#191814; }
+@media (min-width:760px) {
+  html[lang=en] #bf-runtime { grid-column:span 2; }
 }
