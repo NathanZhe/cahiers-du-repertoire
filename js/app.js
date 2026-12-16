@@ -54,11 +54,27 @@
       label = tr(on ? '取消想看' : '加入想看', on ? 'Remove from watchlist' : 'Watchlist') + ' · ' + L.ftitle(f);
     return `<button class="${text ? 'save-text' : 'pin'}" data-save="${i}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${on}">${saveText(on, text)}</button>`;
   }
-  function watch() {
-    const ids = Array.from(saved)
+  function watchIds() {
+    return Array.from(saved)
       .reverse()
       .map((key) => ix.data.films.findIndex((f) => keyFor(f) === key))
       .filter((i) => i >= 0);
+  }
+  $('#export-csv').onclick = () => {
+    const films = watchIds().map(i => ix.data.films[i]);
+    if (!films.length) return;
+    const csv = M.letterboxdCSV(ix, films);
+    const link = document.createElement('a');
+    link.download = 'cahiers-watchlist.csv';
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
+  function watch() {
+    const ids = watchIds();
+    $('#export-csv').disabled = !ids.length;
     $('#watch-grid').innerHTML = ids.map(filmRow).join('');
     $('#watch-note').textContent =
       (ids.length
@@ -396,7 +412,8 @@
     } else tally();
     if (ix) {
       $('#status').textContent = t('hint');
-      about();
+      $('#foot').innerHTML = esc(t('foot', ix.data.version, ix.data.directors.length, ix.data.films.length)) + ' · ' + credit();
+      if ($('#tab-about').classList.contains('active')) about();
     }
   }
   $('#lang').onclick = () => {
@@ -445,6 +462,7 @@
     window.scrollTo(0, 0);
     document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === (name === 'lists' ? 'browse' : name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
+    if (name === 'about' && ix) about();
     if (name === 'lists' && ix) renderLists();
     if (name === 'fest' && ix) loadFestivals();
     if (name === 'browse' && ix) browse();
@@ -1803,20 +1821,179 @@
     }
   });
 
-  function about() {
-    const D = ix.data.directors,
-      n = (x) => D.filter((d) => d.tier === x).length;
-    $('#about').innerHTML = t(
-      'about',
-      D.length,
-      ix.data.films.length,
-      n('核心'),
-      n('常客'),
-      n('入选1部'),
-      esc(ix.data.version),
-      esc(ix.data.source)
-    );
-    $('#foot').innerHTML = esc(t('foot', ix.data.version, D.length, ix.data.films.length)) + ' · ' + credit();
+  const eras = [
+    ['Bazin/Doniol-Valcroze/Rivette', '1951–1968', '新浪潮诞生，作者论成形', 'New Wave and the auteur theory', '156889860'],
+    ['Comolli/Daney', '1968–1980', '政治化与理论化的年代', 'The political and theoretical years', '161936458'],
+    ['Toubiana', '1981–1990', '回归影评，重新拥抱作者电影', 'A return to criticism and auteurs', '139593559'],
+    ['Jousse/de Baecque/Tesson', '1991–2002', '向亚洲与世界电影敞开', 'Opening to Asian and world cinema', '139677140'],
+    ['Frodon', '2003–2009', '关注当代国际作者', 'Contemporary international auteurs', '139172682'],
+    ['Delorme', '2009–2020', '鲜明而激进的审美立场', 'A sharp, radical aesthetic stance', '135900179'],
+    ['Uzal', '2020–', '当下', 'The present', '139173312']
+  ];
+  const repository = 'https://github.com/NathanZhe/cahiers-du-repertoire';
+  const number = n => n.toLocaleString('en-US');
+  let aboutObserver, aboutVersion = 0, selectedEra = 0;
+  function animateNumber(el, total) {
+    const start = performance.now();
+    function frame(now) {
+      if (!el.isConnected) return;
+      const progress = Math.min(1, Math.max(0, (now - start) / 1000));
+      el.textContent = number(Math.round(total * (1 - (1 - progress) ** 3)));
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.textContent = number(total);
+    else requestAnimationFrame(frame);
+  }
+  function setupTimeline(counts) {
+    const buttons = [...document.querySelectorAll('#era-tabs button')];
+    function select(i) {
+      selectedEra = i;
+      buttons.forEach((el, j) => {
+        el.setAttribute('aria-selected', i === j);
+        el.tabIndex = i === j ? 0 : -1;
+      });
+      const [key, years, zh, en] = eras[i];
+      const panel = $('#era-card');
+      panel.setAttribute('aria-labelledby', buttons[i].id);
+      panel.innerHTML = `<div><small>${years}</small><h3>${key.replaceAll('/', ' / ')}</h3>${tr(zh,en)}</div>
+        <a href="?bm=f&amp;period=${encodeURIComponent(key)}&amp;lang=${L.lang}">
+        <strong>${number(counts[i])}</strong>${tr('部影片 · 浏览这个时期 →','films · Browse this era →')}</a>`;
+    }
+    buttons.forEach((el, i) => {
+      el.onclick = () => select(i);
+      el.onkeydown = e => {
+        const end = buttons.length;
+        const j = { ArrowLeft: (i+end-1)%end, ArrowRight: (i+1)%end, Home: 0, End: end-1 }[e.key];
+        if (!Number.isInteger(j)) return;
+        e.preventDefault();
+        select(j);
+        buttons[j].focus();
+      };
+    });
+    select(selectedEra);
+    const active = buttons[selectedEra];
+    active.parentElement.scrollLeft = active.offsetLeft - buttons[0].offsetLeft;
+  }
+  function aboutTags() {
+    const filmLabel = (...tags) => '<span class="film-tags">' + tags.map(x => '<span>' + x + '</span>').join('') + '</span>';
+    const tags = [
+      [badge({tier:'核心'}), tr('5 部及以上作品获好评','5 or more selected films'), tr('导演有至少 5 部作品获手册好评。','At least five films by this director appear in the index.')],
+      [badge({tier:'常客'}), tr('2–4 部作品获好评','2–4 selected films'), tr('导演有 2 至 4 部作品获手册好评。','Two to four films by this director appear in the index.')],
+      [badge({tier:'入选1部'}), tr('1 部作品获好评','1 selected film'), tr('目前仅有一部作品入选，不代表导演只拍过一部电影。','One film by this director is listed, regardless of the size of their filmography.')],
+      [filmLabel(t('tagTop10')), tr('入选编辑部年度十佳','Selected for the annual Top 10'), tr('影片详情页列出入选年份与名次，点击年份可看完整榜单。','The film page shows the year and rank. Select a year to see the full list.')],
+      [filmLabel(t('tagS4'), t('tagS5')), tr('手册在 Allociné 的星级','Cahiers ratings on Allociné'), tr('《电影手册》在法国影评网站 Allociné 上给予该片四星或五星。','Cahiers awarded the film four or five stars on the French film site Allociné.')],
+      [filmLabel(tr('Delorme 时期好评','Delorme era')), tr('获好评时的主编时期','Editorial era of the review'), tr('以影片获好评时的主编划分，可能与影片出品年份不同。','The era reflects when Cahiers reviewed the film, which can differ from its release year.')],
+      [filmLabel(tr('编辑个人十佳','Editor’s Top 10')), tr('入选某位编辑的个人年度十佳','An individual editor’s selection'), tr('这是编辑的个人选择。点击影片详情中的编辑名，可查阅其历年片单。','Select the editor’s name on a film page to explore their individual lists across the years.')]
+    ];
+    return tags.map(([tag,desc,tip],i) => `<div class="paper tag-guide" tabindex="0" aria-describedby="tip-${i}">
+      ${tag}<small>${desc}</small><div role="tooltip" id="tip-${i}">${tip}</div></div>`).join('');
+  }
+  function aboutSources(counts, years, span) {
+    const external = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
+    const doulist = (id, name) => external('https://www.douban.com/doulist/' + id + '/', name + ' ↗');
+    const person = (id, name) => external('https://www.douban.com/people/' + id + '/', name);
+    const curators = person('migong9606','大耳朵迷宫') + ' · ' + person('164242014','Olafisaac');
+    const count = key => number(ix.data.films.filter(f => f[key]).length);
+    const view = tr('查看来源','Source');
+    const links = eras.map(([key,,,,id]) => doulist(id, key.replaceAll('/',' / '))).join('');
+    const sources = [
+      [eras.length + tr(' 个主编时期豆列',' editorial era lists'), curators,
+        number(counts.reduce((a,b) => a+b,0)) + tr(' 部',' entries'),
+        `<details><summary>${tr('展开豆列','View lists')}</summary>${links}</details>`],
+      [tr('历年十佳 ','Annual Top 10 ') + span, curators, years.length + tr(' 年 · ',' years · ') + count('t') + tr(' 部',' films'), doulist('137680612',view)],
+      [tr('手册四星 / 五星','Cahiers 4★ / 5★'), person('36941035','弓长忄享 (昌吉)'), count('s4') + ' / ' + count('s5') + tr(' 部',' films'),
+        doulist('151129652',tr('四星','4★')) + '　' + doulist('46469562',tr('五星','5★'))],
+      [tr('原始 Excel 表','Original spreadsheet'), person('142230412','本位'), tr('项目起点','Project origin'),person('142230412',view + ' ↗')],
+      [tr('手册编辑十佳','Editors’ Top 10 lists'), curators, '<span id="source-editors">…</span>' + tr(' 位编辑',' editors'),listLink('editors',1,tr('查看编辑 →','View editors →'))],
+      ['TMDB · Wikidata · Commons', tr('开放数据社区','Open data community'), tr('简介 · 海报 · 照片','Synopses · Posters · Photos'),
+        external('https://www.themoviedb.org/', 'TMDB ↗') + ' · ' + external('https://www.wikidata.org/', 'Wikidata ↗') + ' · ' + external('https://commons.wikimedia.org/', 'Commons ↗')]
+    ];
+    return sources.map(([title,by,metric,action]) => `<article class="paper"><h3>${title}</h3>
+      <small>${tr('整理 · ','By ')}${by}</small><strong>${metric}</strong><div>${action}</div></article>`).join('');
+  }
+  async function about() {
+    const version = ++aboutVersion;
+    aboutObserver?.disconnect();
+    const root = $('#about');
+    const top = await cachedFile('data/top10.json');
+    if (version !== aboutVersion) return;
+    const years = Object.keys(top).filter(y => /^\d{4}$/.test(y)).map(Number);
+    if (!years.length) {
+      root.textContent = tr('榜单数据加载失败，请刷新重试。','Could not load the lists. Please reload.');
+      return;
+    }
+    const start = Math.min(...years), last = Math.max(...years), span = start + '–' + last;
+    const {films, directors} = ix.data;
+    const counts = eras.map(([key]) => films.filter(f => f.p.includes(key)).length);
+    const stats = [tr('部影片','Films'),tr('位导演','Directors'),tr('年 · ','Years · ') + span,tr('位编辑的个人十佳','Editors with personal lists')];
+    const heading = (label,title) => `<div class="eyebrow">${label}</div><h2>${title}</h2>`;
+    const uses = [
+      [tr('查询','Search'),tr('输入片名或导演名，查看手册的推荐记录。','Search by film title or director to see the magazine’s selections.'),listLink('film','1353745',tr('试试《精疲力尽》 →','Try Breathless →'))],
+      [tr('索引','Browse'),tr('按年代、国家、类型、主编时期浏览全部影片，或翻阅历年十佳。','Browse by decade, country, genre or editorial era, or explore the annual Top 10 lists.'),listLink('top10',1960,tr('打开 1960 年度十佳 →','Open the 1960 Top 10 →'))],
+      [tr('浏览器插件','Browser extension'),tr('在豆瓣、Letterboxd 影片页上直接显示导演的手册分档。','See the director’s Cahiers tier on film pages on Douban and Letterboxd.'),`<a href="${repository}/tree/main/extension" target="_blank" rel="noopener">${tr('安装插件','Install the extension')} ↗</a>`]
+    ];
+    root.innerHTML = `
+      <section><div class="eyebrow">${tr('关于本站 · About','About')}</div>
+      <h1>${tr('一份非官方的《电影手册》<br>推荐影片与导演索引','An unofficial index of films and directors championed by Cahiers du cinéma')}</h1>
+      <p class="intro-copy">${tr('收录 ' + start + ' 年至今经《电影手册》好评、入选年度十佳或获 Allociné 四星以上评价的影片，以及拍摄它们的导演。','Since ' + start + ', Cahiers has championed films in its reviews, annual Top 10 lists and ratings of four or five stars on Allociné. This index brings together those films and their directors.')}</p>
+      <div class="about-numbers">${stats.map(label => '<div><strong>0</strong><small>' + label + '</small></div>').join('')}</div></section>
+      <section>${heading(tr('01 · 《电影手册》','01 · Cahiers du cinéma'), tr('七十余年，七个主编时期','Seven editorial eras in over seven decades'))}
+      <p>${tr('《电影手册》（Cahiers du cinéma）1951 年创刊于巴黎，由安德烈·巴赞、雅克·多尼奥尔-瓦尔克罗兹等人创办。特吕弗、戈达尔、里维特、侯麦、夏布洛尔最初都是它的影评人，后来成为法国新浪潮的导演。杂志提出的「作者论」深刻影响了此后人们理解电影的方式。','André Bazin, Jacques Doniol-Valcroze and others founded Cahiers du cinéma in Paris in 1951. Truffaut, Godard, Rivette, Rohmer and Chabrol wrote for the magazine before becoming directors of the French New Wave. The magazine’s advocacy of auteur theory reshaped how audiences and critics understand cinema.')}</p>
+      <div id="era-tabs" role="tablist" aria-label="${tr('主编时期','Editorial eras')}">${eras.map(([,years],i) =>
+        `<button id="era-${i}" role="tab" aria-controls="era-card" style="flex-grow:${counts[i]}">${years}</button>`).join('')}</div>
+      <div id="era-card" class="paper" role="tabpanel"></div></section>
+      <section>${heading(tr('02 · 使用方法','02 · Getting started'),tr('三种用法','Three ways to explore'))}
+      <div class="about-grid uses">${uses.map(([name,desc,link],i) => `<article class="paper"><b>0${i+1}</b><h3>${name}</h3><p>${desc}</p>${link}</article>`).join('')}</div></section>
+      <section>${heading(tr('03 · 标签说明','03 · Key'),tr('页面上的标签','Understanding the labels'))}
+      <div class="about-grid guide-grid">${aboutTags()}</div></section>
+      <section>${heading(tr('04 · 数据来源与致谢','04 · Sources and acknowledgements'),tr('本站建立在这些整理工作之上','The work behind the index'))}
+      <p class="intro-copy">${tr('名单来自豆瓣影迷整理的手册片单，经合并、去重，并以豆瓣、IMDb、Wikidata 核对导演与片名。感谢每一位整理者。','We combined lists compiled by film enthusiasts on Douban, removed duplicates and checked directors and titles against Douban, IMDb and Wikidata. We thank every curator.')}</p>
+      <div class="about-grid sources">${aboutSources(counts, years, span)}</div></section>
+      <section>${heading(tr('05 · 版权与免责','05 · Copyright and disclaimer'),tr('常见问题','Frequently asked questions'))}
+      <div class="faq">${t('faq').map(([q,a],i) => `<button aria-expanded="false" aria-controls="answer-${i}">${q}</button>
+        <p hidden id="answer-${i}">${a}${i ? '' : ' <a target="_blank" rel="noopener" href="https://www.cahiersducinema.com/">cahiersducinema.com ↗</a>'}</p>`).join('')}</div>
+      <small>${tr('以上是本站对版权问题的理解和做法，不构成法律意见。','This describes our understanding and practice and does not constitute legal advice.')}</small></section>
+      <section class="feedback"><div><h3>${tr('发现错误或遗漏？','Found an error or omission?')}</h3>
+      ${tr('欢迎指正，最好附上手册期号或豆瓣、IMDb 链接。','Please include the Cahiers issue number or a Douban or IMDb link if possible.')}</div>
+      <a href="${repository}/issues" target="_blank" rel="noopener">${tr('在 GitHub 反馈','Report on GitHub')} ↗</a></section>
+      <small>${tr('本站使用 TMDB API，但未获 TMDB 认可或认证。导演资料来自 Wikidata（CC0），照片来自 Wikimedia Commons，版权归各摄影者。','This product uses the TMDB API but is not endorsed or certified by TMDB. Director data comes from Wikidata (CC0). Photographs from Wikimedia Commons belong to their respective photographers.')}</small>`;
+    setupTimeline(counts);
+    root.querySelectorAll('.tag-guide').forEach(card => {
+      card.onclick = () => card.focus({ preventScroll: true });
+      card.onkeydown = e => { if (e.key === 'Escape') card.blur(); };
+    });
+    root.querySelectorAll('.faq button').forEach(button => {
+      button.onclick = () => {
+        const answer = document.getElementById(button.getAttribute('aria-controls'));
+        answer.hidden = !answer.hidden;
+        button.setAttribute('aria-expanded', String(!answer.hidden));
+      };
+    });
+    const counters = root.querySelectorAll('.about-numbers strong');
+    const totals = [films.length, directors.length, last-start+1];
+    const editorCount = async () => {
+      const data = await cachedFile('data/editors.json');
+      if (version !== aboutVersion) return;
+      const total = data.editors?.length;
+      $('#source-editors').textContent = total == null ? '—' : number(total);
+      return total;
+    };
+    aboutObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const index = [...counters].indexOf(entry.target);
+        if (index >= 0 && index < totals.length) animateNumber(entry.target, totals[index]);
+        else editorCount().then(total => {
+          if (index < 0) return;
+          if (total == null) entry.target.textContent = '—';
+          else animateNumber(entry.target, total);
+        });
+      }
+    });
+    counters.forEach(el => aboutObserver.observe(el));
+    if (filmFiles.has('data/editors.json')) editorCount();
+    else aboutObserver.observe($('#source-editors'));
   }
 
   $('#go').onclick = () => {
