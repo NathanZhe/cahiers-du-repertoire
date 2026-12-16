@@ -88,14 +88,13 @@ html.motion body.cover #feature::before {
 .motion #detail.anim-in #detail-body :is(.film-tags > span, .bio .badge, .rank-label span) { animation: stamp .55s cubic-bezier(.3,1.4,.5,1) .4s backwards; }
 @keyframes stamp { 0% { opacity: 0; transform: scale(2) rotate(-10deg); } 60% { opacity: 1; transform: scale(.95) rotate(-1deg); } 100% { transform: none; } }
 
-/* Director film walls: one horizontal row, scroll / drag sideways, motion blur when fast. */
+/* Director film walls: one horizontal row, scroll / drag sideways. Top padding leaves room for the hover lift + border, which overflow-x would otherwise clip. */
 .motion #detail-body .film-wall.strip {
   display: flex; grid-template-columns: none; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity; padding-bottom: 12px; cursor: grab; scrollbar-width: thin;
+  scroll-snap-type: x proximity; padding: 14px 8px 12px; margin-inline: -8px; scroll-padding-inline: 8px; cursor: grab; scrollbar-width: thin;
 }
 .motion #detail-body .film-wall.strip.dragging { cursor: grabbing; scroll-snap-type: none; }
 .motion #detail-body .film-wall.strip.dragging * { pointer-events: none; }
 .motion #detail-body .film-wall.strip > * { flex: 0 0 clamp(120px, 15vw, 158px); scroll-snap-align: start; }
-.motion #detail-body .film-wall.strip.moving .art img { filter: url(#mblur); }
 @media (max-width: 700px) { .motion #detail-body .film-wall.strip > * { flex-basis: 34vw; } }
 }

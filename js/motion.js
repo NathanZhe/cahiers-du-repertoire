@@ -144,29 +144,10 @@
 
 
   /* ================= Round 2 (trimmed 12-16 per Nathan) ================= */
-  // Kept: director film walls scroll sideways (wheel / drag) with a motion blur when fast.
+  // Kept: director film walls scroll sideways (wheel / drag). Motion blur removed per Nathan.
   const detailBody = document.getElementById('detail-body');
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const blurDefs = document.createElementNS(svgNS, 'svg');
-  blurDefs.setAttribute('width', 0); blurDefs.setAttribute('height', 0); blurDefs.style.position = 'absolute';
-  blurDefs.innerHTML = '<filter id="mblur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>';
-  document.body.append(blurDefs);
-  const blurNode = blurDefs.querySelector('feGaussianBlur');
   function strip(wall) {
     wall.classList.add('strip');
-    let last = wall.scrollLeft, lastT = performance.now(), v = 0, raf = 0;
-    const decay = () => {
-      v *= 0.86;
-      blurNode.setAttribute('stdDeviation', `${Math.min(9, v).toFixed(2)} 0`);
-      wall.classList.toggle('moving', v > 0.4);
-      raf = v > 0.05 ? requestAnimationFrame(decay) : 0;
-      if (!raf) blurNode.setAttribute('stdDeviation', '0 0');
-    };
-    wall.addEventListener('scroll', () => {
-      const now = performance.now(), dx = Math.abs(wall.scrollLeft - last) / Math.max(8, now - lastT);
-      last = wall.scrollLeft; lastT = now; v = Math.max(v, dx * 2.2);
-      if (!raf) raf = requestAnimationFrame(decay);
-    }, { passive: true });
     wall.addEventListener('wheel', (e) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const max = wall.scrollWidth - wall.clientWidth;
