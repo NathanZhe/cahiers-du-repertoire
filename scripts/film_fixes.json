@@ -1047,5 +1047,271 @@
    "zh": "风流夜合花",
    "orig": "Under Capricorn"
   }
+ },
+ "_note_nodb_set": "豆瓣上找不到的行（多为 Allociné、王兵等）：TMDB 按导演+年份核对后的中英文名、IMDb、海报等，scripts/tmdb_nodb_apply.py 生成",
+ "nodb_set": {
+  "Enfants de Palestine – Deux histoires de Cisjordanie|2026": {
+   "tmdb": 1729288,
+   "en": "Children of Palestine - Two Stories from the West Bank",
+   "img": "https://image.tmdb.org/t/p/w185/uM0qskATinvJXYlAGvonxUgGyv3.jpg",
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "ar"
+   ]
+  },
+  "Queerpanorama|2025": {
+   "tmdb": 999689,
+   "zh": "众生相",
+   "en": "Queerpanorama",
+   "imdb": "tt35453155",
+   "img": "https://image.tmdb.org/t/p/w185/7z6xNIU9B1WrVLvvLnhp9vsvMXZ.jpg",
+   "rt": 87,
+   "c": [
+    "HK",
+    "US"
+   ],
+   "lg": [
+    "cn"
+   ],
+   "g": [
+    18
+   ]
+  },
+  "Bel ami|2024": {
+   "tmdb": 1234779,
+   "zh": "漂亮朋友",
+   "en": "Bel Ami",
+   "imdb": "tt33616511",
+   "img": "https://image.tmdb.org/t/p/w185/r3RQCYzJy4wWc7T3DbJQ6TYI5aL.jpg",
+   "rt": 117,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    35,
+    10749
+   ]
+  },
+  "Vas-tu renoncer ?|2024": {
+   "tmdb": 848225,
+   "en": "Edouard and Charles",
+   "imdb": "tt15140116",
+   "img": "https://image.tmdb.org/t/p/w185/jzvxmKIRJcJuvBrSb8jTmXio9Cb.jpg",
+   "rt": 72,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    35,
+    18
+   ]
+  },
+  "Les Âmes mortes|2018": {
+   "tmdb": 517772,
+   "zh": "死灵魂",
+   "en": "Dead Souls",
+   "imdb": "tt8296608",
+   "img": "https://image.tmdb.org/t/p/w185/irVlTas5oFtgTYrFyCxlAslJtTt.jpg",
+   "rt": 496,
+   "c": [
+    "CN"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ]
+  },
+  "Argent amer|2016": {
+   "tmdb": 412366,
+   "zh": "苦钱",
+   "en": "Bitter Money",
+   "imdb": "tt6028412",
+   "img": "https://image.tmdb.org/t/p/w185/jGY7hOmUISEDF9dv7VABH5lzNyU.jpg",
+   "rt": 152,
+   "c": [
+    "FR",
+    "HK"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ]
+  },
+  "Sud Eau Nord Déplacer|2014": {
+   "tmdb": 314534,
+   "en": "South to North",
+   "imdb": "tt3755604",
+   "img": "https://image.tmdb.org/t/p/w185/bftEi0soDikMvI7N9YG8SrfABqB.jpg",
+   "rt": 110,
+   "c": [
+    "CN",
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ]
+  },
+  "A la folie|2013": {
+   "tmdb": 214775,
+   "zh": "疯爱",
+   "en": "'Til Madness Do Us Part",
+   "imdb": "tt3120794",
+   "img": "https://image.tmdb.org/t/p/w185/iIHTsDZRbFe7cP6PGnJafmQaU7H.jpg",
+   "rt": 227,
+   "c": [
+    "CN",
+    "FR",
+    "HK",
+    "JP"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ]
+  },
+  "Les Trois soeurs du Yunnan|2012": {
+   "tmdb": 128230,
+   "zh": "三姊妹",
+   "en": "Three Sisters",
+   "imdb": "tt2361042",
+   "img": "https://image.tmdb.org/t/p/w185/xHW0O9Is55QMziI85b6ImzUIXWe.jpg",
+   "rt": 153,
+   "c": [
+    "FR",
+    "HK"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ]
+  },
+  "La Nuit Nomade|2011": {
+   "tmdb": 222566,
+   "imdb": "tt2338047",
+   "img": "https://image.tmdb.org/t/p/w185/8e34RK3NRGXr6zTDgVqM5d0l1df.jpg",
+   "rt": 90,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99,
+    18
+   ]
+  },
+  "Fengming, chronique d'une femme chinoise|2007": {
+   "tmdb": 149100,
+   "zh": "和凤鸣",
+   "en": "Fengming: A Chinese Memoir",
+   "imdb": "tt1032880",
+   "img": "https://image.tmdb.org/t/p/w185/3NlYUFPsQpEfBeTmHyZHZ8xczOH.jpg",
+   "rt": 228,
+   "c": [
+    "CN",
+    "FR",
+    "HK"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ]
+  },
+  "Le Silence des rizières|2004": {
+   "tmdb": 1432643,
+   "imdb": "tt0492355",
+   "img": "https://image.tmdb.org/t/p/w185/nS4Mh06Qvky74Rl8ew6eEWdygVg.jpg",
+   "lg": [
+    "fr"
+   ]
+  },
+  "Pork and milk|2004": {
+   "tmdb": 673278,
+   "imdb": "tt0443194",
+   "img": "https://image.tmdb.org/t/p/w185/rRBGp9GRmPd4oSYctX1PsG3KGGf.jpg",
+   "rt": 52,
+   "lg": [
+    "en"
+   ]
+  },
+  "Rêve d'usine|2003": {
+   "tmdb": 1227867,
+   "imdb": "tt0355974",
+   "lg": [
+    "fr"
+   ]
+  },
+  "Le Retour du fils prodigue - Humiliés|2002": {
+   "tmdb": 239214,
+   "en": "The Return of the Prodigal Son",
+   "imdb": "tt0362085",
+   "img": "https://image.tmdb.org/t/p/w185/vhFoWyM6OeJrcOqyyAAvE3mX1f.jpg",
+   "rt": 29,
+   "c": [
+    "DE",
+    "IT",
+    "FR"
+   ],
+   "lg": [
+    "it"
+   ],
+   "g": [
+    18
+   ]
+  },
+  "Le Petit monde de Bahador|2000": {
+   "tmdb": 566003,
+   "en": "Bahador",
+   "img": "https://image.tmdb.org/t/p/w185/iY1pbwvf1XZA8SBVjVDq820jqP6.jpg",
+   "rt": 26,
+   "lg": [
+    "fa"
+   ],
+   "g": [
+    16,
+    14,
+    28,
+    18
+   ]
+  },
+  "Visite ou Mémoires et confessions|1982": {
+   "tmdb": 338636,
+   "zh": "访问：记忆与告白",
+   "en": "Visit, or Memories and Confessions",
+   "imdb": "tt0084870",
+   "img": "https://image.tmdb.org/t/p/w185/1tMlCorBC5SRtQm5Nz6kakABH4.jpg",
+   "rt": 68,
+   "c": [
+    "PT"
+   ],
+   "lg": [
+    "pt"
+   ],
+   "g": [
+    99
+   ]
+  }
  }
 }

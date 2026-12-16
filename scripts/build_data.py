@@ -136,6 +136,7 @@ for f in raw['films']:
 raw['films'] = [f for f in raw['films'] if not f.get('_merged')]
 for f in raw['films']:
     if (f['db'] or '') in _ff.get('drop', []) and not f.get('_added'): continue
+    _ns = None if f['db'] else _ff.get('nodb_set', {}).get(f"{f['zh']}|{f['year']}")
     _nl = None if f['db'] else _ff.get('nodb_link', {}).get(f"{f['zh']}|{f['year']}")
     if _nl: f['db'] = _nl['db']; f['link'] = f"https://movie.douban.com/subject/{_nl['db']}/"
     nd = None if f.get('_added') else _ff['relink'].get(f['db'] or '')
@@ -160,6 +161,10 @@ for f in raw['films']:
     F.append({'zh': f['zh'], 'orig': f['orig'], 'en': e.get('en') or '', 'year': f['year'],
               'd': sorted({idx[x] for x in f['dirs'] if x in idx}), 'dn': [x for x in f['dirs'] if x not in idx],
               'db': f['db'], 'lb': e.get('lb'), 'link': f['link'], 'p': f['periods'], 't': f['top10'], 's4': f['s4'], 's5': f['s5']})
+    if _ns:  # 豆瓣找不到的片：TMDB 核对过的中英文名、IMDb、海报等
+        F[-1].update({k: v for k, v in _ns.items() if k not in ('tmdb', 'zh')})
+        if _ns.get('zh'): F[-1]['zh'] = _ns['zh']
+        if not _ns.get('imdb'): F[-1]['tm'] = _ns['tmdb']
 # 同一个豆瓣编号的行合并（链接纠正后会出现重复）
 _seen = {}; _F = []
 for x in F:
