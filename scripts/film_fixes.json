@@ -217,6 +217,13 @@
    "en": "Edward Watts",
    "country": "英国",
    "continent": "欧洲"
+  },
+  {
+   "name": "Paul Burron",
+   "en": "Paul Burron",
+   "country": "法国",
+   "continent": "欧洲",
+   "q": "Q106596141"
   }
  ],
  "dirs": {
@@ -508,6 +515,7 @@
   "2134059": [
    "让-吕克·戈达尔",
    "让-亨利·罗歇",
+   "Paul Burron",
    "吉加·维尔托夫小组"
   ],
   "1765689": [
