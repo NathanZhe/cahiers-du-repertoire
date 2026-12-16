@@ -483,10 +483,14 @@
       ]
         .map(([num, label]) => '<div><strong>' + num + '</strong>' + label + '</div>')
         .join('') +
-      '</div><div class="people">' +
-      names
-        .map((i) => '<button data-director="' + i + '">' + esc(L.dname(ix.data.directors[i])[0]) + ' ↗</button>')
-        .join('') +
+      '</div><div class="fest-people">' +
+      names.map((i) => {
+        const d = ix.data.directors[i], mine = hit.filter((f) => f.d.includes(i));
+        const what = mine.length > 1 ? tr(mine.length + ' 部', mine.length + ' films') : tr(mine[0].zh || mine[0].title, mine[0].title);
+        const secs = [...new Set(mine.map((f) => f.section).filter(Boolean))].join(' / ');
+        return '<button class="fest-person" data-director="' + i + '">' + avatar(d, false, 112) +
+          '<span><b>' + esc(L.dname(d)[0]) + '</b><small>' + esc([what, secs].filter(Boolean).join(' · ')) + '</small></span></button>';
+      }).join('') +
       '</div>'
     );
   }
@@ -1375,6 +1379,7 @@
     return detail ? `<div class="fest-banner">${contents}</div>` :
       `<a class="fest-banner" href="${esc(listURL('tab','fest'))}&amp;festival=${encodeURIComponent(meta.id)}">${contents}</a>`;
   }
+  let keyIndex = null; // festival film k → library index
   function programmeCard(f) {
     const ids = f.d || [];
     const title = tr(f.zh || f.title, f.title);
@@ -1382,8 +1387,10 @@
     const src = f.bd ? 'w780'+f.bd : f.p && 'w500'+f.p; // Prefer landscape stills in the grid.
     const image = src ? `<img class="${f.bd ? 'still' : 'poster-only'}" loading="lazy" alt="" src="https://image.tmdb.org/t/p/${esc(src)}">` : '';
     const directors = pickDirectors({di:ids, d:(f.director || '').replaceAll(', ', ' / ')});
+    keyIndex ??= new Map(ix.data.films.map((x, i) => [keyFor(x), i]));
+    const fi = f.k ? keyIndex.get(f.k) : null;
     return `<article class="programme-card"><span class="programme-art"><i aria-hidden="true">${esc(title)}</i>${image}</span>
-      <div><h4>${esc(title)}</h4>${original !== title ? '<em>'+esc(original)+'</em>' : ''}
+      <div><h4>${fi != null ? `<button class="fest-film" data-film="${fi}">${esc(title)}</button>` : esc(title)}</h4>${original !== title ? '<em>'+esc(original)+'</em>' : ''}
       <p>${directors}</p></div></article>`;
   }
   function programmeSection(name, films, highlight) {

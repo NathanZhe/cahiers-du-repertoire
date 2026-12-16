@@ -966,6 +966,7 @@
    "tmdb": 1655419,
    "p": "/717HnuG76k83GpqupEWd6S1iy5j.jpg",
    "bd": "/bRkk5HjNLQMWB3LlZdxySSzxVLi.jpg",
+   "k": "db:36159749",
    "zh": "每时每刻"
   },
   {
@@ -995,8 +996,7 @@
    ],
    "tmdb": 1649424,
    "p": "/b2Zec9Ags3Qt8pfjPFX1VsJRJxl.jpg",
-   "bd": "/mndUwa51l1Nt95D7sLqXURyyiAr.jpg",
-   "zh": "人生七年10"
+   "bd": "/mndUwa51l1Nt95D7sLqXURyyiAr.jpg"
   },
   {
    "title": "Caustics",
@@ -1169,8 +1169,7 @@
    ],
    "tmdb": 77,
    "p": "/rO9d5ES2v5h2xDDZzVWUfQwdZ42.jpg",
-   "bd": "/7Wev9JMo6R5XAfz2KDvXb7oPMmy.jpg",
-   "zh": "记忆碎片"
+   "bd": "/7Wev9JMo6R5XAfz2KDvXb7oPMmy.jpg"
   },
   {
    "title": "Dogtown and Z-Boys",
@@ -1217,8 +1216,7 @@
    ],
    "tmdb": 1391,
    "p": "/oLl2f0r3c6WMhXv6hYOyjQj4LGU.jpg",
-   "bd": "/orIxqUMEcU3DT7qCs16Si8KWjBO.jpg",
-   "zh": "你妈妈也一样"
+   "bd": "/orIxqUMEcU3DT7qCs16Si8KWjBO.jpg"
   },
   {
    "title": "God Loves a Terrier",

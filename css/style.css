@@ -3309,3 +3309,16 @@ body.cover #tab-search .row #batchToggle {
 #tab-search .row #batchToggle svg { width: 14px; height: 14px; flex: none; }
 #tab-search .row #batchToggle:hover { background: rgb(0 0 0 / 8%); text-decoration: none; }
 #tab-search .row #share { margin-left: 0; }
+
+/* Festival: indexed directors as small cards (avatar · name · film · section) */
+.fest-people { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 34px; }
+.fest-person { display:flex; align-items:center; gap:12px; padding:10px 12px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:9px; color:inherit; font:inherit; cursor:pointer; min-width:0; }
+.fest-person:hover { border-color:var(--y); }
+.fest-person .avatar { width:46px; height:46px; }
+.fest-person .avatar.ini { font-size:18px; }
+.fest-person > span:last-child { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.fest-person b { font-size:14px; line-height:1.3; }
+.fest-person small { color:var(--muted); font-size:12px; line-height:1.35; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.fest-film { all:unset; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.fest-film:hover { color:var(--y); }
+@media (max-width:640px) { .fest-people { grid-template-columns:1fr 1fr; } .fest-person { padding:8px; gap:8px; } .fest-person .avatar { width:36px; height:36px; } }
