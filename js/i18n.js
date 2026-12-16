@@ -6,11 +6,11 @@
   const S = {
     zh: {
       title: '手册名录', sub: '输入片名、导演名或豆瓣 / Letterboxd 链接，查看导演是否受到《电影手册》好评。',
-      tabBrowse: '浏览', bmDir: '好评导演', bmFilm: '好评电影', bfFText: '筛选片名或导演…', bfAllTag: '全部影片', bfCountF: n => `共 ${n} 部影片`, bfMoreF: n => `再显示 ${n} 部`, sortYearD: '按年份（新→旧）', sortYearA: '按年份（旧→新）', sortTitle: '按片名', bfEraF: d => `${d} 年代`, bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
+      tabBrowse: '索引', bmDir: '好评导演', bmFilm: '好评电影', bfFText: '筛选片名或导演…', bfAllTag: '全部影片', bfCountF: n => `共 ${n} 部影片`, bfMoreF: n => `再显示 ${n} 部`, sortYearD: '按年份（新→旧）', sortYearA: '按年份（旧→新）', sortTitle: '按片名', bfEraF: d => `${d} 年代`, bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
       bfEra: d => `${d} 年代有入选`, sortN: '按入选部数', sortRecent: '按近十年入选', sortLast: '按最近入选年份', sortTop10: '按年度十佳次数', sortName: '按名字',
-      bfCount: n => `共 ${n} 位导演`, bfMore: n => `再显示 ${n} 位`, share: '复制分享链接', copied: '已复制链接',
+      bfCount: n => `共 ${n} 位导演`, bfMore: n => `再显示 ${n} 位`, share: '复制查询链接', copied: '已复制链接',
       sugDir: '导演', sugFilm: '影片',
-      tabSearch: '查询', tabFest: '电影节', tabAbout: '说明', go: '查询', live: '名单里查不到时，联网查 Wikidata',
+      tabSearch: '扉页', tabFest: '电影节', tabAbout: '说明', go: '查询', live: '名单里查不到时，联网查 Wikidata',
       placeholder: '每行一条，可以一次查多条，例如：\n花样年华\nHong Sang-soo\nAnatomie d\'une chute 2023\nhttps://movie.douban.com/subject/1291557/',
       loading: '正在加载数据…', hint: 'Ctrl/⌘ + Enter 也可以查询', loadFail: '数据加载失败：',
       query: '查询：', badge: t => '手册·' + t, notListed: '不在手册名单', country: '', films: n => `手册入选 <b>${n}</b> 部`,
@@ -32,9 +32,9 @@
       title: 'Cahiers du Répertoire', sub: 'Enter a film title, a director, or a Douban / Letterboxd link to see whether the director is favoured by Cahiers du cinéma.',
       tabBrowse: 'Browse', bmDir: 'Directors', bmFilm: 'Films', bfFText: 'Filter by title or director…', bfAllTag: 'All films', bfCountF: n => `${n} films`, bfMoreF: n => `Show ${n} more`, sortYearD: 'Newest first', sortYearA: 'Oldest first', sortTitle: 'Title', bfEraF: d => `${d}s`, bfText: 'Filter by name…', bfAllTier: 'All tiers', bfAllCont: 'All continents', bfAllCountry: 'All countries', bfAllEra: 'Any decade',
       bfEra: d => `Selected in the ${d}s`, sortN: 'Most films selected', sortRecent: 'Most since 2016', sortLast: 'Most recently selected', sortTop10: 'Most annual top 10s', sortName: 'Name',
-      bfCount: n => `${n} directors`, bfMore: n => `Show ${n} more`, share: 'Copy share link', copied: 'Link copied',
+      bfCount: n => `${n} directors`, bfMore: n => `Show ${n} more`, share: 'Copy query link', copied: 'Link copied',
       sugDir: 'Director', sugFilm: 'Film',
-      tabSearch: 'Search', tabFest: 'Festivals', tabAbout: 'About', go: 'Search', live: 'Look up Wikidata when not on the list',
+      tabSearch: 'Home', tabFest: 'Festivals', tabAbout: 'About', go: 'Search', live: 'Look up Wikidata when not on the list',
       placeholder: 'One per line, several at once, e.g.:\nIn the Mood for Love\nHong Sang-soo\nAnatomie d\'une chute 2023\nhttps://letterboxd.com/film/past-lives/',
       loading: 'Loading data…', hint: 'Ctrl/⌘ + Enter also searches', loadFail: 'Could not load data: ',
       query: 'Query: ', badge: t => 'Cahiers · ' + (TIER[t] || t), notListed: 'Not on the Cahiers list', films: n => `<b>${n}</b> film${n > 1 ? 's' : ''} selected by Cahiers`,
@@ -53,8 +53,11 @@
       foot: (v, nd, nf) => `Data ${v} · ${nd} directors · ${nf} films · An unofficial fan project, not affiliated with Cahiers du cinéma · Posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.`, toggle: '中文',
     }
   };
-  let lang = (new URLSearchParams(location.search).get('lang')) || (g.localStorage && localStorage.getItem('lang')) || ((navigator.language || '').startsWith('zh') ? 'zh' : 'en');
+  let lang = new URLSearchParams(location.search).get('lang');
+  try { lang = lang || localStorage.getItem('lang'); } catch {}
+  if (!lang) lang = (navigator.language || '').startsWith('zh') ? 'zh' : 'en';
   if (!S[lang]) lang = 'zh';
+  try { localStorage.setItem('lang', lang); } catch {}
   g.I18N = {
     get lang() { return lang; },
     set(l) { lang = l; try { localStorage.setItem('lang', l); } catch (e) {} },

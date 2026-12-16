@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 64" role="img" aria-label="Cahiers du Répertoire">
+  <g font-family="Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="800" fill="#151510" letter-spacing="-1">
+    <text x="0" y="24" textLength="146" lengthAdjust="spacingAndGlyphs">Cahiers du</text>
+    <text x="0" y="53" textLength="146" lengthAdjust="spacingAndGlyphs">Répertoire</text>
+  </g>
+  <path stroke="#151510" stroke-width="3" d="M1 61h145"/>
+</svg>

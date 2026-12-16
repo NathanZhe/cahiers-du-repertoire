@@ -1,62 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>手册名录 · Cahiers du Répertoire</title>
-<link rel="stylesheet" href="css/style.css?v=11">
-<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(t&&/^[a-z]+$/.test(t)){document.write('<link rel="stylesheet" href="css/themes/'+t+'.css?v=11">');document.documentElement.className="theme-"+t;}})();</script>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <button id="lang" class="lang"></button>
-    <h1 data-i18n="title">手册名录</h1>
-    <p class="sub" data-i18n="sub">输入片名、导演名或豆瓣 / Letterboxd 链接，查看导演是否受到《电影手册》好评。</p>
-    <nav>
-      <button class="tab active" data-tab="search" data-i18n="tabSearch">查询</button>
-      <button class="tab" data-tab="browse" data-i18n="tabBrowse">浏览导演</button>
-      <button class="tab" data-tab="fest" data-i18n="tabFest">电影节</button>
-      <button class="tab" data-tab="about" data-i18n="tabAbout">说明</button>
-    </nav>
-  </div>
-</header>
-<main class="wrap">
-  <section id="tab-search" class="panel active">
-    <div class="qwrap"><textarea id="q" rows="4" autocomplete="off" spellcheck="false"></textarea><div id="sugg" class="sugg" hidden></div></div>
-    <div class="row">
-      <button id="go" class="primary" data-i18n="go">查询</button>
-      <label class="chk"><input type="checkbox" id="live" checked> <span data-i18n="live"></span></label>
-      <span id="status" class="muted"></span>
-      <button id="share" class="ghost" hidden></button>
-    </div>
-    <div id="results"></div>
-  </section>
-  <section id="tab-browse" class="panel">
-    <div class="seg"><button data-m="d" class="on" data-i18n="bmDir">好评导演</button><button data-m="f" data-i18n="bmFilm">好评电影</button></div>
-    <div class="filters">
-      <input id="bf-text" type="search">
-      <select id="bf-tier"></select>
-      <select id="bf-cont"></select>
-      <select id="bf-country"></select>
-      <select id="bf-era"></select>
-      <select id="bf-tag" hidden></select>
-      <select id="bf-sort"></select>
-    </div>
-    <div id="bf-count" class="muted"></div>
-    <div id="bf-list"></div>
-  </section>
-  <section id="tab-fest" class="panel">
-    <div id="fest-list"></div>
-    <div id="fest-body"></div>
-  </section>
-  <section id="tab-about" class="panel">
-    <div id="about"></div>
-  </section>
-</main>
-<footer class="wrap muted" id="foot"></footer>
-<script src="js/match.js?v=11"></script>
-<script src="js/i18n.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>手册名录 · Cahiers du Répertoire</title>
+    <link rel="stylesheet" href="css/style.css?v=12" />
+  </head>
+  <body class="cover">
+    <header>
+      <div class="wrap">
+        <button id="lang" class="lang"></button>
+        <button class="logo" data-home>
+          <img src="assets/wordmark.svg" alt="Cahiers du Répertoire" /><img
+            class="cn"
+            src="assets/wordmark-zh.svg"
+            alt="手册名录"
+          />
+        </button>
+        <nav>
+          <button class="tab active" data-tab="search" data-i18n="tabSearch">查询</button>
+          <button class="tab" data-tab="browse" data-i18n="tabBrowse">索引</button>
+          <button class="tab" data-tab="fest" data-i18n="tabFest">电影节</button>
+          <button class="tab" data-tab="watch">
+            <span data-zh="想看" data-en="Watchlist">想看</span> <small id="saved-count">0</small>
+          </button>
+          <button class="tab" data-tab="about" data-i18n="tabAbout">说明</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="tab-search" class="panel active">
+        <div class="edition">
+          <div class="mast">
+            <h1><img class="cn" src="assets/wordmark-zh.svg" alt="手册名录" /></h1>
+            <div class="intro" data-zh="《电影手册》好评索引" data-en="Cahiers du cinéma · Selected works"></div>
+          </div>
+          <div class="totals">
+            <button data-jump="d">
+              <span data-zh="导演" data-en="Directors">好评导演</span> ↗<strong id="nd">—</strong>
+            </button>
+            <button data-jump="f">
+              <span data-zh="电影" data-en="Films">好评电影</span> ↗<strong id="nf">—</strong>
+            </button>
+          </div>
+        </div>
+        <div class="query">
+          <div class="qwrap">
+            <textarea id="q" aria-label="查询 / Search" rows="1" autocomplete="off" spellcheck="false"></textarea>
+            <div id="sugg" class="sugg" hidden></div>
+          </div>
+          <button id="batchToggle">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 3h2m3 0h11M1 9h2m3 0h11M1 15h2m3 0h11" /></svg
+            ><span data-zh="批量查询" data-en="Batch search">批量查询</span></button
+          ><button id="go" class="primary" data-i18n="go">查询</button>
+        </div>
+
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="live" /> <span data-i18n="live"></span></label>
+          <span role="status" id="status" class="muted"></span>
+          <button id="share" class="ghost" hidden></button>
+        </div>
+        <div id="batchBox" hidden>
+          <div class="batchTop">
+            <strong data-zh="批量查询" data-en="Batch search"></strong
+            ><button id="sample" data-zh="试用示例片单 ↗" data-en="Try a sample ↗"></button
+            ><button id="single" data-zh="返回单条查询" data-en="Single search"></button>
+          </div>
+          <div id="batchEdit">
+            <p
+              data-zh="每行一项，可混合片名、导演、豆瓣和 Letterboxd 链接。支持粘贴表格，用顿号或分号分隔多项。"
+              data-en="One entry per line. Mix films, directors and links, paste spreadsheet cells or separate items with semicolons."
+            ></p>
+            <textarea
+              id="batchText"
+              aria-label="批量片单 / Batch list"
+              spellcheck="false"
+              rows="5"
+              maxlength="100000"
+            ></textarea>
+            <div class="batchBottom">
+              <span id="tally" aria-live="polite"></span><button id="wipe" data-zh="清空" data-en="Clear"></button
+              ><button id="submitBatch" class="primary" data-zh="查询片单 ↗" data-en="Search ↗"></button>
+            </div>
+          </div>
+          <div id="batchReport" hidden></div>
+        </div>
+        <div id="results" aria-live="polite"></div>
+      </section>
+      <section id="tab-browse" class="panel">
+        <div class="seg">
+          <button data-m="d" class="on" data-i18n="bmDir">好评导演</button
+          ><button data-m="f" data-i18n="bmFilm">好评电影</button>
+        </div>
+        <button data-reset class="reset" data-zh="清空筛选" data-en="Clear filters">清空筛选</button>
+        <div class="filters">
+          <input aria-label="筛选 / Filter" id="bf-text" type="search" />
+          <select aria-label="分档 / Tier" id="bf-tier"></select>
+          <select aria-label="大洲 / Continent" id="bf-cont"></select>
+          <select aria-label="地区 / Region" id="bf-country"></select>
+          <select aria-label="年代 / Decade" id="bf-era"></select>
+          <select aria-label="标签 / Tag" id="bf-tag" hidden></select>
+          <select aria-label="排序 / Sort" id="bf-sort"></select>
+        </div>
+        <div id="bf-count" aria-live="polite" class="muted"></div>
+        <div id="bf-list"></div>
+      </section>
+      <section id="tab-fest" class="panel">
+        <div id="fest-list"></div>
+        <div id="fest-body"></div>
+      </section>
+      <section id="tab-about" class="panel">
+        <div id="about"></div>
+      </section>
+      <section class="panel" id="tab-watch">
+        <h2 data-zh="我的想看" data-en="My watchlist"></h2>
+        <p id="watch-note"></p>
+        <div id="watch-grid" class="grid"></div>
+      </section>
+    </main>
+    <aside id="feature" aria-label="封面选映">
+      <div id="gallery"></div>
+      <div class="featureFoot">
+        <button id="caption"><span id="seq"></span><span aria-live="polite" id="featureTitle"></span></button>
+        <div class="turns">
+          <button aria-label="上一张 / Previous" id="prevFrame">←</button
+          ><button aria-label="下一张 / Next" id="nextFrame">→</button>
+        </div>
+      </div>
+    </aside>
+    <section id="shelf">
+      <div class="shelfHead">
+        <h2 data-zh="馆藏选映" data-en="From the archive"></h2>
+        <i>SÉLECTION</i><button id="reshuffle" data-zh="换一组　↻" data-en="Shuffle　↻"></button
+        ><button id="shelfAbout" data-zh="说明" data-en="About">说明</button>
+      </div>
+      <div id="shelfGrid" class="grid"></div>
+    </section>
+    <dialog id="detail">
+      <button id="close" aria-label="关闭 / Close">×</button>
+      <div id="detail-body"></div>
+    </dialog>
+    <footer class="wrap muted" id="foot"></footer>
+    <script src="js/match.js?v=12"></script>
+    <script src="js/i18n.js?v=12"></script>
+    <script src="js/app.js?v=12"></script>
+  </body>
 </html>
