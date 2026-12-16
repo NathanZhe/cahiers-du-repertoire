@@ -2430,15 +2430,6 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
 }
 
 /* Shared detail actions and director filmography */
-#copy-detail {
-  position: absolute;
-  top: 22px;
-  right: clamp(70px, calc(5vw + 48px), 112px);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 13px;
-}
-.film-sheet .crumb { margin-right: 148px; }
 .portrait {
   display: grid;
   grid-template-columns: clamp(130px, 16vw, 190px) minmax(0, 1fr);
@@ -2506,8 +2497,6 @@ html[data-theme="dark"] dialog.film-view { --highlight: var(--y); }
   .brow .meta { flex-shrink: 0; max-width: 34%; }
 }
 @media (max-width: 700px) {
-  #copy-detail { top: 13px; right: 58px; font-size: 12px; }
-  .film-sheet .crumb { margin-right: 125px; }
   .portrait { grid-template-columns: 76px minmax(0,1fr); gap: 14px; }
   .portrait .avatar { grid-row: auto; align-self: start; }
   .portrait h2 { font-size: 25px; }
@@ -3331,3 +3320,22 @@ body.cover #tab-search .row #batchToggle {
 .fest-film { all:unset; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
 .fest-film:hover { color:var(--y); }
 @media (max-width:640px) { .fest-people { grid-template-columns:1fr 1fr; } .fest-person { padding:8px; gap:8px; } .fest-person .avatar { width:36px; height:36px; } }
+
+/* Detail sheet: 复制链接 is a round icon beside + (no longer crowding ✕ in the corner) */
+#detail:focus { outline: none; }
+.sheet-actions { flex: none; display: inline-flex; align-items: center; gap: 10px; }
+#copy-detail {
+  position: static; text-decoration: none; font-size: 15px; font-weight: 700;
+  width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center;
+  background: #fffdf3; color: #171710; box-shadow: 0 1px 5px #19160035; transition: transform .2s, background .2s;
+}
+#copy-detail:hover { transform: scale(1.09); }
+#copy-detail.done { background: var(--y); }
+.film-sheet .crumb { margin-right: 52px; }
+.director-sheet .title-line { justify-content: flex-start; }
+@media (max-width: 700px) {
+  .film-sheet .crumb { margin-right: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .film-view #close { width: 34px; height: 34px; line-height: 34px; font-size: 22px; }
+  .title-line { align-items: flex-start; }
+  .sheet-actions { margin-top: 4px; gap: 8px; }
+}

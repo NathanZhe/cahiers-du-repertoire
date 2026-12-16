@@ -93,8 +93,15 @@
   function detail(html) {
     $('#detail').removeAttribute('aria-labelledby');
     $('#detail').classList.remove('film-view');
+    $('#detail').append($('#copy-detail')); // park it before the body is replaced
     $('#detail-body').innerHTML = html;
-    if (!$('#detail').open) $('#detail').showModal();
+    $('#detail-body .copy-slot')?.replaceWith($('#copy-detail'));
+    if (!$('#detail').open) {
+      $('#detail').showModal();
+      // Focus the sheet itself, so the close button doesn't open with a focus ring (it sat on top of 复制链接 on phones).
+      $('#detail').tabIndex = -1;
+      $('#detail').focus({ preventScroll: true });
+    }
     $('#detail').scrollTop = 0;
   }
   // Only these three local covers have a fixed crop. The archive's featured
@@ -382,7 +389,7 @@
       else history.pushState({ record: true }, '', url);
     }
     $('#copy-detail').hidden = !key;
-    $('#copy-detail').textContent = tr('复制链接', 'Copy link');
+    copyIdle();
     document.title = (film ? movieName(ix.data.films[index]) : L.dname(ix.data.directors[index])[0]) + ' · ' + t('title');
     if (film) openFilm(index);
     else openDirector(index);
@@ -420,12 +427,27 @@
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeRecord();
   };
+  const linkIcon = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+  function copyIdle() {
+    const b = $('#copy-detail');
+    b.innerHTML = linkIcon;
+    b.classList.remove('done');
+    b.title = tr('复制链接', 'Copy link');
+    b.setAttribute('aria-label', b.title);
+  }
   $('#copy-detail').onclick = async e => {
     const button = e.currentTarget;
     const url = location.href;
     try {
       await navigator.clipboard.writeText(url);
-      if (url === location.href) button.textContent = t('copied');
+      if (url === location.href) {
+        button.textContent = '✓';
+        button.classList.add('done');
+        button.title = t('copied');
+        button.setAttribute('aria-label', t('copied'));
+        clearTimeout(button.timer);
+        button.timer = setTimeout(copyIdle, 1600);
+      }
     } catch {
       prompt(tr('复制链接', 'Copy link'), url);
     }
@@ -457,7 +479,7 @@
     detail(`<article class="film-sheet director-sheet">
       <div class="crumb">${esc(t('title'))} · ${t('bmDir')} &gt; ${esc(name)}</div>
       <div class="portrait">${avatar(d, true, 400)}
-        <div><h2 id="director-name">${esc(name)}</h2>
+        <div><div class="title-line"><h2 id="director-name">${esc(name)}</h2><span class="sheet-actions"><span class="copy-slot"></span></span></div>
         ${native && native !== name ? '<div class="original">' + esc(native) + '</div>' : ''}
         <div class="bio">${d.tier ? badge(d) : ''}${place ? '<span>' + esc(place) + '</span>' : ''}
         ${d.span ? '<span>' + esc(d.span) + '</span>' : ''}</div></div>
@@ -471,7 +493,7 @@
     </article>`);
     dialog.classList.add('film-view');
     dialog.setAttribute('aria-labelledby', 'director-name');
-    $('#close').focus({ preventScroll: true });
+    $('#detail').focus({ preventScroll: true });
   }
   // Festival director cards: folded to the first 4; animate height between folded and full.
   function foldedHeight(grid) {
@@ -804,7 +826,7 @@
       <div class="crumb">${esc(t('title'))} · ${t(f.x ? 'editorsPicks' : 'bmFilm')} &gt; ${esc(title)}</div>
       <div class="film-lead">
         ${f.img ? `<div class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</div>` : ''}
-        <div><div class="title-line"><h2 id="film-name">${esc(title)}</h2>${saveButton(fi)}</div>
+        <div><div class="title-line"><h2 id="film-name">${esc(title)}</h2><span class="sheet-actions"><span class="copy-slot"></span>${saveButton(fi)}</span></div>
         ${titles.length ? '<div class="original">' + esc(titles.join(' · ')) + '</div>' : ''}
         ${credits ? `<p class="byline">${t('byline')}${credits}</p>` : ''}
         ${meta ? '<p>' + esc(meta) + '</p>' : ''}
@@ -824,7 +846,7 @@
     const initial = $('.film-sheet');
     dialog.classList.add('film-view');
     dialog.setAttribute('aria-labelledby', 'film-name');
-    $('#close').focus({ preventScroll: true });
+    $('#detail').focus({ preventScroll: true });
     if (!f.ov && !f.c && !f.lg && !f.g) return;
     const [shard, names] = await Promise.all([
       overviewFile(f),
@@ -833,12 +855,14 @@
     if (dialog.open && initial.isConnected) {
       const loaded = document.createElement('template');
       loaded.innerHTML = filmBody(fi, shard[f.db] || {}, names);
+      $('#detail').append($('#copy-detail'));
       for (const selector of ['.film-lead > div:last-child', '.records']) {
         const next = loaded.content.querySelector(selector);
         const old = initial.querySelector(selector);
         if (old && next) old.replaceWith(next);
         else if (next) initial.querySelector('.film-lead').after(next.parentElement);
       }
+      initial.querySelector('.copy-slot')?.replaceWith($('#copy-detail'));
     }
   }
   function resultDirector(i) {
