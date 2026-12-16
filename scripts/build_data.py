@@ -114,9 +114,12 @@ for nd_ in _ff.get('new_directors', []):
               'tier': '', 'n': 0, 'recent': 0, 'top10': 0, 's4': 0, 's5': 0, 'span': '', 'last': None, 'rep': '', 'q': nd_.get('q'), 'qhow': 'manual' if nd_.get('q') else None,
               'alt': [nd_['en']] if nd_.get('en') else []})
 F = []
+# 总表里被并进别的行、由 Nathan 确认拆出来的片
+for af in _ff.get('add_films', []):
+    raw['films'].append(dict(af, link=f"https://movie.douban.com/subject/{af['db']}/", _added=True))
 for f in raw['films']:
-    if (f['db'] or '') in _ff.get('drop', []): continue
-    nd = _ff['relink'].get(f['db'] or '')
+    if (f['db'] or '') in _ff.get('drop', []) and not f.get('_added'): continue
+    nd = None if f.get('_added') else _ff['relink'].get(f['db'] or '')
     if nd and nd != f['db']:
         f['db'] = nd; f['link'] = f'https://movie.douban.com/subject/{nd}/'
     fx = LINK_FIX.get((f['zh'], f['orig'], f['year']))
@@ -130,6 +133,7 @@ for f in raw['films']:
         if pg.get('year'): f['year'] = pg['year']
     if (f['db'] or '') in _ff.get('year', {}): f['year'] = _ff['year'][f['db']]
     if (f['db'] or '') in _ff.get('dirs', {}): f['dirs'] = _ff['dirs'][f['db']]
+    if not f.get('_added') and (f['db'] or '') in _ff.get('set', {}): f.update(_ff['set'][f['db']])
     if f['year']:  # 时期早于影片年份的不可能是这部片
         f['periods'] = [p for p in f['periods'] if PERIOD_END.get(p, 9999) >= f['year'] - 1]
     e = wd['films'].get(f['db'] or '', {})

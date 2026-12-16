@@ -86,5 +86,31 @@
   "34607977",
   "34964291"
  ],
- "_note_dirs": "Nathan 12-16 确认：北族人、人类文明史中的长颈鹿、la paura、青春的三段回忆、Kongo 的导演；失物招领 Lou 不在片单里，删除；Krabi 2562 不在片单里，删除（90年代中期 Mid90s 保留）；Dia 2018（原 Excel 误作侯麦《大树、市长和文化馆》）删除，侯麦 1993 那行保留。Krabi 和 Dia 待找迷宫核查"
+ "_note_dirs": "Nathan 12-16 确认：北族人、人类文明史中的长颈鹿、la paura、青春的三段回忆、Kongo 的导演；失物招领 Lou 不在片单里，删除；Krabi 2562 不在片单里，删除（90年代中期 Mid90s 保留）；Dia 2018（原 Excel 误作侯麦《大树、市长和文化馆》）删除，侯麦 1993 那行保留。Krabi 和 Dia 待找迷宫核查",
+ "add_films": [
+  {
+   "zh": "奇遇",
+   "orig": "L'avventura",
+   "year": 1960,
+   "dirs": [
+    "米开朗基罗·安东尼奥尼"
+   ],
+   "db": "1389923",
+   "periods": [
+    "Bazin/Doniol-Valcroze/Rivette"
+   ],
+   "top10": true,
+   "s4": false,
+   "s5": false
+  }
+ ],
+ "set": {
+  "36597093": {
+   "periods": [
+    "Uzal"
+   ],
+   "top10": true
+  }
+ },
+ "_note_split": "12-16 Nathan 确认：总表第170行混了两部《奇遇》。勒图讷尔 2025 = Uzal 中好评、2025 年度十佳第6；安东尼奥尼 1960 = Bazin 豆列(1389923)、1960 年度十佳第2（历年十佳豆列 137680612 核实）"
 }
