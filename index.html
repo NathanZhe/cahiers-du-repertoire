@@ -11,7 +11,7 @@
       } catch {}
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/wordmark.svg?v=13" />
-    <link rel="stylesheet" href="css/style.css?v=20" />
+    <link rel="stylesheet" href="css/style.css?v=21" />
   </head>
   <body class="cover">
     <header>
@@ -28,6 +28,7 @@
         <nav>
           <button class="tab active" data-tab="search" data-i18n="tabSearch">查询</button>
           <button class="tab" data-tab="browse" data-i18n="tabBrowse">索引</button>
+          <button class="tab" data-tab="stats" data-i18n="tabStats">统计</button>
           <button class="tab" data-tab="fest" data-i18n="tabFest">电影节</button>
           <button class="tab" data-tab="watch">
             <span data-zh="想看" data-en="Watchlist">想看</span> <small id="saved-count">0</small>
@@ -40,7 +41,7 @@
       <section id="tab-search" class="panel active">
         <div class="edition">
           <div class="mast">
-            <h1><img class="cn" src="assets/wordmark-zh.svg" alt="手册名录" /></h1>
+            <h1><img class="en" src="assets/wordmark.svg?v=13" alt="Cahiers du Répertoire" /><img class="cn" src="assets/wordmark-zh.svg" alt="手册名录" /></h1>
             <div class="intro" data-zh="《电影手册》好评索引" data-en="Cahiers du cinéma · Selected works"></div>
           </div>
           <div class="totals">
@@ -122,8 +123,8 @@
         <div class="list-tabs" id="list-tabs"></div>
         <div id="list-content"></div>
       </section>
+      <section id="tab-stats" class="panel"></section>
       <section id="tab-fest" class="panel">
-        <div id="fest-list"></div>
         <div id="fest-body"></div>
       </section>
       <section id="tab-about" class="panel">
@@ -163,8 +164,8 @@
       <div id="detail-body"></div>
     </dialog>
     <footer class="wrap muted" id="foot"></footer>
-    <script src="js/match.js?v=20"></script>
-    <script src="js/i18n.js?v=20"></script>
-    <script src="js/app.js?v=20"></script>
+    <script src="js/match.js?v=21"></script>
+    <script src="js/i18n.js?v=21"></script>
+    <script src="js/app.js?v=21"></script>
   </body>
 </html>

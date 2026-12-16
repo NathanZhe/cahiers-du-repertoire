@@ -10,9 +10,7 @@
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
     );
   let ix = null,
-    lastRun = false,
-    festIdx = null,
-    festCur = null;
+    lastRun = false;
 
   const tr = (zh, en) => (L.lang === 'en' ? en : zh);
   async function readJSON(path) {
@@ -421,14 +419,14 @@
     if (lastRun && $('#tab-search').classList.contains('active')) run();
     if (ix && $('#tab-browse').classList.contains('active')) browse();
     if (ix && $('#tab-lists').classList.contains('active')) renderLists();
-    if (festCur) showFest(festCur.meta, festCur.el);
-    else if (festIdx) renderFestList();
+    if (ix && $('#tab-fest.active')) loadFestivals();
+    if (ix && $('#tab-stats.active')) renderStatistics();
   };
 
   function setURL(o) {
     const u = new URLSearchParams(location.search);
     if ('tab' in o || o.q) {
-      for (const k of ['top10', 'editor', 'editors', 'find']) u.delete(k);
+      for (const k of ['top10', 'editor', 'editors', 'find', 'festival']) u.delete(k);
     }
     if ('q' in o && !o.batch) u.delete('batch');
     if (o.q || ('tab' in o && o.tab !== 'browse'))
@@ -446,7 +444,7 @@
   function showTab(name) {
     stopJob();
     if (name === 'search') mode(false);
-    if (!['search', 'browse', 'watch', 'fest', 'about', 'lists'].includes(name)) name = 'search';
+    if (!['search', 'browse', 'watch', 'fest', 'stats', 'about', 'lists'].includes(name)) name = 'search';
     document.body.classList.toggle('cover', name === 'search');
     if (name === 'search') {
       activeFrame = 0;
@@ -462,6 +460,7 @@
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
     if (name === 'about' && ix) about();
     if (name === 'lists' && ix) renderLists();
+    if (name === 'stats' && ix) renderStatistics();
     if (name === 'fest' && ix) loadFestivals();
     if (name === 'browse' && ix) browse();
   }
@@ -1179,68 +1178,148 @@
     }
   }
 
+  function festivalDates({start, end}) {
+    const a = new Date(start), b = new Date(end);
+    const fmt = new Intl.DateTimeFormat(tr('zh-CN','en-US'), {
+      timeZone:'UTC', year:'numeric', month:'short', day:'numeric'
+    });
+    if (start.slice(0,7) !== end.slice(0,7)) return fmt.formatRange(a,b);
+    return tr(`${a.getUTCFullYear()} 年 ${a.getUTCMonth()+1} 月 ${a.getUTCDate()} 日 – ${b.getUTCDate()} 日`,
+      fmt.formatRange(a,b));
+  }
+  function festivalBanner(meta, films, detail) {
+    const name = esc(tr(meta.name,meta.name_en || meta.name));
+    const paths = [...new Set(films.map(f=>f.bd).filter(Boolean))].slice(0,3);
+    const images = paths.map(path=>`<img src="https://image.tmdb.org/t/p/w780${esc(path)}" alt="">`).join('');
+    const tag = detail ? 'h1' : 'h2';
+    const badge = esc((meta.name_en || meta.name).replace(' Film Festival',''));
+    const contents = `<div class="fest-stills">${images}</div><span class="fest-badge">${badge}</span>
+      <div><${tag}>${name}</${tag}><p>${festivalDates(meta)} · ${esc(tr(meta.city,meta.city_en))}</p>
+      ${detail ? `<a href="${esc(meta.site)}" target="_blank" rel="noopener">${tr('电影节官网','Festival website')} ↗</a>` :
+        `<strong>${meta.films}${tr(' 部影片',' films')}　${meta.listed}${tr(' 位手册导演',meta.listed === 1 ? ' indexed director' : ' indexed directors')} →</strong>`}</div>`;
+    return detail ? `<div class="fest-banner">${contents}</div>` :
+      `<a class="fest-banner" href="${esc(listURL('tab','fest'))}&amp;festival=${encodeURIComponent(meta.id)}">${contents}</a>`;
+  }
+  function programmeCard(f) {
+    const ids = f.d || [];
+    const credited = ids.map(i => L.dname(ix.data.directors[i])[0]).join(', ');
+    const src = f.bd ? 'w780'+f.bd : f.p && 'w500'+f.p; // Prefer landscape stills in the grid.
+    const image = src ? `<img class="${f.bd ? 'still' : 'poster-only'}" loading="lazy" alt="" src="https://image.tmdb.org/t/p/${esc(src)}">` : '';
+    return `<article class="programme-card">${image}<div><h4>${esc(f.title)}</h4>
+      ${f.orig && f.orig !== f.title ? `<em>${esc(f.orig)}</em>` : ''}
+      ${f.director && f.director !== credited ? `<p>${esc(f.director)}</p>` : ''}
+      ${ids.map(directorLink).join(' · ')}</div></article>`;
+  }
+  function programmeGroup(films, title, highlight) {
+    if (!films.length) return '';
+    const sections = new Map();
+    for (const f of films) {
+      const key = f.section || t('festDefault');
+      if (!sections.has(key)) sections.set(key,[]);
+      sections.get(key).push(f);
+    }
+    return `<section class="programme${highlight?' highlighted':''}"><h2>${title} · ${films.length}</h2>
+      ${[...sections].map(([name,group])=>`<h3>${esc(name)}</h3><div class="programme-grid">${group.map(programmeCard).join('')}</div>`).join('')}</section>`;
+  }
+  let festivalVersion = 0;
   async function loadFestivals() {
-    if (festIdx) return;
-    try {
-      festIdx = await readJSON('data/festivals/index.json');
-    } catch (e) {
-      festIdx = [];
-    }
-    renderFestList();
-    if (festIdx.length) showFest(festIdx[0], $('#fest-list .fest-item'));
-  }
-  const festName = (f) => (L.lang === 'en' && f.name_en) || f.name;
-  function renderFestList() {
-    const list = $('#fest-list');
-    if (!festIdx.length) {
-      list.innerHTML = `<p class="muted">${esc(t('festNone'))}</p>`;
+    const version = ++festivalVersion;
+    const root = $('#fest-body');
+    if (!root.children.length) root.textContent = t('festLoading');
+    const index = await cachedFile('data/festivals/index.json');
+    if (version !== festivalVersion) return;
+    if (!index.length) {
+      root.textContent = Array.isArray(index) ? t('festNone') : t('loadFail');
       return;
     }
-    list.innerHTML = festIdx
-      .map(
-        (f, k) =>
-          `<button class="fest-item${festCur && festCur.meta === f ? ' active' : ''}" data-k="${k}">${esc(festName(f))}</button>`
-      )
-      .join('');
-    list.querySelectorAll('.fest-item').forEach((el) => (el.onclick = () => showFest(festIdx[+el.dataset.k], el)));
-  }
-  const festCache = new Map();
-  async function showFest(meta, el) {
-    festCur = { meta, el };
-    renderFestList();
-    const body = $('#fest-body');
-    body.innerHTML = `<p class="muted">${esc(t('festLoading'))}</p>`;
-    try {
-      if (!festCache.has(meta.file)) festCache.set(meta.file, await readJSON('data/festivals/' + meta.file));
-    } catch (e) {
-      if (festCur.meta === meta) body.textContent = t('loadFail') + e.message;
+    const id = new URLSearchParams(location.search).get('festival');
+    const meta = index.find(m=>m.id===id);
+    const read = m => cachedFile('data/festivals/'+m.file);
+    const credit = `<p class="muted">${tr('海报和剧照来自','Posters and stills from')} <a href="https://www.themoviedb.org/">TMDB</a></p>`;
+    if (!meta) {
+      const cards = await Promise.all(index.map(async m=>festivalBanner(m,(await read(m)).films || [],false)));
+      if (version === festivalVersion) root.innerHTML = `<div class="archive-title"><h1>${t('tabFest')}</h1></div>${cards.join('')}${credit}`;
       return;
     }
-    if (festCur.meta !== meta) return;
-    const fest = festCache.get(meta.file);
-    const hit = fest.films.filter((f) => (f.d || []).length);
-    const rank = { 核心: 0, 常客: 1, 入选1部: 2 };
-    const best = (f) => Math.min(...f.d.map((i) => rank[ix.data.directors[i].tier] ?? 3));
-    const sec = (f) => f.section || t('festDefault');
-    const sections = [...new Set(fest.films.map(sec))];
-    let html = `<h2>${esc(festName(fest))}</h2><p class="muted">${t('festSummary', fest.films.length, hit.length)}${fest.url ? ` <a href="${esc(fest.url)}" target="_blank" rel="noopener">${t('festLink')}</a>` : ''}${fest.updated ? esc(t('festUpdated', fest.updated)) : ''}</p>`;
-    html += festMetrics(fest, hit);
-    for (const s of sections) {
-      const fs = hit.filter((f) => sec(f) === s).sort((a, b) => best(a) - best(b));
-      if (!fs.length) continue;
-      html +=
-        `<h2>${esc(s)}（${fs.length}）</h2>` +
-        fs
-          .map(
-            (f) =>
-              `<div class="card"><div class="film-title">${esc(f.title)}${f.orig && f.orig !== f.title ? '（' + esc(f.orig) + '）' : ''}</div>${f.d.map(dirLine).join('')}</div>`
-          )
-          .join('');
+    const fest = await read(meta);
+    if (version !== festivalVersion) return;
+    if (!fest.films) { root.textContent = t('loadFail'); return; }
+    const hit = fest.films.filter(f=>f.d?.length);
+    const rest = fest.films.filter(f=>!f.d?.length);
+    const note = tr(meta.note,meta.note_en);
+    root.innerHTML = `${listLink('tab','fest',tr('← 全部电影节','← All festivals'))}
+      ${festivalBanner(meta,fest.films,true)}
+      <p class="muted">${note ? esc(note)+' · ' : ''}${fest.url ? `<a href="${esc(fest.url)}">${tr('片单来源','Programme source')} ↗</a>` : ''} ${esc(fest.updated)}</p>
+      ${festMetrics(fest,hit)}
+      ${programmeGroup(hit,tr('手册导演作品','Films by indexed directors'),true)}
+      ${programmeGroup(rest,tr('其他入选影片','Other selections'),false)}${credit}`;
+  }
+
+  function filmFilter(key, value, label) {
+    return `<a href="?bm=f&amp;${key}=${encodeURIComponent(value)}&amp;lang=${L.lang}">${esc(label)}</a>`;
+  }
+  function statBars(title, pairs, label = esc) {
+    const max = Math.max(1, ...pairs.map(([,n]) => n));
+    return `<section class="stat-bars"><h3>${title}</h3>${pairs.map(([key,n]) =>
+      `<div style="--share:${100*n/max}%"><span>${label(key)}</span><b>${number(n)}</b></div>`).join('')}</section>`;
+  }
+  function ranking(title, pairs) {
+    return `<section class="ranking"><h3>${title}</h3><ol>${pairs.map(([i,n],j) =>
+      `<li><small>${String(j+1).padStart(2,'0')}</small>${directorLink(i)}<b>${n}</b></li>`).join('')}</ol></section>`;
+  }
+  function decadeChart(decades) {
+    const max = Math.max(...decades.map(d => d.films));
+    return `<div class="decade-key">${tr('影片数','Films')} <span>${tr('其中入选年度十佳','Of which Top 10')}</span></div>
+      <div class="decades">${decades.map(({decade, films, top10}) =>
+        `<div><b>${number(films)}</b><small>${top10}</small>
+          <div class="decade-track"><div style="--share:${100*films/max}%"><i style="--share:${100*top10/films}%"></i></div></div>
+          <span>${decade}s</span></div>`).join('')}</div>`;
+  }
+  async function renderStatistics() {
+    const root = $('#tab-stats');
+    const s = await cachedFile('data/stats.json');
+    if (!s.totals) {
+      root.textContent = tr('统计加载失败，请刷新重试。','Statistics unavailable. Please reload.');
+      return;
     }
-    const rest = fest.films.filter((f) => !(f.d || []).length);
-    if (rest.length)
-      html += `<details><summary>${esc(t('festRest', rest.length))}</summary><ul class="films">${rest.map((f) => `<li>${esc(f.title)}${f.director ? ' — ' + esc(displayName(f.director)) : ''}${f.section ? ' <span class="tag">' + esc(f.section) + '</span>' : ''}</li>`).join('')}</ul></details>`;
-    body.innerHTML = html;
+    const a = s.totals;
+    const runtime = runtimeLabels();
+    const facts = [
+      [a.films,tr('影片','Films')], [a.directors,tr('导演','Directors')], [a.countries,tr('国家 / 地区','Countries / regions')],
+      [a.top10_films,tr('年度十佳影片','Top 10 films')], [a.stars4,'Allociné 4★'], [a.stars5,'Allociné 5★']
+    ];
+    const category = (list, group, filter, title, limit = 8) =>
+      statBars(title, list[group].slice(0,limit), code =>
+        filmFilter(filter, code, filmNames[group]?.[code]?.[tr(0,1)] || code));
+    const countries = (list, limit) => category(list,'countries','production',tr('主要制片国家 / 地区','Primary production countries'),limit);
+    root.innerHTML = `<div class="archive-title"><h1>${t('tabStats')}</h1><span>${tr('影片年份','Film years')} · ${a.from}–${a.to}</span></div>
+      <div class="stat-facts">${facts.map(([n,label])=>`<div><strong>${number(n)}</strong>${label}</div>`).join('')}</div>
+      <h2>${tr('影片年代','Films by decade')}</h2>${decadeChart(s.decades)}
+      <h2>${tr('影片分布','Films in the index')}</h2>
+      <p class="muted">${tr('国家与语言仅统计首项，类型可多选。点击名称可浏览所有匹配影片，包括合拍片和多语种影片。','Country and language counts use the first entry. Films may have multiple genres. Links include all matches, including co-productions and multilingual films.')}</p>
+      <div class="stat-grid">${countries(s.all)}
+        ${category(s.all,'genres','genre',tr('类型','Genres'))}
+        ${category(s.all,'languages','language',tr('原始语言','Original languages'))}
+      </div>
+      <div class="stat-grid">
+        ${statBars(tr('已知片长 · 不含剧集','Known runtimes · excluding series'),Object.entries(s.runtime), k=>{
+          const key = k === 'feature' ? 'long' : k;
+          return filmFilter('runtime',key,runtime[key]);
+        })}
+        ${statBars(tr('导演分档','Director tiers'),Object.entries(s.tiers),k=>esc(L.tier(k)))}
+        ${statBars(tr('导演所在大洲','Directors by continent'),s.continents,k=>esc(L.continent(k)))}
+      </div>
+      <h2>${tr('主编时期','Editorial eras')}</h2>
+      ${s.periods.map((p,i)=>`<article class="stat-era">
+        <div><small>${String(i+1).padStart(2,'0')} / ${s.periods.length}</small><h3>${esc(eraNames[p.key] || p.key)}</h3>
+        ${filmFilter('period',p.key,number(p.films)+tr(' 部影片 →',' films →'))}</div>
+        ${countries(p,5)}${ranking(tr('入选影片最多的导演','Most selected directors'),p.top_directors.slice(0,5))}</article>`).join('')}
+      <h2>${tr('导演排行','Director rankings')}</h2>
+      <div class="stat-grid">${ranking(tr('好评影片最多','Most films'),s.most_films)}
+        ${ranking(tr('年度十佳次数最多','Most Top 10 appearances'),s.most_top10)}
+        ${ranking(tr('跨越主编时期最多','Most editorial eras'),s.most_periods)}</div>
+      <h2>${tr('导演国籍','Directors by nationality')}</h2>
+      ${statBars(tr('国家 / 地区','Country / region'),s.director_countries,k=>esc(L.country(k)))}`;
   }
 
   // List pages use ordinary links so Back restores the page or detail that led here.
@@ -1408,6 +1487,13 @@
       optionsByFacet[key] = [...counts].sort((a,b) => b[1] - a[1]);
     }
   }
+  function runtimeLabels() {
+    return {
+      short: tr('短片 · < 40 分钟','Short · < 40 min'),
+      medium: tr('中长片 · 40–89 分钟','Medium-length · 40–89 min'),
+      long: tr('长片 · ≥ 90 分钟','Feature · ≥ 90 min')
+    };
+  }
   function filmControls(fm) {
     const labels = {
       genre: tr('全部类型', 'All genres'), production: tr('制片国家/地区', 'Film country'),
@@ -1425,8 +1511,7 @@
     }
     const runtime = $('#bf-runtime');
     runtime.innerHTML = [
-      ['', tr('全部片长','All runtimes')], ['short', tr('短片 · < 40 分钟','Short · < 40 min')],
-      ['medium', tr('中片 · 40–69 分钟','Medium · 40–69 min')], ['long', tr('长片 · ≥ 70 分钟','Feature · ≥ 70 min')]
+      ['', tr('全部片长','All runtimes')], ...Object.entries(runtimeLabels())
     ].map(([k,label]) => opt(k,label,runtime.value)).join('');
   }
   function filterSummary() {
@@ -1646,7 +1731,7 @@
       if (production && !f.c?.includes(production)) return false;
       if (language && !f.lg?.includes(language)) return false;
       if (period && !f.p?.includes(period)) return false;
-      if (runtime && (!f.rt || runtime !== (f.rt < 40 ? 'short' : f.rt < 70 ? 'medium' : 'long'))) return false;
+      if (runtime && (!f.rt || runtime !== (f.rt < 40 ? 'short' : f.rt < 90 ? 'medium' : 'long'))) return false;
       if (
         q &&
         ![f.zh, f.orig, f.en, ...f.dn, ...ds.flatMap((d) => [d.name, d.en, d.native])].some(
@@ -1852,18 +1937,16 @@
   ];
   const repository = 'https://github.com/NathanZhe/cahiers-du-repertoire';
   const number = n => n.toLocaleString('en-US');
-  let aboutObserver, aboutVersion = 0, selectedEra = 0;
-  function animateNumber(el, total) {
-    const start = performance.now();
-    function frame(now) {
-      if (!el.isConnected) return;
-      const progress = Math.min(1, Math.max(0, (now - start) / 1000));
-      el.textContent = number(Math.round(total * (1 - (1 - progress) ** 3)));
-      if (progress < 1) requestAnimationFrame(frame);
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.textContent = number(total);
-    else requestAnimationFrame(frame);
-  }
+  const eraNames = {
+    'Bazin/Doniol-Valcroze/Rivette': 'André Bazin / Jacques Doniol-Valcroze / Jacques Rivette',
+    'Comolli/Daney': 'Jean-Louis Comolli / Serge Daney',
+    Toubiana: 'Serge Toubiana',
+    'Jousse/de Baecque/Tesson': 'Thierry Jousse / Antoine de Baecque / Charles Tesson',
+    Frodon: 'Jean-Michel Frodon',
+    Delorme: 'Stéphane Delorme',
+    Uzal: 'Marcos Uzal'
+  };
+  let aboutVersion = 0, selectedEra = 0;
   function setupTimeline(counts) {
     const buttons = [...document.querySelectorAll('#era-tabs button')];
     function select(i) {
@@ -1875,7 +1958,7 @@
       const [key, years, zh, en] = eras[i];
       const panel = $('#era-card');
       panel.setAttribute('aria-labelledby', buttons[i].id);
-      panel.innerHTML = `<div><small>${years}</small><h3>${key.replaceAll('/', ' / ')}</h3>${tr(zh,en)}</div>
+      panel.innerHTML = `<div><small>${years}</small><h3>${esc(eraNames[key] || key)}</h3>${tr(zh,en)}</div>
         <a href="?bm=f&amp;period=${encodeURIComponent(key)}&amp;lang=${L.lang}">
         <strong>${number(counts[i])}</strong>${tr('部影片 · 浏览这个时期 →','films · Browse this era →')}</a>`;
     }
@@ -1915,7 +1998,7 @@
     const curators = person('migong9606','大耳朵迷宫') + ' · ' + person('164242014','Olafisaac');
     const count = key => number(ix.data.films.filter(f => f[key]).length);
     const view = tr('查看来源','Source');
-    const links = eras.map(([key,,,,id]) => doulist(id, key.replaceAll('/',' / '))).join('');
+    const links = eras.map(([key,,,,id]) => doulist(id, eraNames[key] || key)).join('');
     const sources = [
       [eras.length + tr(' 个主编时期豆列',' editorial era lists'), curators,
         number(counts.reduce((a,b) => a+b,0)) + tr(' 部',' entries'),
@@ -1933,9 +2016,8 @@
   }
   async function about() {
     const version = ++aboutVersion;
-    aboutObserver?.disconnect();
     const root = $('#about');
-    const top = await cachedFile('data/top10.json');
+    const [top, editors] = await Promise.all([cachedFile('data/top10.json'), cachedFile('data/editors.json')]);
     if (version !== aboutVersion) return;
     const years = Object.keys(top).filter(y => /^\d{4}$/.test(y)).map(Number);
     if (!years.length) {
@@ -1945,6 +2027,7 @@
     const start = Math.min(...years), last = Math.max(...years), span = start + '–' + last;
     const {films, directors} = ix.data;
     const counts = eras.map(([key]) => films.filter(f => f.p.includes(key)).length);
+    const values = [films.length, directors.length, last-start+1, editors.editors?.length].map(n => n == null ? '—' : number(n));
     const stats = [tr('部影片','Films'),tr('位导演','Directors'),tr('年 · ','Years · ') + span,tr('位编辑的个人十佳','Editors with personal lists')];
     const heading = (label,title) => `<div class="eyebrow">${label}</div><h2>${title}</h2>`;
     const uses = [
@@ -1956,9 +2039,11 @@
       <section><div class="eyebrow">${tr('关于本站 · About','About')}</div>
       <h1>${tr('一份非官方的《电影手册》<br>推荐影片与导演索引','An unofficial index of films and directors championed by Cahiers du cinéma')}</h1>
       <p class="intro-copy">${tr('收录 ' + start + ' 年至今经《电影手册》好评、入选年度十佳或获 Allociné 四星以上评价的影片，以及拍摄它们的导演。','Since ' + start + ', Cahiers has championed films in its reviews, annual Top 10 lists and ratings of four or five stars on Allociné. This index brings together those films and their directors.')}</p>
-      <div class="about-numbers">${stats.map(label => '<div><strong>0</strong><small>' + label + '</small></div>').join('')}</div></section>
+      <p class="muted">${tr('开发：Nathan (kis) Zhe','Developed by Nathan (kis) Zhe')}</p>
+      <div class="about-numbers">${stats.map((label,i) => '<div><strong>' + values[i] + '</strong><small>' + label + '</small></div>').join('')}</div></section>
       <section>${heading(tr('01 · 《电影手册》','01 · Cahiers du cinéma'), tr('七十余年，七个主编时期','Seven editorial eras in over seven decades'))}
       <p>${tr('《电影手册》（Cahiers du cinéma）1951 年创刊于巴黎，由安德烈·巴赞、雅克·多尼奥尔-瓦尔克罗兹等人创办。特吕弗、戈达尔、里维特、侯麦、夏布洛尔最初都是它的影评人，后来成为法国新浪潮的导演。杂志提出的「作者论」深刻影响了此后人们理解电影的方式。','André Bazin, Jacques Doniol-Valcroze and others founded Cahiers du cinéma in Paris in 1951. Truffaut, Godard, Rivette, Rohmer and Chabrol wrote for the magazine before becoming directors of the French New Wave. The magazine’s advocacy of auteur theory reshaped how audiences and critics understand cinema.')}</p>
+      <p class="muted">${tr('名录以当时的主编命名这一时期。','Each era is named after the editors-in-chief of the time.')}</p>
       <div id="era-tabs" role="tablist" aria-label="${tr('主编时期','Editorial eras')}">${eras.map(([,years],i) =>
         `<button id="era-${i}" role="tab" aria-controls="era-card" style="flex-grow:${counts[i]}">${years}</button>`).join('')}</div>
       <div id="era-card" class="paper" role="tabpanel"></div></section>
@@ -1989,31 +2074,7 @@
         button.setAttribute('aria-expanded', String(!answer.hidden));
       };
     });
-    const counters = root.querySelectorAll('.about-numbers strong');
-    const totals = [films.length, directors.length, last-start+1];
-    const editorCount = async () => {
-      const data = await cachedFile('data/editors.json');
-      if (version !== aboutVersion) return;
-      const total = data.editors?.length;
-      $('#source-editors').textContent = total == null ? '—' : number(total);
-      return total;
-    };
-    aboutObserver = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        const index = [...counters].indexOf(entry.target);
-        if (index >= 0 && index < totals.length) animateNumber(entry.target, totals[index]);
-        else editorCount().then(total => {
-          if (index < 0) return;
-          if (total == null) entry.target.textContent = '—';
-          else animateNumber(entry.target, total);
-        });
-      }
-    });
-    counters.forEach(el => aboutObserver.observe(el));
-    if (filmFiles.has('data/editors.json')) editorCount();
-    else aboutObserver.observe($('#source-editors'));
+    $('#source-editors').textContent = values[3];
   }
 
   $('#go').onclick = () => {
