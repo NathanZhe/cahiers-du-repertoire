@@ -720,6 +720,36 @@
    "top10": false,
    "s4": false,
    "s5": false
+  },
+  {
+   "zh": "水中女妖",
+   "orig": "Lady in the Water",
+   "year": 2006,
+   "dirs": [
+    "M·奈特·沙马兰"
+   ],
+   "db": "1441473",
+   "periods": [
+    "Frodon"
+   ],
+   "top10": true,
+   "s4": false,
+   "s5": false
+  },
+  {
+   "zh": "不是任何人女儿的海媛",
+   "orig": "누구의 딸도 아닌 해원",
+   "year": 2013,
+   "dirs": [
+    "洪常秀"
+   ],
+   "db": "10535447",
+   "periods": [
+    "Delorme"
+   ],
+   "top10": true,
+   "s4": false,
+   "s5": false
   }
  ],
  "set": {

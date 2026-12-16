@@ -257,6 +257,28 @@ for fn in os.listdir(od): os.remove(os.path.join(od, fn))
 for k, m in shards.items(): json.dump(m, open(os.path.join(od, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 import shutil; shutil.copy(os.path.join(_sd, 'names.json'), os.path.join(os.path.dirname(out_p), 'names.json'))
 print('detail entries', sum(len(m) for m in shards.values()), 'ranks', sum(1 for f in F if f.get('r')), 'facts', sum(1 for f in F if f.get('rt')), 'editors', sum(1 for m in shards.values() for e in m.values() if 'ed' in e))
+# 年度十佳榜单页、编辑页：data/top10.json、data/editors.json（网站按需加载）
+_ddir = os.path.dirname(out_p)
+_lists = collections.defaultdict(list)
+for db, rs in RANK.items():
+    if db not in _fdb: continue
+    for r in rs: _lists[str(r['y'])].append(dict({'n': r['n'], 'db': db}, **({'tie': True} if r.get('tie') else {})))
+_ky = lambda k: (int(k[:4]), k.endswith('s'))
+json.dump({k: sorted(v, key=lambda x: x['n']) for k, v in sorted(_lists.items(), key=lambda kv: _ky(kv[0]))},
+          open(os.path.join(_ddir, 'top10.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+_er = _ld(os.path.join(_sd, 'editor_rows.json'), {'rows': []})['rows']
+_eds = collections.defaultdict(list)
+for e, y, n, t, d, db in _er:
+    db = _rk(db) if db else ''
+    x = {'y': y, 'n': n}
+    if db in _fdb: x['db'] = db
+    else: x.update({k: v for k, v in (('t', t), ('d', d)) if v})
+    _eds[e].append(x)
+_ys = lambda v: [int(str(x['y'])[:4]) for x in v]
+_ed_out = {'editors': sorted(({'e': e, 'n': len(v), 'from': min(_ys(v)), 'to': max(_ys(v))} for e, v in _eds.items()), key=lambda x: (x['from'], x['e'])),
+           'picks': {e: sorted(v, key=lambda x: (str(x['y']), x['n'] if isinstance(x['n'], int) else 99)) for e, v in _eds.items()}}
+json.dump(_ed_out, open(os.path.join(_ddir, 'editors.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('top10 lists', len(_lists), 'editors', len(_eds), 'picks', len(_er), 'picks on site', sum(1 for v in _eds.values() for x in v if 'db' in x))
 out = {'version': datetime.date.today().isoformat(), 'source': os.path.basename(sys.argv[6]) if len(sys.argv) > 6 else '', 'directors': D, 'films': F}
 json.dump(out, open(out_p, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('directors', len(D), 'with QID', sum(1 for d in D if d['q']), 'films', len(F), 'with lb', sum(1 for f in F if f['lb']), 'size', os.path.getsize(out_p))
