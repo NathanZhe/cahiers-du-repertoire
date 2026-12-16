@@ -46,6 +46,14 @@
 "安德烈·泰希内"
 ]
 },
+"6778441": {
+"zh": "",
+"orig": "La mémoire est-elle soluble dans l'eau?",
+"year": null,
+"dirs": [
+"Charles Najman"
+]
+},
 "3671367": {
 "zh": "女巫，女人中的女人",
 "orig": "Le streghe, femmes entre elles",
@@ -60,6 +68,14 @@
 ],
 "imdb": "tt1414836"
 },
+"4882882": {
+"zh": "",
+"orig": "Les LIP, l'imagination au pouvoir",
+"year": 2007,
+"dirs": [
+"Christian Rouaud"
+]
+},
 "10439730": {
 "zh": "法兰西号上的恋人",
 "orig": "Les amoureux du France",
@@ -73,6 +89,15 @@
 562864
 ],
 "imdb": "tt0289064"
+},
+"11526425": {
+"zh": "Sabine",
+"orig": "Sabine",
+"year": 1992,
+"dirs": [
+"菲利普·福孔"
+],
+"imdb": "tt0105304"
 },
 "5126841": {
 "zh": "Presente Angolano - Tempo Mumuila",
@@ -174,6 +199,27 @@
 ],
 "imdb": "tt32186579",
 "dh": 1
+},
+"4845038": {
+"zh": "下诺曼底",
+"orig": "Basse Normandie",
+"year": 2002,
+"dirs": [
+"帕特里西亚·玛佐"
+]
+},
+"10535447": {
+"zh": "不是任何人女儿的海媛",
+"orig": "",
+"year": 2013,
+"dirs": [
+"洪常秀"
+],
+"tmdb": [
+"movie",
+160075
+],
+"imdb": "tt2576522"
 },
 "3150797": {
 "zh": "不毛之域",
@@ -341,6 +387,19 @@
 ],
 "imdb": "tt0074916"
 },
+"1297544": {
+"zh": "国家公敌",
+"orig": "Enemy of the State",
+"year": 1998,
+"dirs": [
+"托尼·斯科特"
+],
+"tmdb": [
+"movie",
+9798
+],
+"imdb": "tt0120660"
+},
 "3542727": {
 "zh": "六乘二/传播面面观",
 "orig": "Six fois deux/Sur et sous la communication",
@@ -409,7 +468,7 @@
 "imdb": "tt11669728"
 },
 "1296994": {
-"zh": "去了解",
+"zh": "谁知道呢？",
 "orig": "Va savoir",
 "year": 2001,
 "dirs": [
@@ -445,6 +504,15 @@
 ],
 "imdb": "tt13872248",
 "dh": 1
+},
+"26699898": {
+"zh": "唯利是图",
+"orig": "Profit & Nothing But! Or Impolite Thoughts on the Class Struggle",
+"year": 2001,
+"dirs": [
+"哈乌·佩克"
+],
+"imdb": "tt0323725"
 },
 "1298863": {
 "zh": "四季商人",
@@ -484,6 +552,23 @@
 190817
 ],
 "imdb": "tt2846972"
+},
+"1957964": {
+"zh": "圣女贞德：战争篇",
+"orig": "Jeanne la Pucelle I - Les batailles",
+"year": 1994,
+"dirs": [
+"雅克·里维特"
+]
+},
+"1294701": {
+"zh": "大河边缘",
+"orig": "River's Edge",
+"year": 1986,
+"dirs": [
+"蒂姆·亨特"
+],
+"imdb": "tt0091860"
 },
 "3659403": {
 "zh": "大独立",
@@ -655,6 +740,34 @@
 56142
 ],
 "imdb": "tt0071585"
+},
+"1301469": {
+"zh": "小科学怪人",
+"orig": "Frankenweenie",
+"year": 1984,
+"dirs": [
+"蒂姆·波顿"
+],
+"imdb": "tt0087291"
+},
+"1404845": {
+"zh": "山之音",
+"orig": "山の音",
+"year": 1954,
+"dirs": [
+"成濑巳喜男"
+],
+"imdb": "tt0047682"
+},
+"3139205": {
+"zh": "工人，农民",
+"orig": "Operai, contadini",
+"year": 2001,
+"dirs": [
+"达尼埃尔·于伊耶",
+"让-马里·斯特劳布"
+],
+"imdb": "tt0305923"
 },
 "26979206": {
 "zh": "巴黎必修课",
@@ -847,6 +960,19 @@
 ],
 "imdb": "tt0074686"
 },
+"1308431": {
+"zh": "圣西尔",
+"orig": "Saint-Cyr",
+"year": 2000,
+"dirs": [
+"帕特里西亚·玛佐"
+],
+"tmdb": [
+"movie",
+76265
+],
+"imdb": "tt0187474"
+},
 "1868876": {
 "zh": "旱季",
 "orig": "Daratt",
@@ -870,6 +996,19 @@
 539453
 ],
 "imdb": "tt8757162"
+},
+"1297785": {
+"zh": "星球大战前传2：克隆人的进攻",
+"orig": "Star Wars: Episode II - Attack of the Clones",
+"year": 2002,
+"dirs": [
+"乔治·卢卡斯"
+],
+"tmdb": [
+"movie",
+1894
+],
+"imdb": "tt0121765"
 },
 "1308777": {
 "zh": "暖暖内含光",
@@ -976,6 +1115,15 @@
 ],
 "imdb": "tt0205864"
 },
+"5115541": {
+"zh": "桑给巴尔",
+"orig": "Zanzibar",
+"year": 1989,
+"dirs": [
+"克里斯蒂娜·帕斯卡尔"
+],
+"imdb": "tt0096496"
+},
 "30274825": {
 "zh": "欢愉",
 "orig": "Pleasure",
@@ -1002,6 +1150,14 @@
 ],
 "imdb": "tt0068327"
 },
+"1302533": {
+"zh": "正常人没什么了不起",
+"orig": "Les gens normaux n'ont rien d'exceptionnel",
+"year": 1993,
+"dirs": [
+"劳伦斯·弗瑞拉·巴博萨"
+]
+},
 "1297264": {
 "zh": "武士兰士诺",
 "orig": "Lancelot du Lac",
@@ -1025,8 +1181,8 @@
 "imdb": "tt0071201"
 },
 "1297290": {
-"zh": "沸点",
-"orig": "３－４Ｘ１０月",
+"zh": "3比4X10月",
+"orig": "3-4X10月",
 "year": 1990,
 "dirs": [
 "北野武"
@@ -1159,6 +1315,15 @@
 ],
 "imdb": "tt1603480"
 },
+"1463934": {
+"zh": "瑞典爱情故事",
+"orig": "En kärlekshistoria",
+"year": 1970,
+"dirs": [
+"罗伊·安德森"
+],
+"imdb": "tt0065955"
+},
 "3602040": {
 "zh": "瑞菲菲在东京",
 "orig": "Rififi à Tokyo",
@@ -1171,7 +1336,7 @@
 "imdb": "tt0055935"
 },
 "1293440": {
-"zh": "甜蜜梦幻",
+"zh": "甜梦",
 "orig": "Sweet Dreams",
 "year": 1985,
 "dirs": [
@@ -1231,6 +1396,19 @@
 ],
 "imdb": "tt0065649"
 },
+"3592854": {
+"zh": "疯狂的麦克斯4：狂暴之路",
+"orig": "Mad Max: Fury Road",
+"year": 2015,
+"dirs": [
+"乔治·米勒"
+],
+"tmdb": [
+"movie",
+76341
+],
+"imdb": "tt1392190"
+},
 "2243214": {
 "zh": "皇冠上的珍珠",
 "orig": "Les Perles de la couronne",
@@ -1251,6 +1429,14 @@
 42013
 ],
 "imdb": "tt0093913"
+},
+"1419864": {
+"zh": "绝密",
+"orig": "Secret défense",
+"year": 1998,
+"dirs": [
+"雅克·里维特"
+]
 },
 "1293511": {
 "zh": "穷街陋巷",
@@ -1500,6 +1686,23 @@
 ],
 "imdb": "tt0089941"
 },
+"1296696": {
+"zh": "魔童村",
+"orig": "Village of the Damned",
+"year": 1995,
+"dirs": [
+"约翰·卡朋特"
+]
+},
+"1902329": {
+"zh": "重婚者",
+"orig": "The Bigamist",
+"year": 1953,
+"dirs": [
+"艾达·卢皮诺"
+],
+"imdb": "tt0045557"
+},
 "1304495": {
 "zh": "钱财勿动",
 "orig": "Touchez pas au grisbi",
@@ -1590,6 +1793,15 @@
 299782
 ],
 "imdb": "tt0069049"
+},
+"1848297": {
+"zh": "鲁莽时刻",
+"orig": "The Reckless Moment",
+"year": 1949,
+"dirs": [
+"马克斯·奥菲尔斯"
+],
+"imdb": "tt0041786"
 },
 "1291843": {
 "zh": "黑客帝国",
