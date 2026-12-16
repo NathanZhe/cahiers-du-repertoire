@@ -15,8 +15,8 @@ def one(f):
     if not names: return None
     for t in dict.fromkeys([f['title'], f.get('orig')]):
         if not t: continue
-        for y in (2027, 2026, 2025):
-            r = get(f"/search/movie?query={urllib.parse.quote(t)}&primary_release_year={y}") or {}
+        for y in (2027, 2026, 2025, None):  # None: retrospectives (Cinema Regained etc.), still director-checked
+            r = get(f"/search/movie?query={urllib.parse.quote(t)}" + (f"&primary_release_year={y}" if y else '')) or {}
             for c in r.get('results', [])[:4]:
                 if norm(c['title']) != norm(t) and norm(c.get('original_title')) != norm(t): continue
                 cr = get(f"/movie/{c['id']}/credits") or {}

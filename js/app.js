@@ -1365,7 +1365,7 @@
     const paths = [...new Set(films.map(f=>f.bd).filter(Boolean))].slice(0,3);
     const images = paths.map(path=>`<img src="https://image.tmdb.org/t/p/w780${esc(path)}" alt="">`).join('');
     const tag = detail ? 'h1' : 'h2';
-    const badge = esc((meta.name_en || meta.name).replace(' Film Festival',''));
+    const badge = esc(meta.badge || (meta.name_en || meta.name).replace(' Film Festival',''));
     const contents = `<div class="fest-stills">${images}</div><span class="fest-badge">${badge}</span>
       <div><${tag}>${name}</${tag}><p>${festivalDates(meta)} · ${esc(tr(meta.city,meta.city_en))}</p>
       ${detail ? `<a href="${esc(meta.site)}" target="_blank" rel="noopener">${tr('电影节官网','Festival website')} ↗</a>` :
