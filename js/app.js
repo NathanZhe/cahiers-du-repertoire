@@ -333,6 +333,7 @@
       updateSave();
       return;
     }
+    if ('peopleToggle' in d) { togglePeople(b); return; }
     if ('film' in d) openRecord('film', +d.film);
     if ('director' in d) openRecord('director', +d.director);
     if ('jump' in d) {
@@ -472,6 +473,35 @@
     dialog.setAttribute('aria-labelledby', 'director-name');
     $('#close').focus({ preventScroll: true });
   }
+  // Festival director cards: folded to the first 4; animate height between folded and full.
+  function foldedHeight(grid) {
+    const cards = grid.children, last = cards[Math.min(3, cards.length - 1)];
+    return last.offsetTop + last.offsetHeight; // 4 cards: one row on desktop, two rows on phones
+  }
+  function setFold(wrap) {
+    if (wrap.classList.contains('folded')) wrap.style.height = foldedHeight(wrap.firstElementChild) + 'px';
+  }
+  function togglePeople(btn) {
+    const wrap = btn.previousElementSibling, grid = wrap.firstElementChild;
+    const open = wrap.classList.contains('folded');
+    const n = grid.children.length;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) wrap.style.transition = 'none';
+    wrap.style.height = wrap.offsetHeight + 'px';
+    wrap.offsetHeight; // commit start height
+    wrap.classList.toggle('folded', !open);
+    wrap.classList.toggle('opening', open);
+    wrap.style.height = (open ? grid.scrollHeight : foldedHeight(grid)) + 'px';
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? tr('收起', 'Show less') : tr('展开全部 ' + n + ' 位', 'Show all ' + n);
+    wrap.addEventListener('transitionend', function done(e) {
+      if (e.target !== wrap) return;
+      wrap.removeEventListener('transitionend', done);
+      wrap.classList.remove('opening');
+      if (!wrap.classList.contains('folded')) wrap.style.height = 'auto';
+    });
+    if (!open) wrap.closest('.fest-people-wrap').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  addEventListener('resize', () => document.querySelectorAll('.fest-people-wrap.folded').forEach(setFold));
   function festMetrics(fest, hit) {
     const names = [...new Set(hit.flatMap((f) => f.d))];
     return (
@@ -483,15 +513,16 @@
       ]
         .map(([num, label]) => '<div><strong>' + num + '</strong>' + label + '</div>')
         .join('') +
-      '</div><div class="fest-people">' +
-      names.map((i) => {
+      '</div><div class="fest-people-wrap' + (names.length > 4 ? ' folded' : '') + '"><div class="fest-people">' +
+      names.map((i, n) => {
         const d = ix.data.directors[i], mine = hit.filter((f) => f.d.includes(i));
         const what = mine.length > 1 ? tr(mine.length + ' 部', mine.length + ' films') : tr(mine[0].zh || mine[0].title, mine[0].title);
         const secs = [...new Set(mine.map((f) => f.section).filter(Boolean))].join(' / ');
-        return '<button class="fest-person" data-director="' + i + '">' + avatar(d, false, 112) +
+        return '<button class="fest-person" style="--n:' + Math.max(0, n - 4) + '" data-director="' + i + '">' + avatar(d, false, 112) +
           '<span><b>' + esc(L.dname(d)[0]) + '</b><small>' + esc([what, secs].filter(Boolean).join(' · ')) + '</small></span></button>';
       }).join('') +
-      '</div>'
+      '</div></div>' + (names.length > 4 ? '<button class="fest-more" data-people-toggle aria-expanded="false">' +
+        tr('展开全部 ' + names.length + ' 位', 'Show all ' + names.length) + '</button>' : '')
     );
   }
 
@@ -1446,6 +1477,7 @@
       ${festMetrics(fest,hit)}
       ${programmeGroup(hit,tr('手册导演作品','Films by indexed directors'),true)}
       ${programmeGroup(rest,tr('其他入选影片','Other selections'),false)}${credit}`;
+    root.querySelectorAll('.fest-people-wrap.folded').forEach(setFold);
   }
 
   function filmFilter(key, value, label) {

@@ -3311,7 +3311,16 @@ body.cover #tab-search .row #batchToggle {
 #tab-search .row #share { margin-left: 0; }
 
 /* Festival: indexed directors as small cards (avatar · name · film · section) */
-.fest-people { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 34px; }
+.fest-people { position:relative; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+.fest-people-wrap { position:relative; overflow:hidden; transition:height .55s cubic-bezier(.2,.8,.2,1); margin:0 0 14px; }
+.fest-people-wrap.folded .fest-person:nth-child(n+5) { opacity:0; transform:translateY(-6px); }
+.fest-person { transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), border-color .2s; }
+.fest-people-wrap.opening .fest-person:nth-child(n+5) { transition-delay:calc(min(var(--n), 24) * 18ms); }
+.fest-more { display:block; margin:0 auto 34px; padding:7px 18px; border:1px solid var(--line); border-radius:999px; background:none; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+.fest-more::after { content:' ↓'; display:inline-block; transition:transform .3s; }
+.fest-more[aria-expanded="true"]::after { content:' ↑'; }
+.fest-more:hover { border-color:var(--y); color:var(--y); }
+@media (prefers-reduced-motion: reduce) { .fest-people-wrap, .fest-person { transition:none !important; } }
 .fest-person { display:flex; align-items:center; gap:12px; padding:10px 12px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:9px; color:inherit; font:inherit; cursor:pointer; min-width:0; }
 .fest-person:hover { border-color:var(--y); }
 .fest-person .avatar { width:46px; height:46px; }
