@@ -47,7 +47,7 @@ for d in raw['directors']:
     if q:
         names |= set(L.values()) | set(p.get('alias', [])) | set(p.get('native', []))
         names |= {t2s(x) for x in names}
-    names.discard('')
+    names.discard(''); names -= {'FICUNAM'}  # Wikidata 上误挂的别名
     if not en:
         lat = sorted(a for a in names if ' ' in a and re.fullmatch(r"[A-Za-zÀ-ɏ .'\-]+", a))
         en = lat[0] if lat else ''
@@ -117,6 +117,11 @@ for nd_ in _ff.get('new_directors', []):
               'tier': '', 'n': 0, 'recent': 0, 'top10': 0, 's4': 0, 's5': 0, 'span': '', 'last': None, 'rep': '', 'q': nd_.get('q'), 'qhow': 'manual' if nd_.get('q') else None,
               'alt': [nd_['en']] if nd_.get('en') else []})
 F = []
+# 同一位导演在总表里有两条（中文名/英文名）：并到一条
+_rn = _ff.get('rename', {})
+for f in raw['films']: f['dirs'] = list(dict.fromkeys(_rn.get(x, x) for x in f['dirs']))
+for d in D:
+    if d['name'] in _ff.get('dir_set', {}): d.update(_ff['dir_set'][d['name']])
 # 总表里被并进别的行、由 Nathan 确认拆出来的片
 for af in _ff.get('add_films', []):
     raw['films'].append(dict(af, link=f"https://movie.douban.com/subject/{af['db']}/", _added=True))
