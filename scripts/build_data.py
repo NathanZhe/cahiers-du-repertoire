@@ -211,6 +211,14 @@ CEN = _ld(os.path.join(_bd, 'tmdb_cast_en.json'), {})
 OV = _ld(os.path.join(_bd, 'tmdb_overviews.json'), {}); FACT = _ld(os.path.join(_bd, 'tmdb_facts.json'), {})
 ED = {}
 for k, v in _ld(os.path.join(_sd, 'editor_top10.json'), {'films': {}})['films'].items(): ED.setdefault(_rk(k), []).extend(v)
+_er = _ld(os.path.join(_sd, 'editor_rows.json'), {'rows': []})['rows']
+sys.path.insert(0, _sd); from editor_match import match_rows
+# 自动对上时会错的几行（片名相同但不是同一部 / 原表导演或年份写错），不对
+_skip = {('审判', '奥逊·威尔斯'), ('蓝胡子', '凯瑟琳·布雷亚'), ('细细的红线', '泰伦斯·马力克'), ('入侵', 'Emmanuel Bourdieu'), ('宿命吾爱：第二部', '阿布戴·柯西胥')}
+_em = match_rows(F, D, _er, _skip)
+_er = [r[:5] + [_em.get(i, r[5])] for i, r in enumerate(_er)]
+for i, db in _em.items():
+    e, y, n = _er[i][:3]; ED.setdefault(db, []).append({'e': e, 'y': y, 'n': n})
 RANK = {}
 _rp = os.path.join(_sd, 'top10_ranks.txt')
 if os.path.exists(_rp):
@@ -266,7 +274,6 @@ for db, rs in RANK.items():
 _ky = lambda k: (int(k[:4]), k.endswith('s'))
 json.dump({k: sorted(v, key=lambda x: x['n']) for k, v in sorted(_lists.items(), key=lambda kv: _ky(kv[0]))},
           open(os.path.join(_ddir, 'top10.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-_er = _ld(os.path.join(_sd, 'editor_rows.json'), {'rows': []})['rows']
 _eds = collections.defaultdict(list)
 for e, y, n, t, d, db in _er:
     db = _rk(db) if db else ''
