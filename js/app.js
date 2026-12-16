@@ -88,7 +88,7 @@
     if (excluded) $('#watch-note').textContent += tr(' · 导出不含仅入选编辑个人十佳的影片',' · Editors’ picks only are excluded from export');
     $('#watch-links').innerHTML = ids.length ? '' :
       listLink('top10',2025,tr('去看看 2025 年度十佳 →','Explore the 2025 Top 10 →')) +
-      listLink('bm','f',tr('浏览好评电影 →','Browse films →'));
+      listLink('bm','f',tr('浏览中好评电影 →','Browse films →'));
   }
   function detail(html) {
     $('#detail').removeAttribute('aria-labelledby');
@@ -378,8 +378,8 @@
       '<div class="metrics">' +
       [
         [fest.films.length, tr('片单影片', 'Programme films')],
-        [names.length, tr('好评导演（去重）', 'Distinct directors')],
-        [hit.length, tr('好评导演执导的影片', 'Films by these directors')],
+        [names.length, tr('中好评导演（去重）', 'Distinct directors')],
+        [hit.length, tr('中好评导演执导的影片', 'Films by these directors')],
       ]
         .map(([num, label]) => '<div><strong>' + num + '</strong>' + label + '</div>')
         .join('') +
@@ -583,14 +583,15 @@
   function rankText({ y, n, tie, e }) {
     const decade = /s$/.test(y);
     const year = decade ? tr(String(y).slice(0, -1) + ' 年代', y) : y;
-    const list = e ? e + ' · ' + year : year + (decade ? tr('十佳', ' Top 10') : tr(' 年度十佳', ' Annual Top 10'));
+    const ext = !e && !decade && n > 10;   // 1951–1968 扩展十佳（第 11 名起）
+    const list = e ? e + ' · ' + year : year + (decade ? tr('十佳', ' Top 10') : ext ? tr(' 扩展十佳', ' Extended Top 10') : tr(' 年度十佳', ' Annual Top 10'));
     const place = n === 'sp' ? tr('特别提及', 'Special mention') : tr('第 ' + n + ' 名', '#' + n);
     return list + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '');
   }
   function rankLine(entry) {
     const key = entry.e ? 'editor' : 'top10';
     const value = entry.e || entry.y;
-    const label = entry.e || listName(entry.y);
+    const label = entry.e || (!/s$/.test(entry.y) && entry.n > 10 ? entry.y + tr(' 扩展十佳', ' Extended Top 10') : listName(entry.y));
     const suffix = rankText(entry).slice(String(label).length);
     return '<div>' + listLink(key, value, label) + esc(suffix) + '</div>';
   }
@@ -613,7 +614,7 @@
     }).join('');
     return `<div class="film-by">${avatar(d,true)}<div><button class="author" data-director="${i}">${esc(name)}</button>
       ${esc(alt)} ${badge(d)}<div>${stats}</div></div></div>` +
-      (row ? `<p>${esc(tr(name + '的其他好评片', 'More by ' + name))}</p><div class="more-films">${row}</div>` : '');
+      (row ? `<p>${esc(tr(name + '的其他中好评片', 'More by ' + name))}</p><div class="more-films">${row}</div>` : '');
   }
   function creditSuffix(total) {
     return total <= 3 ? '' : tr('等 ' + total + ' 位', ' +' + (total-3) + ' more');
@@ -631,6 +632,8 @@
     return shortCredits(directorCredits(f), tr('、', ', '), x =>
       typeof x === 'number' ? directorLink(x) : esc(x));
   }
+  // Toubiana 和 Bazin/Doniol-Valcroze/Rivette 两个时期的豆列只收好评，其他时期收中好评
+  const eraTag = key => /^(Toubiana|Bazin)/.test(key) ? tr(' 时期好评', ' era') : tr(' 时期中好评', ' era');
   function periodRecord(key) {
     const years = eras.find(([id]) => id === key)?.[1];
     const name = eraNames[key] || key;
@@ -647,13 +650,13 @@
       mapped('languages', f.lg), mapped('genres', f.g)].filter(Boolean).join(' · ');
     const periods = f.p.map(x => esc(x.replaceAll('/', ' / ')));
     const tags = [f.x && t('onlyPick'), f.t && t('tagTop10'), f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
-      ...periods.map(x => x + tr(' 时期好评', ' era'))].filter(Boolean);
+      ...f.p.map(x => esc(x.replaceAll('/', ' / ')) + eraTag(x))].filter(Boolean);
     const synopsis = synopsisText(info);
     const cast = tr(info.cast, info.cast_en);
-    const records = record(tr('年度十佳名次','Top 10 rankings'),
+    const records = record(tr(f.r?.some(r => r.n > 10 && !/s$/.test(r.y)) ? '榜单名次' : '年度十佳名次','Top 10 rankings'),
       f.r?.length ? '<div class="ranks">' + f.r.map(rankLine).join('') + '</div>' : '',
       tr('来自手册历年十佳','Cahiers Top 10 lists')) +
-      record(tr('好评时期','Editorial era'), f.p.map(periodRecord).join(''), tr('以当时的主编命名','')) +
+      record(tr('中好评时期','Editorial era'), f.p.map(periodRecord).join(''), tr('以当时的主编命名','')) +
       record(tr('编辑个人十佳','Editors’ Top 10 lists'), info.ed?.map(rankLine).join(''),
         tr('来自《手册编辑十佳》','Individual editors’ selections'));
     const directors = f.d.map(i => filmDirector(i, fi)).join('') +
@@ -716,10 +719,10 @@
   function filmCard(fi) {
     const f = ix.data.films[fi], title = movieName(f);
     const titles = [...new Set([f.orig, f.en, f.year].filter(x => x && x !== title))];
-    const annual = f.r?.find(entry => /^\d{4}$/.test(entry.y));
+    const annual = f.r?.find(entry => /^\d{4}$/.test(entry.y) && entry.n <= 10) || f.r?.find(entry => /^\d{4}$/.test(entry.y));
     const tags = [f.x && t('onlyPick'), annual ? rankText(annual) : f.t && t('tagTop10'),
       f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
-      ...f.p.map(x => x.replaceAll('/', ' / ') + tr(' 时期好评', ' era'))].filter(Boolean);
+      ...f.p.map(x => x.replaceAll('/', ' / ') + eraTag(x))].filter(Boolean);
     const directors = shortCredits(directorCredits(f), '', x =>
       typeof x === 'number' ? resultDirector(x) : '<div>' + t('director') + esc(x) + '</div>');
     const douban = 'link' in f ? f.link || '' : f.db ? 'https://movie.douban.com/subject/' + encodeURIComponent(f.db) + '/' : '';
@@ -1398,7 +1401,7 @@
         ${filmFilter('period',p.key,number(p.films)+tr(' 部影片 →',' films →'))}</div>
         ${countries(p,5)}${ranking(tr('入选影片最多的导演','Most selected directors'),p.top_directors.slice(0,5))}</article>`).join('')}
       <h2>${tr('导演排行','Director rankings')}</h2>
-      <div class="stat-grid">${ranking(tr('好评影片最多','Most films'),s.most_films)}
+      <div class="stat-grid">${ranking(tr('中好评影片最多','Most films'),s.most_films)}
         ${ranking(tr('年度十佳次数最多','Most Top 10 appearances'),s.most_top10)}
         ${ranking(tr('跨越主编时期最多','Most editorial eras'),s.most_periods)}</div>
       <h2>${tr('导演国籍','Directors by nationality')}</h2>
@@ -1469,7 +1472,11 @@
       ${directors.length ? '<div class="list-by">' + directors + '</div>' : ''}</div></li>`;
   }
   function ranked(items) {
-    return '<ol class="ranked">' + [...items].sort(byRank).map(listRow).join('') + '</ol>';
+    const sorted = [...items].sort(byRank), top = sorted.filter(x => !(x.n > 10)), ext = sorted.filter(x => x.n > 10);
+    return '<ol class="ranked">' + top.map(listRow).join('') + '</ol>' + (ext.length ?
+      '<h2>' + tr('扩展十佳', 'Extended Top 10') + '</h2><p class="muted">' +
+      tr('《电影手册》当年榜单中排在十佳之后的影片。', 'Films ranked after the Top 10 in that year\'s Cahiers list.') + '</p>' +
+      '<ol class="ranked">' + ext.map(listRow).join('') + '</ol>' : '');
   }
   function topPage(data, requested) {
     data = Object.fromEntries(Object.entries(data).map(([key,items]) =>
@@ -1584,7 +1591,7 @@
   function filmControls(fm) {
     const labels = {
       genre: tr('全部类型', 'All genres'), production: tr('制片国家/地区', 'Film country'),
-      language: tr('全部语言', 'All languages'), period: tr('好评时期', 'Editorial era')
+      language: tr('全部语言', 'All languages'), period: tr('中好评时期', 'Editorial era')
     };
     for (const key of filmKeys) $('#bf-' + key).hidden = !fm;
     if (!fm) return;

@@ -253,8 +253,10 @@ for i, db in _em.items():
     e, y, n = _er[i][:3]; ED.setdefault(db, []).append({'e': e, 'y': y, 'n': n})
 RANK = {}
 _rp = os.path.join(_sd, 'top10_ranks.txt')
-if os.path.exists(_rp):
-    for e in open(_rp).read().split():
+_rx = os.path.join(_sd, 'top10_ext.txt')   # 扩展十佳（1951–1968 第 11 名起）
+for _p in (_rp, _rx):
+    if not os.path.exists(_p): continue
+    for e in re.sub(r'(?m)^#.*$', '', open(_p).read()).split():
         k, v = e.split(':', 1); k = _rk(k)
         for x in v.split(','):
             m = re.match(r'(\d{4}s?)\.(\d+)(t?)$', x)
@@ -263,7 +265,7 @@ if os.path.exists(_rp):
 _T_KEEP = set(_ff.get('top10_keep', []))   # 榜单缺年份时人工确认保留的
 _tchg = []
 for f in F:
-    nt = bool(f['db'] and any(isinstance(r['y'], int) for r in RANK.get(f['db'], []))) or (f['db'] in _T_KEEP)
+    nt = bool(f['db'] and any(isinstance(r['y'], int) and r['n'] <= 10 for r in RANK.get(f['db'], []))) or (f['db'] in _T_KEEP)
     if nt != f['t']: _tchg.append((f['db'], f['zh'], f['year'], f['t'], nt))
     f['t'] = nt
 for i, d in enumerate(D): d['top10'] = sum(F[j]['t'] for j in range(len(F)) if i in F[j]['d'])

@@ -7,8 +7,8 @@
     zh: {
       unsupported: '不支持链接搜索，请输入片名或导演名',
       credit: '影片简介与海报来自 TMDB，本站未获 TMDB 认可或认证。',
-      title: '手册名录', sub: '输入片名或导演名，查看导演是否受到《电影手册》好评。',
-      tabBrowse: '索引', onlyPick: '仅编辑个人十佳', tabStats: '统计', moreFilters: '更多筛选', byline: '导演：', editorsPicks: '编辑之选', bmDir: '好评导演', bmFilm: '好评电影', bfFText: '筛选片名或导演…', bfAllTag: '手册标记', sortRanks: '年度十佳次数', sortRandom: '随机', bfCountF: n => `共 ${n} 部影片`, bfMoreF: n => `再显示 ${n} 部`, sortYearD: '按年份（新→旧）', sortYearA: '按年份（旧→新）', sortTitle: '按片名', bfEraF: d => `${d} 年代`, bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
+      title: '手册名录', sub: '输入片名或导演名，查看导演是否受到《电影手册》中好评。',
+      tabBrowse: '索引', onlyPick: '仅编辑个人十佳', tabStats: '统计', moreFilters: '更多筛选', byline: '导演：', editorsPicks: '编辑之选', bmDir: '中好评导演', bmFilm: '中好评电影', bfFText: '筛选片名或导演…', bfAllTag: '手册标记', sortRanks: '年度十佳次数', sortRandom: '随机', bfCountF: n => `共 ${n} 部影片`, bfMoreF: n => `再显示 ${n} 部`, sortYearD: '按年份（新→旧）', sortYearA: '按年份（旧→新）', sortTitle: '按片名', bfEraF: d => `${d} 年代`, bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
       bfEra: d => `${d} 年代有入选`, sortN: '按入选部数', sortRecent: '按近十年入选', sortLast: '按最近入选年份', sortTop10: '按年度十佳次数', sortName: '按名字',
       bfCount: n => `共 ${n} 位导演`, bfMore: n => `再显示 ${n} 位`, share: '复制链接', copied: '已复制链接',
       sugDir: '导演', sugFilm: '影片',
@@ -18,11 +18,11 @@
       query: '查询：', badge: t => '手册·' + t, notListed: '不在手册名单', country: '', films: n => `手册入选 <b>${n}</b> 部`,
       recent: n => `近十年 <b>${n}</b> 部`, top10: n => `年度十佳 <b>${n}</b> 次`, s5: n => `Allociné 五星 <b>${n}</b> 次`, s4: n => `Allociné 四星 <b>${n}</b> 次`,
       filmList: n => `入选影片（${n}）`, tagTop10: '年度十佳', tagS5: 'Allociné 五星', tagS4: 'Allociné 四星',
-      director: '导演：', dirLine: (n, c) => `入选 ${n} 部${c ? ' · ' + c : ''}`, inList: p => `这部片本身就在手册好评片单里${p ? '（' + p + ' 时期）' : ''}`,
+      director: '导演：', dirLine: (n, c) => `入选 ${n} 部${c ? ' · ' + c : ''}`, inList: p => `这部片本身就在手册中好评片单里${p ? '（' + p + ' 时期）' : ''}`,
       notInListFilm: '这部片不在手册片单里，导演信息来自 Wikidata', fuzzy: '没有完全一致的结果，下面是名字里包含这几个字的：',
       notFound: '名单里没有找到。', checking: '名单里没有完全一致的结果，正在查 Wikidata…', wdNone: 'Wikidata 上也没有找到这部片。可以试试原名或英文名。',
       wdFail: e => `联网查询失败（${e}），请稍后再试。`, festNone: '还没有导入电影节片单。电影节公布片单后会出现在这里。', festLoading: '加载中…',
-      festSummary: (n, h) => `共 ${n} 部，其中 <b>${h}</b> 部出自手册好评导演。`, festLink: '官方片单 ↗', festUpdated: d => ' · 更新于 ' + d,
+      festSummary: (n, h) => `共 ${n} 部，其中 <b>${h}</b> 部出自手册中好评导演。`, festLink: '官方片单 ↗', festUpdated: d => ' · 更新于 ' + d,
       festRest: n => `其余 ${n} 部（导演不在手册名单）`, festDefault: '片单',
       faq: [
         [
