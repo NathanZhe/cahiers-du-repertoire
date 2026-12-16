@@ -64,6 +64,8 @@
       (memory ? tr('仅本次会话有效', 'Session only') : tr('保存在当前浏览器', 'Saved in this browser'));
   }
   function detail(html) {
+    $('#detail').removeAttribute('aria-labelledby');
+    $('#detail').classList.remove('film-view');
     $('#detail-body').innerHTML = html;
     if (!$('#detail').open) $('#detail').showModal();
     $('#detail').scrollTop = 0;
@@ -87,19 +89,26 @@
   const posterURL = (f) => (artwork.has(imageId(f)) ? 'assets/covers/' + imageId(f) + '.webp' : f.img);
   let curated = [],
     activeFrame = 0,
-    shelfPage = 0;
+    selection = [];
   function setupCover() {
     const byImage = new Map(ix.data.films.map((f, i) => [imageId(f), i]));
     curated = Array.from(artwork.keys(), (key) => byImage.get(key)).filter(Number.isInteger);
     if (!curated.length) curated = ix.data.films.flatMap((f, i) => (f.img ? [i] : [])).slice(0, 12);
-    $('#reshuffle').hidden = curated.length <= 6;
+    $('#reshuffle').hidden = ix.data.films.filter(f => f.img).length <= 6;
+    drawSelection();
     $('#caption').hidden = !curated.length;
     $('.turns').hidden = curated.length < 2;
   }
+  function drawSelection() {
+    const pool = ix.data.films.flatMap((f, i) => f.img ? [i] : []);
+    const eligible = pool.length >= 12 ? pool.filter(i => !selection.includes(i)) : pool;
+    selection = [];
+    while (selection.length < 6 && eligible.length)
+      selection.push(eligible.splice(Math.floor(Math.random() * eligible.length), 1)[0]);
+  }
   function shelf() {
     if (!ix) return;
-    $('#shelfGrid').innerHTML = curated
-      .slice(shelfPage * 6, shelfPage * 6 + 6)
+    $('#shelfGrid').innerHTML = selection
       .map(filmRow)
       .join('');
   }
@@ -139,7 +148,7 @@
   $('#prevFrame').onclick = () => changeFrame(-1);
   $('#nextFrame').onclick = () => changeFrame(1);
   $('#reshuffle').onclick = () => {
-    shelfPage = (shelfPage + 1) % Math.max(1, Math.ceil(curated.length / 6));
+    drawSelection();
     shelf();
   };
   let touch = null;
@@ -162,7 +171,7 @@
     { passive: true }
   );
   function refreshIssue() {
-    $('#q').placeholder = tr('搜片名、导演或链接', 'Film, director or URL');
+    $('#q').placeholder = tr('搜片名或导演名', 'Film title or director');
     $('#go').setAttribute('aria-label', tr('查询', 'Search'));
     changeFrame(0);
     shelf();
@@ -200,7 +209,7 @@
       updateSave();
       return;
     }
-    if ('film' in d) detail(filmCard(+d.film));
+    if ('film' in d) openFilm(+d.film);
     if ('director' in d) detail(directorCard(+d.director, true));
     if ('jump' in d) {
       bState.mode = d.jump;
@@ -242,7 +251,30 @@
     );
   }
 
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  function themeButton() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const label = dark ? tr('切换到浅色模式', 'Use light mode') : tr('切换到深色模式', 'Use dark mode');
+    $('#theme').title = label;
+    $('#theme').setAttribute('aria-label', label);
+    $('#theme').textContent = dark ? '☀' : '☾';
+  }
+  let manual = !!document.documentElement.dataset.theme;
+  function followSystem() {
+    if (!manual) document.documentElement.dataset.theme = systemDark.matches ? 'dark' : 'light';
+    themeButton();
+  }
+  systemDark.addEventListener('change', followSystem);
+  followSystem();
+  $('#theme').onclick = () => {
+    manual = true;
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    themeButton();
+  };
   function applyStatic() {
+    themeButton();
     document.documentElement.lang = L.lang === 'en' ? 'en' : 'zh-CN';
     document.title = t('title');
     document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
@@ -254,8 +286,8 @@
     refreshIssue();
     if (ix) browseControls();
     bt.placeholder = tr(
-      '花样年华 2000\n王家卫\nhttps://letterboxd.com/film/yi-yi/',
-      'In the Mood for Love 2000\nWong Kar-wai\nhttps://letterboxd.com/film/yi-yi/'
+      '花样年华 2000\n王家卫',
+      'In the Mood for Love 2000\nWong Kar-wai'
     );
     if (batch) {
       stopJob();
@@ -280,7 +312,7 @@
     const u = new URLSearchParams(location.search);
     if ('q' in o && !o.batch) u.delete('batch');
     if (o.q || ('tab' in o && o.tab !== 'browse'))
-      for (const k of ['bm', 'bg', 'bt', 'bc', 'bn', 'be', 'bs', 'bq']) u.delete(k);
+      for (const k of ['bm', 'bg', 'bt', 'bc', 'bn', 'be', 'by', 'bs', 'bq']) u.delete(k);
 
     for (const [k, v] of Object.entries(o)) {
       if (v) u.set(k, v);
@@ -382,9 +414,117 @@
         <span>${esc(d.span)}</span></div>
       <details${open ? ' open' : ''}><summary>${t('filmList', films.length)}</summary><div class="grid">${films.map(filmRow).join('')}</div></details></div>`;
   }
+  const filmFiles = new Map();
+  function cachedFile(path) {
+    if (!filmFiles.has(path)) {
+      filmFiles.set(path, readJSON(path).catch(() => {
+        filmFiles.delete(path);
+        return {};
+      }));
+    }
+    return filmFiles.get(path);
+  }
+  function credit() {
+    return '<a class="credit" href="https://www.themoviedb.org/" target="_blank" rel="noopener">' +
+      esc(t('credit')) + '</a>';
+  }
+  function rankLine({ y, n, tie, e }) {
+    const decade = /s$/.test(y);
+    const year = decade ? tr(String(y).slice(0, -1) + ' 年代', y) : y;
+    const list = e ? e + ' · ' + year : year + (decade ? tr('十佳', ' Top 10') : tr(' 年度十佳', ' Annual Top 10'));
+    const place = n === 'sp' ? tr('特别提及', 'Special mention') : tr('第 ' + n + ' 名', '#' + n);
+    return '<div>' + esc(list + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '')) + '</div>';
+  }
+  function record(label, content, source = '') {
+    return content ? `<section><small>${label}</small>${content}${source ? '<small>' + source + '</small>' : ''}</section>` : '';
+  }
+  const movieName = f => tr(f.zh || f.orig || f.en, f.en || f.orig || f.zh);
+  function filmDirector(i, fi) {
+    const d = ix.data.directors[i], [name, alt] = L.dname(d);
+    const stats = [t('films', d.n), d.top10 && t('top10', d.top10), esc(L.country(d.country)), esc(d.span)]
+      .filter(Boolean).join(' · ');
+    const films = ix.data.films;
+    const others = ix.filmsOf[i].filter(j => j !== fi && films[j].img)
+      .sort((a,b) => Number(!!films[b].t) - Number(!!films[a].t) || films[b].year - films[a].year)
+      .slice(0, 6);
+    const row = others.map(j => {
+      const f = films[j];
+      return `<button class="movie" data-film="${j}"><span class="art">${poster(f)}</span>
+        <strong>${esc(movieName(f))}</strong><small>${[f.year, f.t && t('tagTop10')].filter(Boolean).join(' · ')}</small></button>`;
+    }).join('');
+    return `<div class="film-by">${avatar(d,true)}<div><button class="author" data-director="${i}">${esc(name)}</button>
+      ${esc(alt)} ${badge(d)}<div>${stats}</div></div></div>` +
+      (row ? `<p>${esc(tr(name + '的其他好评片', 'More by ' + name))}</p><div class="more-films">${row}</div>` : '');
+  }
+  function filmBody(fi, info, names) {
+    const f = ix.data.films[fi], title = movieName(f);
+    const titles = [...new Set([f.orig, f.en, f.year].filter(x => x && x !== title))];
+    const mapped = (group, codes) => (codes || []).map(code => names[group]?.[code]?.[tr(0,1)])
+      .filter(Boolean).join(' / ');
+    const meta = [f.rt && f.rt + tr(' 分钟',' min'), mapped('countries', f.c),
+      mapped('languages', f.lg), mapped('genres', f.g)].filter(Boolean).join(' · ');
+    const periods = f.p.map(x => esc(x.replaceAll('/', ' / ')));
+    const tags = [f.t && t('tagTop10'), f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
+      ...periods.map(x => x + tr(' 时期好评', ' era'))].filter(Boolean);
+    const synopsis = tr(info.zh || info.en, info.en)?.trim();
+    const cast = tr(info.cast, info.cast_en);
+    const records = record(tr('年度十佳名次','Top 10 rankings'),
+      f.r?.length ? '<div class="ranks">' + f.r.map(rankLine).join('') + '</div>' : '',
+      tr('来自手册历年十佳','Cahiers Top 10 lists')) +
+      record(tr('好评时期','Editorial era'), periods.map(x => '<strong>' + x + '</strong>').join('')) +
+      record(tr('编辑个人十佳','Editors’ Top 10 lists'), info.ed?.map(rankLine).join(''),
+        tr('来自《手册编辑十佳》','Individual editors’ selections'));
+    const directors = f.d.map(i => filmDirector(i, fi)).join('') +
+      f.dn.map(displayName).filter(x => x && x !== '—').map(x => '<p>' + esc(x) + '</p>').join('');
+    const links = [
+      [tr('豆瓣','Douban'), f.link || (f.db && 'https://movie.douban.com/subject/' + f.db + '/')],
+      ['Letterboxd', f.lb && 'https://letterboxd.com/film/' + f.lb + '/'],
+      ['IMDb', f.imdb && 'https://www.imdb.com/title/' + f.imdb + '/']
+    ].filter(([,url]) => url && /^https?:/.test(url))
+      .map(([name,url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${name} ↗</a>`).join('');
+    return `<article class="film-sheet">
+      <div class="crumb">${esc(t('title'))} · ${t('bmFilm')} &gt; ${esc(title)}</div>
+      <div class="film-lead">
+        ${f.img ? `<div class="art">${poster(f)}</div>` : ''}
+        <div><div class="title-line"><h2 id="film-name">${esc(title)}</h2>${saveButton(fi)}</div>
+        ${titles.length ? '<div class="original">' + esc(titles.join(' · ')) + '</div>' : ''}
+        ${meta ? '<p>' + esc(meta) + '</p>' : ''}
+        ${tags.length ? '<div class="film-tags">' + tags.map(x => '<span>' + x + '</span>').join('') + '</div>' : ''}
+        ${synopsis ? `<div class="synopsis"><small>${tr('简介','Synopsis')}</small>${synopsis.split(/\n+/).map(x => '<p>' + esc(x) + '</p>').join('')}<small>${tr('简介来自 TMDB','Synopsis from TMDB')}</small></div>` : ''}
+        ${cast?.length ? '<p>' + tr('主演　','Cast · ') + esc(cast.join(tr('、', ', '))) + '</p>' : ''}
+        </div>
+      </div>
+      ${records ? `<section><h3>${tr('手册里的记录','Cahiers records')}</h3><div class="records">${records}</div></section>` : ''}
+      ${directors ? `<section><h3>${tr('导演','Directed by')}</h3>${directors}</section>` : ''}
+      <div class="film-links">${links}${credit()}</div>
+    </article>`;
+  }
+  async function openFilm(fi) {
+    const f = ix.data.films[fi];
+    detail(filmBody(fi, {}, {}));
+    const dialog = $('#detail'), initial = $('.film-sheet');
+    dialog.classList.add('film-view');
+    dialog.setAttribute('aria-labelledby', 'film-name');
+    $('#close').focus({ preventScroll: true });
+    if (!f.ov && !f.c && !f.lg && !f.g) return;
+    const [shard, names] = await Promise.all([
+      f.ov && f.db ? cachedFile('data/overviews/' + String(f.db).slice(-2) + '.json') : {},
+      f.c || f.lg || f.g ? cachedFile('data/names.json') : {}
+    ]);
+    if (dialog.open && initial.isConnected) {
+      const loaded = document.createElement('template');
+      loaded.innerHTML = filmBody(fi, shard[f.db] || {}, names);
+      for (const selector of ['.film-lead > div:last-child', '.records']) {
+        const next = loaded.content.querySelector(selector);
+        const old = initial.querySelector(selector);
+        if (old && next) old.replaceWith(next);
+        else if (next) initial.querySelector('.film-lead').after(next.parentElement);
+      }
+    }
+  }
   function filmCard(fi) {
     const f = ix.data.films[fi];
-    return `<div class="card withposter">${poster(f, true)}<div class="film-title">${filmLine(f)} ${saveButton(fi)}</div>${f.d.map(dirLine).join('')}${f.dn.map((n) => `<div class="dir-line">${t('director')}${esc(displayName(n))}</div>`).join('')}<div class="src">${esc(t('inList', f.p.join(L.lang === 'en' ? ', ' : '、')))}</div></div>`;
+    return `<div class="card withposter">${poster(f, true)}<div class="film-title">${filmLine(f)} ${saveButton(fi)} <button class="author" data-film="${fi}">${tr("影片详情", "Film details")} ↗</button></div>${f.d.map(dirLine).join('')}${f.dn.map((n) => `<div class="dir-line">${t('director')}${esc(displayName(n))}</div>`).join('')}<div class="src">${esc(t('inList', f.p.join(L.lang === 'en' ? ', ' : '、')))}</div></div>`;
   }
   function wdCard(f) {
     const ds = f.directors
@@ -408,7 +548,6 @@
     return [
       ...sample.map((f) => tr(f.zh || f.orig, f.en || f.orig || f.zh)),
       ...sample.slice(0, 2).flatMap((f) => f.d.map((i) => L.dname(ix.data.directors[i])[0])),
-      sample[0]?.link,
     ].filter(Boolean);
   }
   function parseBatch(text) {
@@ -510,6 +649,7 @@
     const films = new Set(),
       dirs = new Set(),
       pending = [],
+      links = [],
       unknown = [],
       repeat = [],
       seen = new Set();
@@ -525,6 +665,10 @@
         return;
       }
       seen.add(token);
+      if (q.kind === 'link') {
+        links.push(raw);
+        return;
+      }
 
       const match = M.lookupLocal(ix, q);
       const f = match.films,
@@ -541,7 +685,7 @@
       if (f.length) put(films, f[0], raw);
       else put(dirs, d[0], raw);
     });
-    return { films, dirs, pending, unknown, repeat, n: items.length };
+    return { films, dirs, pending, links, unknown, repeat, n: items.length };
   }
   function submitBatch() {
     if (!ix || !tally() || $('#submitBatch').disabled) return;
@@ -557,7 +701,7 @@
   }
   function paintBatch() {
     if (!batch) return;
-    const { films, dirs, pending, unknown, repeat, n } = batch;
+    const { films, dirs, pending, links, unknown, repeat, n } = batch;
     const labels = [
       tr('好评电影', 'Films'),
       tr('好评导演', 'Directors'),
@@ -597,6 +741,8 @@
       '</button><button id="editBatch">' +
       tr('编辑片单', 'Edit list') +
       '</button></div>';
+    if (links.length)
+      html += '<div class="unsupported">' + esc(t('unsupported')) + '<br>' + links.map(esc).join('<br>') + '</div>';
     if (repeat.length)
       html +=
         '<details><summary>' +
@@ -828,6 +974,10 @@
       const box = document.createElement('div');
       out.appendChild(box);
       const head = `<div class="q">${t('query')}<b>${esc(q.raw)}</b></div>`;
+      if (q.kind === 'link') {
+        box.innerHTML = head + '<div class="unsupported">' + esc(t('unsupported')) + '</div>';
+        continue;
+      }
       const r = M.lookupLocal(ix, q);
       let html = '';
       if (r.directors.length)
@@ -962,6 +1112,10 @@
     $('#bf-era').innerHTML =
       opt('', t('bfAllEra'), cur('#bf-era')) +
       decs.map((x) => opt(x, t(fm ? 'bfEraF' : 'bfEra', x), cur('#bf-era'))).join('');
+    $('#bf-year').hidden = !fm;
+    const years = [...new Set(ix.data.films.map(f => f.year).filter(Boolean))].sort((a,b) => b-a);
+    $('#bf-year').innerHTML = opt('', tr('全部年份', 'All years'), '') +
+      years.map(y => opt(String(y), y, cur('#bf-year'))).join('');
     $('#bf-tag').hidden = !fm;
     $('#bf-tag').innerHTML = [
       ['', 'bfAllTag'],
@@ -1070,6 +1224,7 @@
       };
     setURL({
       bm: 'd',
+      by: null,
       bg: null,
       bt: tier,
       bc: cont,
@@ -1102,6 +1257,7 @@
       cont = v('#bf-cont'),
       ctry = v('#bf-country'),
       era = +v('#bf-era'),
+      year = +v('#bf-year'),
       tag = v('#bf-tag'),
       sort = v('#bf-sort') || 'yd';
     const list = F.map((f, i) => i).filter((i) => {
@@ -1111,6 +1267,7 @@
       if (cont && !ds.some((d) => d.continent === cont)) return false;
       if (ctry && !ds.some((d) => d.country === ctry)) return false;
       if (era && !(f.year >= era && f.year < era + 10)) return false;
+      if (year && f.year !== year) return false;
       if (tag && !f[tag] && !(tag === 's4' && f.s5)) return false;
       if (
         q &&
@@ -1153,6 +1310,7 @@
       bc: cont,
       bn: ctry,
       be: v('#bf-era'),
+      by: v('#bf-year'),
       bg: tag,
       bs: sort === 'pick' ? '' : sort,
       bq: v('#bf-text'),
@@ -1169,7 +1327,7 @@
         browse();
       })
   );
-  ['#bf-tier', '#bf-country', '#bf-era', '#bf-tag', '#bf-sort'].forEach(
+  ['#bf-tier', '#bf-country', '#bf-era', '#bf-year', '#bf-tag', '#bf-sort'].forEach(
     (id) =>
       ($(id).onchange = () => {
         bState.shown = 60;
@@ -1203,7 +1361,7 @@
       { text } = curLine(),
       q = M.norm(text);
     const cjk = /[\u3400-\u9fff]/.test(text);
-    if (!ix || !q || (!cjk && q.length < 2) || /^https?:/i.test(text.trim())) {
+    if (!ix || !q || (!cjk && q.length < 2) || M.parseLine(text)?.kind === 'link') {
       box.hidden = true;
       sug.items = [];
       return;
@@ -1310,7 +1468,7 @@
       esc(ix.data.version),
       esc(ix.data.source)
     );
-    $('#foot').textContent = t('foot', ix.data.version, D.length, ix.data.films.length);
+    $('#foot').innerHTML = esc(t('foot', ix.data.version, D.length, ix.data.films.length)) + ' · ' + credit();
   }
 
   $('#go').onclick = () => {
@@ -1344,6 +1502,7 @@
         ['bc', '#bf-cont'],
         ['bn', '#bf-country'],
         ['be', '#bf-era'],
+        ['by', '#bf-year'],
         ['bs', '#bf-sort'],
         ['bq', '#bf-text'],
       ])
