@@ -6,7 +6,7 @@ def _n(s):
     return re.sub(r'[\W_]+', '', ''.join(c for c in s if not unicodedata.combining(c)))
 def _close(a, b):
     return bool(a) and (a == b or (len(a) == len(b) >= 3 and sum(x != y for x, y in zip(a, b)) == 1))
-MANUAL = {('青春：春', '王兵'): '37014303'}  # 豆瓣片名就叫《青春》
+MANUAL = {('青春：苦', '王兵'): '37014303'}  # 豆瓣删了王兵的片，原表借用 37014303（另一部《青春》Of Youth）代标《青春：苦》（Nathan 12-16 确认）
 def _variants(t):
     v = {t}
     if ' ' in t: a, b = t.split(' ', 1); v |= {a, b}
