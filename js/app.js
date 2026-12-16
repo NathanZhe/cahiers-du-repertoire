@@ -659,7 +659,7 @@
     const directors = f.d.map(i => filmDirector(i, fi)).join('') +
       f.dn.map(displayName).filter(x => x && x !== '—').map(x => '<p>' + esc(x) + '</p>').join('');
     const links = [
-      [tr('豆瓣','Douban'), f.link || (f.db && 'https://movie.douban.com/subject/' + f.db + '/')],
+      [tr('豆瓣','Douban'), 'link' in f ? f.link : (f.db && 'https://movie.douban.com/subject/' + f.db + '/')],   // link 为 null：豆瓣不收录
       ['Letterboxd', f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : f.imdb ? 'https://letterboxd.com/imdb/' + f.imdb + '/' : f.tm ? 'https://letterboxd.com/tmdb/' + f.tm + '/' : null],
       ['IMDb', f.imdb && 'https://www.imdb.com/title/' + f.imdb + '/']
     ].filter(([,url]) => url && /^https?:/.test(url))
@@ -722,7 +722,7 @@
       ...f.p.map(x => x.replaceAll('/', ' / ') + tr(' 时期好评', ' era'))].filter(Boolean);
     const directors = shortCredits(directorCredits(f), '', x =>
       typeof x === 'number' ? resultDirector(x) : '<div>' + t('director') + esc(x) + '</div>');
-    const douban = f.db ? 'https://movie.douban.com/subject/' + encodeURIComponent(f.db) + '/' : '';
+    const douban = 'link' in f ? f.link || '' : f.db ? 'https://movie.douban.com/subject/' + encodeURIComponent(f.db) + '/' : '';
     return `<article class="card result-film">
       <div class="result-poster"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span>${saveButton(fi)}</div>
       <div class="result-heading"><h2>${esc(title)}</h2>
