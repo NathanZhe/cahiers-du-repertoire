@@ -21,7 +21,7 @@ def parse(t):
     orig = parts[1] if zh and len(parts) > 1 else (t if not zh else '')
     return zh, orig.strip(), y
 out, films, review = {}, {}, []
-for k in sorted(set(dq) | set(tm)):
+for k in sorted(set(dq) | set(tm) | {'E:' + m for m in man}):
     if not k.startswith('E:'): continue
     key = k[2:]; title, _, dirn = key.partition('|')
     if key in man:

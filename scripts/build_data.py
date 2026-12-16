@@ -124,7 +124,7 @@ for d in D:
     if d['name'] in _ff.get('dir_set', {}): d.update(_ff['dir_set'][d['name']])
 # 总表里被并进别的行、由 Nathan 确认拆出来的片
 for af in _ff.get('add_films', []):
-    raw['films'].append(dict(af, link=f"https://movie.douban.com/subject/{af['db']}/", _added=True))
+    raw['films'].append(dict(af, link=None if af['db'].startswith('tm') else f"https://movie.douban.com/subject/{af['db']}/", _added=True))  # tm<TMDB 编号>：豆瓣不收录的片（王兵等）
 # 没有豆瓣编号、其实是已有影片的重复行（多来自 Allociné）：把四星五星等标记并进目标影片后去掉
 _mg = {(m['title'], m['year']): m['into'] for m in _ff.get('merge', [])}
 _byd = {f['db']: f for f in raw['films'] if f['db']}
