@@ -6,7 +6,9 @@
   const S = {
     zh: {
       unsupported: '不支持链接搜索，请输入片名或导演名',
-      credit: '影片简介与海报来自 TMDB，本站未获 TMDB 认可或认证。',
+      coverLabel: '封面', dailyStill: '每日剧照', shuffleStill: '随机', todayStill: '回到今日',
+      randomStill: '随机剧照', viewStill: '查看影片详情 · ',
+      credit: '影片简介、海报与剧照来自 TMDB，本站未获 TMDB 认可或认证。',
       title: '手册名录', sub: '输入片名或导演名，查看导演是否受到《电影手册》中好评。',
       tabBrowse: '索引', onlyPick: '仅编辑个人十佳', tabStats: '统计', moreFilters: '更多筛选', byline: '导演：', editorsPicks: '编辑之选', bmDir: '中好评导演', bmFilm: '中好评电影', bfFText: '筛选片名或导演…', bfAllTag: '手册标记', sortRanks: '年度十佳次数', sortRandom: '随机', bfCountF: n => `共 ${n} 部影片`, bfMoreF: n => `再显示 ${n} 部`, sortYearD: '按年份（新→旧）', sortYearA: '按年份（旧→新）', sortTitle: '按片名', bfEraF: d => `${d} 年代`, bfText: '筛选名字…', bfAllTier: '全部分档', bfAllCont: '全部大洲', bfAllCountry: '全部国家/地区', bfAllEra: '全部年代',
       bfEra: d => `${d} 年代有入选`, sortN: '按入选部数', sortRecent: '按近十年入选', sortLast: '按最近入选年份', sortTop10: '按年度十佳次数', sortName: '按名字',
@@ -34,8 +36,8 @@
           "本站只收录片名、导演、年份、十佳名次、星级等事实信息，并注明来自哪份片单。不收录、不转载手册的文章和评论。豆列是整理者的劳动成果，本站注明整理者并链接原豆列。"
         ],
         [
-          "海报、简介和导演照片来自哪里？",
-          "简介与海报通过 TMDB 公开接口获取，海报版权属于片方或发行方。导演资料来自 Wikidata（公共领域 CC0）。导演照片来自 Wikimedia Commons，版权归各摄影者，按各自许可证使用。"
+          "海报、剧照、简介和导演照片来自哪里？",
+          "简介、海报与剧照通过 TMDB 公开接口获取，海报版权属于片方或发行方。导演资料来自 Wikidata（公共领域 CC0）。导演照片来自 Wikimedia Commons，版权归各摄影者，按各自许可证使用。"
         ],
         [
           "我们不做哪些事？",
@@ -50,7 +52,9 @@
     },
     en: {
       unsupported: "Links aren't supported. Please enter a film title or director name.",
-      credit: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+      coverLabel: 'Cover', dailyStill: 'Daily still', shuffleStill: 'Shuffle', todayStill: 'Today',
+      randomStill: 'Random still', viewStill: 'View film · ',
+      credit: 'Film stills from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.',
       title: 'Cahiers du Répertoire', sub: 'Enter a film title or director name to see whether the director is favoured by Cahiers du cinéma.',
       tabBrowse: 'Browse', onlyPick: "Editors' picks only", tabStats: 'Statistics', moreFilters: 'More filters', byline: 'Directed by ', editorsPicks: "Editors' Picks", bmDir: 'Directors', bmFilm: 'Films', bfFText: 'Filter by title or director…', bfAllTag: 'Cahiers marks', sortRanks: 'Top 10 appearances', sortRandom: 'Shuffle', bfCountF: n => `${n} films`, bfMoreF: n => `Show ${n} more`, sortYearD: 'Newest first', sortYearA: 'Oldest first', sortTitle: 'Title', bfEraF: d => `${d}s`, bfText: 'Filter by name…', bfAllTier: 'All tiers', bfAllCont: 'All continents', bfAllCountry: 'All countries', bfAllEra: 'Any decade',
       bfEra: d => `Selected in the ${d}s`, sortN: 'Most films selected', sortRecent: 'Most since 2016', sortLast: 'Most recently selected', sortTop10: 'Most annual top 10s', sortName: 'Name',
@@ -78,8 +82,8 @@
           "We record facts such as titles, directors, years, rankings and star ratings, with links to the source lists. We do not reproduce articles or reviews from Cahiers. We credit the curators of the Douban lists and link to their work."
         ],
         [
-          "Where do the posters, synopses and portraits come from?",
-          "Posters and synopses come through the TMDB API. Poster rights belong to the producers or distributors. Director data comes from Wikidata (CC0). Portraits from Wikimedia Commons belong to their photographers and are used under their respective licences."
+          "Where do the posters, stills, synopses and portraits come from?",
+          "Posters, film stills and synopses come from TMDB. Poster rights belong to the producers or distributors. Director data comes from Wikidata (CC0). Portraits from Wikimedia Commons belong to their photographers and are used under their respective licences."
         ],
         [
           "What does this site exclude?",

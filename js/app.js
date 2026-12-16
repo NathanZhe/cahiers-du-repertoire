@@ -97,34 +97,42 @@
     if (!$('#detail').open) $('#detail').showModal();
     $('#detail').scrollTop = 0;
   }
-  // TMDB artwork identifiers and crops only. Resolve all metadata and indexes after each data refresh.
+  // Only these three local covers have a fixed crop. The archive's featured
+  // order is independent of the visitor's cover preference.
   const artwork = new Map([
     ['wSc6tOp1yoAFbZqxG5XVGHcFvRN', '20 309 921.659 1169.798'],
-    ['9Wx0Wdn2EOqeCZU4SP6tlS3LOml', '0 499.5 1000 1000.5'],
-    ['mR8dSQZI8X6Z1NClJhFrtJp636z', '0 0 1000 1185.0'],
-    ['3l8fOAwiN3N5n3hHnZ51eog7Zu2', '0 600.0 1000 900.0'],
-    ['x7A59t6ySylr1L7aubOQEA480vM', '0 0 1000 1221.0'],
-    ['kO4KjUkQOfWSBw06Bdl7m6AlEP7', '0 0 1000 675.0'],
-    ['1mNJ4PFyECg2j09upmzcspZypFd', '0 45.0 1000 1215.0'],
-    ['slEjKfxK1arChYTJmaydk18ZfbC', '0 157.5 1000 1185.0'],
-    ['i124H6iQB4CawrgFW9aZaZs7OBO', '0 15.0 1000 945.0'],
-    ['6v1zYh2FKOYVddY5pCQhd4PO9uX', '0 585.0 1000 750.0'],
-    ['8BgGbbWiLNhPtkMkN0gGTnbtvBv', '0 135.0 1000 780.0'],
     ['5y1mTTYPVvaPeKIVqy3DymE6osv', '0 937.5 1000 562.5'],
+    ['x7A59t6ySylr1L7aubOQEA480vM', '0 0 1000 1221.0']
   ]);
-  const imageId = (f) => (f.img || '').split('/').pop().split('.')[0];
-  const posterURL = (f) => (artwork.has(imageId(f)) ? 'assets/covers/' + imageId(f) + '.webp' : f.img);
-  let curated = [],
-    activeFrame = 0,
-    selection = [];
+  const featuredPosters = [
+    'wSc6tOp1yoAFbZqxG5XVGHcFvRN',
+    '9Wx0Wdn2EOqeCZU4SP6tlS3LOml',
+    'mR8dSQZI8X6Z1NClJhFrtJp636z',
+    '3l8fOAwiN3N5n3hHnZ51eog7Zu2',
+    'x7A59t6ySylr1L7aubOQEA480vM',
+    'kO4KjUkQOfWSBw06Bdl7m6AlEP7',
+    '1mNJ4PFyECg2j09upmzcspZypFd',
+    'slEjKfxK1arChYTJmaydk18ZfbC',
+    'i124H6iQB4CawrgFW9aZaZs7OBO',
+    '6v1zYh2FKOYVddY5pCQhd4PO9uX',
+    '8BgGbbWiLNhPtkMkN0gGTnbtvBv',
+    '5y1mTTYPVvaPeKIVqy3DymE6osv'
+  ];
+  const imageId = f => (f.img || '').split('/').pop().split('.')[0];
+  const posterURL = f => featuredPosters.includes(imageId(f)) ? 'assets/covers/' + imageId(f) + '.webp' : f.img;
+  const coverSelect = $('#cover-choice');
+  const fixedCovers = new Map();
+  let curated = [], selection = [];
+  let cover = initialCoverChoice, shownCover, coverRequest = 0, coverDay, midnight;
   function setupCover() {
-    const byImage = new Map(ix.data.films.map((f, i) => [imageId(f), i]));
-    curated = Array.from(artwork.keys(), (key) => byImage.get(key)).filter(i => Number.isInteger(i) && selected(ix.data.films[i]));
-    if (!curated.length) curated = ix.data.films.flatMap((f, i) => (selected(f) && f.img ? [i] : [])).slice(0, 12);
+    const byImage = new Map(ix.data.films.map((f,i) => [imageId(f),i]));
+    curated = featuredPosters.map(key => byImage.get(key)).filter(i => Number.isInteger(i) && selected(ix.data.films[i]));
+    for (const key of artwork.keys()) {
+      if (byImage.has(key)) fixedCovers.set(key, byImage.get(key));
+    }
+    if (!fixedCovers.has(cover)) cover = 'daily';
     $('#reshuffle').hidden = selectedFilms.filter(f => f.img).length <= 6;
     drawSelection();
-    $('#caption').hidden = !curated.length;
-    $('.turns').hidden = curated.length < 2;
   }
   function drawSelection() {
     const pool = ix.data.films.flatMap((f, i) => selected(f) && f.img ? [i] : []);
@@ -139,65 +147,159 @@
       .map(filmRow)
       .join('');
   }
-  function changeFrame(direction) {
-    if (!curated.length) return;
-    activeFrame = (activeFrame + direction + curated.length) % curated.length;
-    const fi = curated[activeFrame],
-      f = ix.data.films[fi],
-      gallery = $('#gallery');
-    if (!gallery.children[activeFrame]) {
-      while (gallery.children.length <= activeFrame) gallery.appendChild(document.createElement('div'));
-    }
-    const frame = gallery.children[activeFrame];
-    if (!frame.firstChild) {
-      const crop = artwork.get(imageId(f)) || '0 0 1000 1500';
-      frame.className = 'frame';
-      frame.innerHTML = `<svg width="100%" height="100%" viewBox="${crop}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${esc(posterURL(f))}" width="1000" height="1500" preserveAspectRatio="none"/></svg>`;
-    }
-    Array.from(gallery.children).forEach((el) => el.classList.toggle('current', el === frame));
-    $('#seq').textContent =
-      String(activeFrame + 1).padStart(2, '0') + ' / ' + String(curated.length).padStart(2, '0');
-    const dirs = shortCredits(directorCredits(f), tr('、', ', '), creditName);
-    const parts = tr([f.zh || f.orig, '· ' + dirs, f.year], [f.en || f.orig || f.zh, '· ' + f.year]);
-    $('#featureTitle').replaceChildren(
-      ...parts.map((value) => {
-        const span = document.createElement('span');
-        span.textContent = value;
-        return span;
-      })
-    );
-    $('#caption').dataset.film = fi;
+  function translateCover() {
+    coverSelect.replaceChildren(new Option(t('dailyStill'),'daily'));
+    for (const [id, fi] of fixedCovers) coverSelect.add(new Option(movieName(ix.data.films[fi]), id));
+    coverSelect.value = cover;
+    $('#feature').setAttribute('aria-label',t('coverLabel'));
+    if (shownCover) captionCover();
   }
+  function captionCover() {
+    const {fi, fixed, random, date} = shownCover;
+    const f = ix.data.films[fi];
+    const title = movieName(f);
+    const directors = shortCredits(directorCredits(f), tr('、', ', '), creditName);
+    const parts = [title, directors && '· ' + directors, f.year];
+    $('#featureTitle').replaceChildren(...parts.filter(Boolean).map(text => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      return span;
+    }));
+    $('#seq').textContent = fixed
+      ? '0' + ([...fixedCovers.keys()].indexOf(fixed)+1) + ' / 0' + fixedCovers.size
+      : random ? t('randomStill') : new Date(date).toLocaleDateString(L.lang, {month:'short',day:'numeric',timeZone:'UTC'});
+    $('#today-still').hidden = !random;
+    $('#gallery').dataset.film = fi;
+    $('#gallery').setAttribute('aria-label', t('viewStill') + title);
+    $('#caption').dataset.film = fi;
+    $('#caption').hidden = false;
+  }
+  // Count days since 1970-01-01 from local calendar components, not elapsed local
+  // hours: a day can have 23 or 25 hours across a daylight saving change.
+  function localDay(now) {
+    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+    const date = Date.UTC(y,m,d);
+    return {
+      index: date / 86400000,
+      date,
+      next: new Date(y,m,d+1)
+    };
+  }
+  function loadCoverImage(url) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.alt = '';
+      img.fetchPriority = 'high';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+  // A still's focal point is a percentage of the source width. CSS
+  // object-position instead uses the width cropped away by object-fit.
+  function positionStill() {
+    const img = $('#gallery > img');
+    if (!img || !img.clientHeight || !img.naturalWidth) return;
+    const visible = img.clientWidth * img.naturalHeight / (img.clientHeight * img.naturalWidth);
+    const x = visible < 1 ? (Number(img.dataset.focus) - 50 * visible) / (1 - visible) : 50;
+    img.style.objectPosition = Math.max(0, Math.min(100,x)) + '% 50%';
+  }
+  new ResizeObserver(positionStill).observe($('#gallery'));
+  function displayCover(node, info) {
+    shownCover = info;
+    $('#gallery').replaceChildren(node);
+    positionStill();
+    $('#gallery').disabled = false;
+    $('#feature').removeAttribute('aria-busy');
+    captionCover();
+  }
+  async function renderCover(random = false) {
+    if (!ix || !document.body.classList.contains('cover')) return;
+    const day = localDay(new Date());
+    const daily = cover === 'daily';
+    const request = ++coverRequest;
+    clearTimeout(midnight);
+    if (daily) {
+      midnight = setTimeout(() => renderCover(), Math.max(1, day.next - Date.now() + 50));
+    }
+    $('#random-still').hidden = !daily;
+    $('#today-still').hidden = true;
+    $('#feature').setAttribute('aria-busy','true');
+    if (!random) {
+      shownCover = null;
+      $('#caption').hidden = true;
+      $('#gallery').disabled = true;
+      $('#gallery').replaceChildren();
+    }
+    if (daily) {
+      coverDay = day.date;
+      const [{base,stills}, focus] = await Promise.all([
+        cachedFile('data/stills.json'), cachedFile('assets/still-focus.json')
+      ]);
+      if (request !== coverRequest) return;
+      if (stills?.length) {
+        const count = stills.length;
+        const previous = shownCover?.index ?? day.index % count;
+        const start = random && count > 1
+          ? (previous + 1 + Math.floor(Math.random()*(count-1))) % count
+          : day.index % count;
+        const size = matchMedia('(min-width:1600px)').matches ? 'original'
+          : matchMedia('(max-width:759px)').matches ? 'w780' : 'w1280';
+        // Limit retries when the image service is offline. Local artwork is
+        // the final fallback and never overwrites the stored preference.
+        let attempts = 0;
+        for (let step = 0; step < count && attempts < 5; step++) {
+          const index = (start + step) % count;
+          if (random && count > 1 && index === previous) continue;
+          const [db,path] = stills[index];
+          const fi = dbIndex.get(String(db));
+          if (fi == null || !path) continue;
+          attempts++;
+          const img = await loadCoverImage(base + size + path);
+          if (request !== coverRequest) return;
+          if (img) {
+            img.dataset.focus = focus[path] ?? 50;
+            displayCover(img,{fi,index,date:day.date,random});
+            return;
+          }
+        }
+      }
+    }
+    const choices = [...fixedCovers.keys()].filter(id => id !== cover);
+    if (!daily) choices.unshift(cover);
+    for (const fixed of choices) {
+      const fi = fixedCovers.get(fixed);
+      const url = posterURL(ix.data.films[fi]);
+      const img = await loadCoverImage(url);
+      if (request !== coverRequest) return;
+      if (!img) continue;
+      const frame = document.createElement('span');
+      frame.className = 'frame current';
+      frame.innerHTML = `<svg width="100%" height="100%" viewBox="${artwork.get(fixed)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${esc(url)}" width="1000" height="1500" preserveAspectRatio="none"/></svg>`;
+      displayCover(frame,{fi,fixed});
+      return;
+    }
+    $('#feature').removeAttribute('aria-busy');
+  }
+  coverSelect.onchange = () => {
+    cover = coverSelect.value;
+    try { localStorage.setItem('cover', cover); } catch {}
+    renderCover();
+  };
+  $('#random-still').onclick = () => renderCover(true);
+  $('#today-still').onclick = () => renderCover();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && cover === 'daily' && localDay(new Date()).date !== coverDay) renderCover();
+  });
   $('#shelfAbout').onclick = () => $('.tab[data-tab="about"]').click();
-  $('#prevFrame').onclick = () => changeFrame(-1);
-  $('#nextFrame').onclick = () => changeFrame(1);
   $('#reshuffle').onclick = () => {
     drawSelection();
     shelf();
   };
-  let touch = null;
-  $('#feature').addEventListener(
-    'touchstart',
-    (e) => {
-      touch = e.touches[0];
-    },
-    { passive: true }
-  );
-  $('#feature').addEventListener(
-    'touchend',
-    (e) => {
-      if (!touch) return;
-      const dx = e.changedTouches[0].clientX - touch.clientX,
-        dy = e.changedTouches[0].clientY - touch.clientY;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) changeFrame(dx > 0 ? -1 : 1);
-      touch = null;
-    },
-    { passive: true }
-  );
   function refreshIssue() {
     $('#q').placeholder = tr('搜片名或导演名', 'Film title or director');
     $('#go').setAttribute('aria-label', tr('查询', 'Search'));
-    changeFrame(0);
+    if (ix) translateCover();
     shelf();
   }
   $('#q').addEventListener('focus', () => $('#tab-search').classList.add('typing'));
@@ -474,8 +576,6 @@
     if (!['search', 'browse', 'watch', 'fest', 'stats', 'about', 'lists'].includes(name)) name = 'search';
     document.body.classList.toggle('cover', name === 'search' && !query);
     if (name === 'search') {
-      activeFrame = 0;
-      changeFrame(0);
       if (ix) refreshPins();
       lastRun = false;
       $('#results').innerHTML = '';
@@ -862,6 +962,7 @@
     $('#share').hidden = true;
     if (!query) {
       document.body.classList.add('cover');
+      if (!shownCover || (cover === 'daily' && localDay(new Date()).date !== coverDay)) renderCover();
       setURL({ q: null, tab: null });
     }
     if (on) tally();
@@ -1535,7 +1636,6 @@
     const root = $('#list-content');
     $('#list-tabs').innerHTML = listNav(year ? 'top10' : 'editors');
     root.textContent = t('loading');
-    if (!dbIndex) dbIndex = new Map(ix.data.films.flatMap((f,i) => f.db ? [[String(f.db),i]] : []));
     const data = await cachedFile(year ? 'data/top10.json' : 'data/editors.json');
     if (request !== listRequest || !$('#tab-lists').classList.contains('active')) return;
     if (!Object.keys(data).length) {
@@ -2172,7 +2272,7 @@
         doulist('151129652',tr('四星','4★')) + '　' + doulist('46469562',tr('五星','5★'))],
       [tr('原始 Excel 表','Original spreadsheet'), person('142230412','本位'), tr('项目起点','Project origin'),person('142230412',view + ' ↗')],
       [tr('手册编辑十佳','Editors’ Top 10 lists'), curators, '<span id="source-editors">…</span>' + tr(' 位编辑',' editors'),listLink('editors',1,tr('查看编辑 →','View editors →'))],
-      ['TMDB · Wikidata · Commons', tr('开放数据社区','Open data community'), tr('简介 · 海报 · 照片','Synopses · Posters · Photos'),
+      ['TMDB · Wikidata · Commons', tr('开放数据社区','Open data community'), tr('简介 · 海报 · 剧照 · 照片','Synopses · Posters · Stills · Photos'),
         external('https://www.themoviedb.org/', 'TMDB ↗') + ' · ' + external('https://www.wikidata.org/', 'Wikidata ↗') + ' · ' + external('https://commons.wikimedia.org/', 'Commons ↗')]
     ];
     return sources.map(([title,by,metric,action]) => `<article class="paper"><h3>${title}</h3>
@@ -2261,6 +2361,7 @@
     .then(([data, names]) => {
       filmNames = names;
       ix = M.buildIndex(data);
+      dbIndex = new Map(data.films.flatMap((f,i) => f.db ? [[String(f.db),i]] : []));
       selectedFilms = data.films.filter(selected);
       // extra director name variants (other scripts/languages) load after first paint
       pendingAliases = readJSON('data/alt.json').then(alt => M.addAlt(ix, alt)).catch(() => {})

@@ -1517,22 +1517,6 @@ body.cover .query:focus-within {
     monospace;
   white-space: nowrap;
 }
-.turns {
-  display: flex;
-  gap: 4px;
-}
-.turns button {
-  background: #11100cc9;
-  color: white;
-  width: 46px;
-  height: 48px;
-  font-size: 24px;
-  transition: 0.2s;
-}
-.turns button:hover {
-  background: var(--y);
-  color: var(--fg);
-}
 .cover #shelf {
   display: block;
   grid-area: 3/1/4/3;
@@ -1700,9 +1684,6 @@ body:not(.cover) header:after {
     padding: 10px 12px;
     gap: 12px;
   }
-  .turns button {
-    width: 42px;
-  }
 }
 @media (max-width: 480px) {
   .cover .tab,
@@ -1771,14 +1752,6 @@ body:not(.cover) header:after {
 .cover nav [data-tab='about'],
 .cover .tab[data-tab='watch'] small {
   display: none;
-}
-.cover .turns {
-  opacity: 0;
-  transition: opacity 0.23s;
-}
-.cover #feature:hover .turns,
-.cover #feature:focus-within .turns {
-  opacity: 1;
 }
 .cover #shelf .shelfHead {
   flex-wrap: wrap;
@@ -2102,9 +2075,6 @@ body:not(.cover) header:after {
   min-width: 0;
   height: auto;
 }
-.cover .turns {
-  flex: none;
-}
 .cover #featureTitle {
   display: flex;
   align-items: baseline;
@@ -2140,7 +2110,6 @@ dialog {
   --muted: #665f50;
 }
 #caption[hidden],
-.turns[hidden],
 #reshuffle[hidden],
 .cover #tab-search.multi .row {
   display: none;
@@ -2196,9 +2165,6 @@ body:not(.cover) #tab-search:not(.multi) .query:focus-within {
 .cover .featureFoot {
   color: #151510;
 }
-.cover #feature .turns button:hover {
-  color: #151510;
-}
 .cover .tab {
   color: #151510;
 }
@@ -2207,15 +2173,7 @@ select:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-@media (hover: none) {
-  .cover #feature .turns {
-    opacity: 1;
-  }
-}
 @media (max-width: 759px) {
-  .cover .turns button {
-    min-width: 44px;
-  }
   .cover #batchToggle,
   .cover #go {
     min-height: 44px;
@@ -3235,4 +3193,69 @@ html[lang=en] .cover .mast .intro { letter-spacing:.035em; text-wrap:balance; }
 @media (max-width:759px) {
   .cover header .wrap #lang { font-size:12px; }
   .cover header .wrap #theme { font-size:16px; }
+}
+
+/* Cover controls and the original portrait crop */
+#gallery { position:absolute; inset:0; width:100%; height:100%; display:block; }
+#gallery:focus-visible { outline:3px solid var(--y); outline-offset:-5px; }
+.cover-controls, .cover-controls label, #random-still:not([hidden]) {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.cover-controls { font-size:clamp(13px,1.07vw,18px); }
+.cover-controls label { min-width:0; margin-right:auto; }
+.cover-controls label > span { color:#c8c4b7; white-space:nowrap; }
+#cover-choice {
+  appearance:none;
+  color-scheme:dark;
+  color:#fff9e9;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23ffda31' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") right center/11px auto no-repeat;
+  field-sizing:content;
+  border:0;
+  border-radius:0;
+  font-weight:600;
+  min-height:40px;
+  padding:0 20px 0 0;
+  min-width:0;
+}
+#cover-choice option { color:#fff9e9; background:#171814; }
+.cover .cover-controls {
+  position:absolute;
+  top:clamp(14px,2vw,36px);
+  right:clamp(14px,2vw,36px);
+  background:rgb(15 15 12 / 85%);
+  padding:0 14px;
+  border-radius:4px;
+}
+.cover .featureFoot { position:static; }
+.cover #caption {
+  position:absolute;
+  left:0;
+  bottom:clamp(16px,2.8vw,52px);
+  max-width:96%;
+}
+.cover #feature #caption[hidden] { display:none; }
+
+#gallery > img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.cover #seq { flex:0 0 auto; margin-right:1.35em; }
+#random-still, #today-still { min-height:40px; color:#fff9e9; white-space:nowrap; }
+#random-still svg { color:var(--y); }
+#today-still { color:#d6d2c3; }
+#today-still:hover, #random-still:hover { color:var(--y); }
+#random-still:not([hidden]) { padding-left:12px; gap:6px; }
+.cover-controls { max-width:calc(100% - 28px); }
+@media (hover:hover) and (pointer:fine) {
+  .cover-controls { opacity:0; transition:opacity .18s; }
+  #feature:hover .cover-controls, #feature:focus-within .cover-controls { opacity:1; }
+}
+@media (max-width:759px) {
+  .cover-controls, .cover-controls label { gap:7px; }
+  .cover #seq { margin-right:0; }
+  .cover #caption { bottom:16px; }
 }
