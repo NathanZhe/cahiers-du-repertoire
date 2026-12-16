@@ -37,18 +37,22 @@
     document.querySelectorAll('[data-save]').forEach((b) => {
       const f = ix.data.films[+b.dataset.save],
         on = saved.has(keyFor(f));
-      b.textContent = on ? '✓' : '+';
+      b.textContent = saveText(on, b.classList.contains('save-text'));
       b.setAttribute('aria-pressed', on);
       b.title = tr(on ? '取消想看' : '加入想看', on ? 'Remove from watchlist' : 'Watchlist') + ' · ' + L.ftitle(f);
       b.setAttribute('aria-label', b.title);
     });
     $('#saved-count').textContent = saved.size;
   }
-  function saveButton(i) {
+  function saveText(on, text) {
+    if (!text) return on ? '✓' : '+';
+    return on ? tr('✓ 已想看', '✓ Saved') : tr('＋ 加到想看', '+ Watchlist');
+  }
+  function saveButton(i, text = false) {
     const f = ix.data.films[i],
       on = saved.has(keyFor(f)),
       label = tr(on ? '取消想看' : '加入想看', on ? 'Remove from watchlist' : 'Watchlist') + ' · ' + L.ftitle(f);
-    return `<button class="pin" data-save="${i}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${on}">${on ? '✓' : '+'}</button>`;
+    return `<button class="${text ? 'save-text' : 'pin'}" data-save="${i}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${on}">${saveText(on, text)}</button>`;
   }
   function watch() {
     const ids = Array.from(saved)
@@ -462,14 +466,6 @@
   $('#share').onclick = () => copyQuery($('#share'));
   const badge = (d) => `<span class="badge b-${esc(d.tier)}">${esc(t('badge', d.tier))}</span>`;
   const noBadge = () => `<span class="badge b-none">${esc(t('notListed'))}</span>`;
-  function filmLine(f) {
-    const tags = [f.t ? t('tagTop10') : '', f.s5 ? t('tagS5') : f.s4 ? t('tagS4') : '']
-      .filter(Boolean)
-      .map((x) => `<span class="tag">${x}</span>`)
-      .join('');
-    const link = f.link ? ` <a href="${esc(f.link)}" target="_blank" rel="noopener" class="src">↗</a>` : '';
-    return `${esc(L.ftitle(f))}${L.lang === 'en' ? ', ' : '，'}${f.year || '?'}${tags}${link}`;
-  }
   function dirLine(i) {
     const d = ix.data.directors[i],
       [a, b] = L.dname(d);
@@ -519,16 +515,25 @@
     }
     return filmFiles.get(path);
   }
+  function overviewFile(f) {
+    return f.ov && f.db ? cachedFile('data/overviews/' + String(f.db).slice(-2) + '.json') : {};
+  }
+  function synopsisText(info) {
+    return tr(info.zh || info.en, info.en)?.trim();
+  }
   function credit() {
     return '<a class="credit" href="https://www.themoviedb.org/" target="_blank" rel="noopener">' +
       esc(t('credit')) + '</a>';
   }
-  function rankLine({ y, n, tie, e }) {
+  function rankText({ y, n, tie, e }) {
     const decade = /s$/.test(y);
     const year = decade ? tr(String(y).slice(0, -1) + ' 年代', y) : y;
     const list = e ? e + ' · ' + year : year + (decade ? tr('十佳', ' Top 10') : tr(' 年度十佳', ' Annual Top 10'));
     const place = n === 'sp' ? tr('特别提及', 'Special mention') : tr('第 ' + n + ' 名', '#' + n);
-    return '<div>' + esc(list + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '')) + '</div>';
+    return list + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '');
+  }
+  function rankLine(entry) {
+    return '<div>' + esc(rankText(entry)) + '</div>';
   }
   function record(label, content, source = '') {
     return content ? `<section><small>${label}</small>${content}${source ? '<small>' + source + '</small>' : ''}</section>` : '';
@@ -544,8 +549,8 @@
       .slice(0, 6);
     const row = others.map(j => {
       const f = films[j];
-      return `<button class="movie" data-film="${j}"><span class="art">${poster(f)}</span>
-        <strong>${esc(movieName(f))}</strong><small>${[f.year, f.t && t('tagTop10')].filter(Boolean).join(' · ')}</small></button>`;
+      return `<article class="tile"><button class="movie" data-film="${j}"><span class="art">${poster(f)}</span>
+        <strong>${esc(movieName(f))}</strong><small>${[f.year, f.t && t('tagTop10')].filter(Boolean).join(' · ')}</small></button>${saveButton(j)}</article>`;
     }).join('');
     return `<div class="film-by">${avatar(d,true)}<div><button class="author" data-director="${i}">${esc(name)}</button>
       ${esc(alt)} ${badge(d)}<div>${stats}</div></div></div>` +
@@ -561,7 +566,7 @@
     const periods = f.p.map(x => esc(x.replaceAll('/', ' / ')));
     const tags = [f.t && t('tagTop10'), f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
       ...periods.map(x => x + tr(' 时期好评', ' era'))].filter(Boolean);
-    const synopsis = tr(info.zh || info.en, info.en)?.trim();
+    const synopsis = synopsisText(info);
     const cast = tr(info.cast, info.cast_en);
     const records = record(tr('年度十佳名次','Top 10 rankings'),
       f.r?.length ? '<div class="ranks">' + f.r.map(rankLine).join('') + '</div>' : '',
@@ -603,7 +608,7 @@
     $('#close').focus({ preventScroll: true });
     if (!f.ov && !f.c && !f.lg && !f.g) return;
     const [shard, names] = await Promise.all([
-      f.ov && f.db ? cachedFile('data/overviews/' + String(f.db).slice(-2) + '.json') : {},
+      overviewFile(f),
       f.c || f.lg || f.g ? cachedFile('data/names.json') : {}
     ]);
     if (dialog.open && initial.isConnected) {
@@ -617,9 +622,50 @@
       }
     }
   }
+  function resultDirector(i) {
+    const d = ix.data.directors[i], [name, alt] = L.dname(d);
+    return `<div class="result-director">${avatar(d, false)}
+      <div><span>${tr('导演', 'Director')}</span>
+      <button class="author" data-director="${i}">${esc(name)}</button>
+      ${alt ? '<span>' + esc(alt) + '</span>' : ''}${badge(d)}
+      <span>${esc(t('dirLine', d.n, L.country(d.country)))}</span></div></div>`;
+  }
   function filmCard(fi) {
+    const f = ix.data.films[fi], title = movieName(f);
+    const titles = [...new Set([f.orig, f.en, f.year].filter(x => x && x !== title))];
+    const annual = f.r?.find(entry => /^\d{4}$/.test(entry.y));
+    const tags = [annual ? rankText(annual) : f.t && t('tagTop10'),
+      f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
+      ...f.p.map(x => x.replaceAll('/', ' / ') + tr(' 时期好评', ' era'))].filter(Boolean);
+    const directors = f.d.map(resultDirector).join('') +
+      f.dn.map(displayName).filter(x => x && x !== '—')
+        .map(x => '<div>' + t('director') + esc(x) + '</div>').join('');
+    const douban = f.db ? 'https://movie.douban.com/subject/' + encodeURIComponent(f.db) + '/' : '';
+    return `<article class="card result-film">
+      <div class="result-poster"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span>${saveButton(fi)}</div>
+      <div class="result-heading"><h2>${esc(title)}</h2>
+        ${titles.length ? '<div class="original">' + esc(titles.join(' · ')) + '</div>' : ''}
+        ${tags.length ? '<div class="film-tags">' + tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : ''}
+      </div>
+      ${f.ov && f.db ? '<p class="preview-text" hidden></p>' : ''}
+      ${directors ? '<div class="result-credits">' + directors + '</div>' : ''}
+      <div class="result-actions">
+        <button data-film="${fi}">${tr('影片详情', 'Film details')} →</button>
+        ${douban ? `<a href="${douban}" target="_blank" rel="noopener">${tr('豆瓣', 'Douban')} ↗</a>` : ''}
+        ${saveButton(fi, true)}
+      </div>
+    </article>`;
+  }
+  async function previewSynopsis(box, fi) {
+    const target = box.querySelector('.preview-text');
+    if (!target) return;
     const f = ix.data.films[fi];
-    return `<div class="card withposter">${poster(f, true)}<div class="film-title">${filmLine(f)} ${saveButton(fi)} <button class="author" data-film="${fi}">${tr("影片详情", "Film details")} ↗</button></div>${f.d.map(dirLine).join('')}${f.dn.map((n) => `<div class="dir-line">${t('director')}${esc(displayName(n))}</div>`).join('')}<div class="src">${esc(t('inList', f.p.join(L.lang === 'en' ? ', ' : '、')))}</div></div>`;
+    const shard = await overviewFile(f);
+    const text = synopsisText(shard[f.db] || {});
+    if (target.isConnected && text) {
+      target.textContent = text;
+      target.hidden = false;
+    }
   }
   function wdCard(f) {
     const ds = f.directors
@@ -1084,22 +1130,24 @@
       else if (r.films.length > 1)
         html += '<div class="grid">' + r.films.slice(0, 60).map(filmRow).join('') + '</div>';
       if (r.fuzzy && html) html = `<div class="muted">${esc(t('fuzzy'))}</div>` + html;
-      if (html && !r.fuzzy) {
-        box.innerHTML = head + html;
-        continue;
-      }
+      const singleFilm = r.films.length === 1;
+      box.innerHTML = (singleFilm && !r.fuzzy && !r.directors.length ? '' : head) + html;
+      if (singleFilm) previewSynopsis(box, r.films[0]);
+      if (html && !r.fuzzy) continue;
+      const extra = document.createElement('div');
+      box.appendChild(extra);
       if (!$('#live').checked) {
-        box.innerHTML = head + (html || `<div class="muted">${esc(t('notFound'))}</div>`);
+        if (!html) extra.innerHTML = `<div class="muted">${esc(t('notFound'))}</div>`;
         continue;
       }
-      box.innerHTML = head + html + `<div class="muted">${esc(t('checking'))}</div>`;
+      extra.innerHTML = `<div class="muted">${esc(t('checking'))}</div>`;
       try {
         if (!wdCache.has(q.raw)) wdCache.set(q.raw, await M.lookupWikidata(ix, q));
         const wd = wdCache.get(q.raw);
-        box.innerHTML =
-          head + html + (wd.length ? wd.map(wdCard).join('') : `<div class="muted">${esc(t('wdNone'))}</div>`);
+        extra.innerHTML =
+          (wd.length ? wd.map(wdCard).join('') : `<div class="muted">${esc(t('wdNone'))}</div>`);
       } catch (e) {
-        box.innerHTML = head + html + `<div class="muted">${esc(t('wdFail', e.message))}</div>`;
+        extra.innerHTML = `<div class="muted">${esc(t('wdFail', e.message))}</div>`;
       }
     }
   }
