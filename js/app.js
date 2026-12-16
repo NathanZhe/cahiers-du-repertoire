@@ -380,6 +380,8 @@
     $('#q').placeholder = t('placeholder');
     $('#lang').textContent = t('toggle');
     $('#share').textContent = t('share');
+    $('#list-entries').innerHTML = listLink('top10', 'latest', tr('年度十佳 ↗','Top 10 ↗')) +
+      listLink('editors', 1, tr('编辑 ↗','Editors ↗'));
     $('#bf-text').placeholder = t(bState.mode === 'f' ? 'bfFText' : 'bfText');
     head();
     refreshIssue();
@@ -403,12 +405,16 @@
     applyStatic();
     if (lastRun && $('#tab-search').classList.contains('active')) run();
     if (ix && $('#tab-browse').classList.contains('active')) browse();
+    if (ix && $('#tab-lists').classList.contains('active')) renderLists();
     if (festCur) showFest(festCur.meta, festCur.el);
     else if (festIdx) renderFestList();
   };
 
   function setURL(o) {
     const u = new URLSearchParams(location.search);
+    if ('tab' in o || o.q) {
+      for (const k of ['top10', 'editor', 'editors', 'find']) u.delete(k);
+    }
     if ('q' in o && !o.batch) u.delete('batch');
     if (o.q || ('tab' in o && o.tab !== 'browse'))
       for (const k of ['bm', 'bg', 'bt', 'bc', 'bn', 'be', 'by', 'bs', 'bq', ...filmKeys, 'seed']) u.delete(k);
@@ -425,7 +431,7 @@
   function showTab(name) {
     stopJob();
     if (name === 'search') mode(false);
-    if (!['search', 'browse', 'watch', 'fest', 'about'].includes(name)) name = 'search';
+    if (!['search', 'browse', 'watch', 'fest', 'about', 'lists'].includes(name)) name = 'search';
     document.body.classList.toggle('cover', name === 'search');
     if (name === 'search') {
       activeFrame = 0;
@@ -437,8 +443,9 @@
     }
     if (name === 'watch' && ix) watch();
     window.scrollTo(0, 0);
-    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === name));
+    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === (name === 'lists' ? 'browse' : name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
+    if (name === 'lists' && ix) renderLists();
     if (name === 'fest' && ix) loadFestivals();
     if (name === 'browse' && ix) browse();
   }
@@ -533,7 +540,11 @@
     return list + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '');
   }
   function rankLine(entry) {
-    return '<div>' + esc(rankText(entry)) + '</div>';
+    const key = entry.e ? 'editor' : 'top10';
+    const value = entry.e || entry.y;
+    const label = entry.e || listName(entry.y);
+    const suffix = rankText(entry).slice(String(label).length);
+    return '<div>' + listLink(key, value, label) + esc(suffix) + '</div>';
   }
   function record(label, content, source = '') {
     return content ? `<section><small>${label}</small>${content}${source ? '<small>' + source + '</small>' : ''}</section>` : '';
@@ -1216,6 +1227,133 @@
     body.innerHTML = html;
   }
 
+  // List pages use ordinary links so Back restores the page or detail that led here.
+  function listURL(key, value) {
+    return '?' + key + '=' + encodeURIComponent(value) + '&lang=' + L.lang;
+  }
+  function listLink(key, value, label) {
+    return `<a href="${esc(listURL(key, value))}">${esc(label)}</a>`;
+  }
+  function listName(year) {
+    return /s$/.test(year) ? tr(String(year).slice(0, -1) + ' 年代十佳', year + ' Top 10')
+      : year + tr(' 年度十佳', ' Top 10');
+  }
+  function listNav(active) {
+    const items = [
+      ['bm', 'f', tr('好评电影', 'Films')],
+      ['bm', 'd', tr('好评导演', 'Directors')],
+      ['top10', 'latest', tr('年度十佳', 'Top 10')],
+      ['editors', 1, tr('编辑', 'Editors')]
+    ];
+    return items.map(([key, value, label]) => key === active
+      ? '<strong aria-current="page">' + label + '</strong>' : listLink(key, value, label)).join('');
+  }
+  let dbIndex, listRequest = 0;
+  const byRank = (a,b) => (a.n === 'sp' ? Infinity : a.n) - (b.n === 'sp' ? Infinity : b.n);
+  function listRow(item) {
+    const fi = dbIndex.get(String(item.db));
+    const f = ix.data.films[fi];
+    const rank = item.n === 'sp' ? '<small>' + tr('特别提及', 'Special mention') + '</small>'
+      : esc(item.n) + (item.tie ? '<small>' + tr('并列','tie') + '</small>' : '');
+    const number = '<div class="place">' + rank + '</div>';
+    if (!f) return `<li class="unlinked">${number}<div>${esc(item.t)}
+      ${item.d ? '<small>' + esc(item.d) + '</small>' : ''}</div></li>`;
+    const title = movieName(f);
+    const subtitle = [f.orig !== title && f.orig, f.year].filter(Boolean).join(' · ');
+    const directors = f.d.map(i => `<button class="author" data-director="${i}">${esc(L.dname(ix.data.directors[i])[0])}</button>`)
+      .concat(f.dn.map(displayName).filter(x => x && x !== '—').map(esc));
+    return `<li>${number}
+      <button class="list-art" data-film="${fi}" aria-label="${esc(title)}"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span></button>
+      <div><button class="list-title" data-film="${fi}">${esc(title)}</button>
+      ${subtitle ? '<div class="original">' + esc(subtitle) + '</div>' : ''}
+      ${directors.length ? '<div class="list-by">' + directors.join(' · ') + '</div>' : ''}</div></li>`;
+  }
+  function ranked(items) {
+    return '<ol class="ranked">' + [...items].sort(byRank).map(listRow).join('') + '</ol>';
+  }
+  function topPage(data, requested) {
+    const keys = Object.keys(data).filter(key => data[key].length);
+    const years = keys.filter(k => !k.endsWith('s')).sort((a,b) => b-a);
+    const decades = keys.filter(k => k.endsWith('s')).sort();
+    const all = years.concat(decades);
+    const year = all.includes(requested) ? requested : years[0];
+    if (year !== requested) setURL({ top10: year });
+    const group = year.endsWith('s') ? decades : [...years].reverse();
+    const i = group.indexOf(year);
+    const step = (delta, label) => group[i+delta] ? listLink('top10', group[i+delta], label)
+      : '<span aria-disabled="true">' + label + '</span>';
+    const decade = year.endsWith('s');
+    return `<div class="list-tools">${step(-1,decade ? tr('← 上一年代','← Earlier') : tr('← 上一年','← Previous'))}
+      <select id="list-year" aria-label="年份 / Year">${all.map(y => opt(y, listName(y), year)).join('')}</select>
+      ${step(1,decade ? tr('下一年代 →','Later →') : tr('下一年 →','Next →'))}</div>
+      <h1>${esc(listName(year))}</h1>${ranked(data[year])}`;
+  }
+  function editorDirectory(editors) {
+    const container = $('#editor-groups');
+    const query = M.norm($('#editor-search').value);
+    const groups = new Map();
+    for (const editor of editors) {
+      if (!M.norm(editor.e).includes(query)) continue;
+      const decade = Math.floor(editor.from / 10) * 10;
+      if (!groups.has(decade)) groups.set(decade, []);
+      groups.get(decade).push(editor);
+    }
+    container.innerHTML = [...groups].map(([year, entries]) =>
+      `<section><h2>${year}${tr(' 年代','s')}</h2><div class="editor-grid">${entries.map(({e,from,to,n}) =>
+        `<a href="${esc(listURL('editor',e))}"><strong>${esc(e)}</strong>
+          <small>${esc(from === to ? from : from + '–' + to)} · ${n}${tr(' 条', n === 1 ? ' pick' : ' picks')}</small></a>`
+      ).join('')}</div></section>`).join('') || '<p>' + tr('没有匹配的编辑','No editors found') + '</p>';
+  }
+  function editorPage(data, name) {
+    const items = data.picks[name];
+    const back = listLink('editors', 1, tr('← 全部编辑', '← All editors'));
+    if (!Array.isArray(items)) return back + '<p>' + tr('找不到这位编辑','Editor not found') + '</p>';
+    const years = new Map();
+    for (const item of items) {
+      const y = String(item.y);
+      if (!years.has(y)) years.set(y, []);
+      years.get(y).push(item);
+    }
+    const keys = [...years.keys()].sort((a,b) => Number(a.endsWith('s')) - Number(b.endsWith('s')) || parseInt(b) - parseInt(a));
+    return `<div class="editor-picks">${back}<h1>${esc(name)}</h1>${keys.map(y =>
+      `<section><h2>${esc(listName(y))}</h2>${ranked(years.get(y))}</section>`).join('')}</div>`;
+  }
+  async function renderLists() {
+    const request = ++listRequest;
+    const params = new URLSearchParams(location.search);
+    const year = params.get('top10'), editor = params.get('editor');
+    const root = $('#list-content');
+    $('#list-tabs').innerHTML = listNav(year ? 'top10' : 'editors');
+    root.textContent = t('loading');
+    if (!dbIndex) dbIndex = new Map(ix.data.films.flatMap((f,i) => f.db ? [[String(f.db),i]] : []));
+    const data = await cachedFile(year ? 'data/top10.json' : 'data/editors.json');
+    if (request !== listRequest || !$('#tab-lists').classList.contains('active')) return;
+    if (!Object.keys(data).length) {
+      root.textContent = tr('榜单加载失败，请刷新重试。', 'Could not load lists. Please reload.');
+      return;
+    }
+    if (year) {
+      root.innerHTML = topPage(data, year);
+      $('#list-year').onchange = e => {
+        const next = e.target.value;
+        e.target.value = new URLSearchParams(location.search).get('top10');
+        location.assign(listURL('top10',next));
+      };
+    } else if (editor) root.innerHTML = editorPage(data,editor);
+    else {
+      const label = tr('搜索编辑姓名','Search editors');
+      root.innerHTML = `<h1>${tr('编辑个人十佳','Editors’ Top 10 lists')}</h1>
+        <input type="search" id="editor-search" placeholder="${label}" aria-label="${label}">
+        <div id="editor-groups"></div>`;
+      $('#editor-search').value = params.get('find') || '';
+      $('#editor-search').oninput = e => {
+        setURL({ find: e.target.value });
+        editorDirectory(data.editors);
+      };
+      editorDirectory(data.editors);
+    }
+  }
+
   // ---------- browse ----------
   const bState = { ready: false, shown: 60, mode: 'f' };
   const filmKeys = ['genre', 'production', 'language', 'runtime', 'period'];
@@ -1233,7 +1371,7 @@
   }
   function filmControls(fm) {
     const labels = {
-      genre: tr('全部类型', 'All genres'), production: tr('制片国家/地区', 'Production country'),
+      genre: tr('全部类型', 'All genres'), production: tr('制片国家/地区', 'Film country'),
       language: tr('全部语言', 'All languages'), period: tr('好评时期', 'Editorial era')
     };
     for (const key of filmKeys) $('#bf-' + key).hidden = !fm;
@@ -1727,7 +1865,8 @@
           $(id).value = u.get(k);
           if (k === 'bc') browseControls();
         }
-      if (h && (!u.get('tab') || u.get('tab') === 'search')) {
+      if (u.get('top10') || u.get('editor') || u.get('editors')) showTab('lists');
+      else if (h && (!u.get('tab') || u.get('tab') === 'search')) {
         if (u.get('batch') === '1') {
           bt.value = h;
           mode(true);
