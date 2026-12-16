@@ -192,6 +192,30 @@
     detailBody.querySelectorAll('.director-sheet .film-wall:not(.strip)').forEach(strip);
   }).observe(detailBody, { childList: true, subtree: true });
 
+  /* Cover still swap (随机 / 回到今日): app.js empties #gallery, then inserts the new still
+     once it has loaded. Keep the old still underneath until the new one has faded in,
+     so the cover cross-fades instead of flashing to black. */
+  const gallery = document.getElementById('gallery');
+  if (gallery && feature) {
+    const under = document.createElement('div');
+    under.className = 'still-under';
+    under.setAttribute('aria-hidden', 'true');
+    gallery.before(under);
+    let clearTimer = 0;
+    new MutationObserver((records) => {
+      for (const r of records) for (const n of r.removedNodes) {
+        if (n.nodeType !== 1) continue;
+        clearTimeout(clearTimer);
+        under.replaceChildren(n);            // the outgoing still stays visible behind
+        n.style.animation = 'none';
+      }
+      if (gallery.firstElementChild && under.firstElementChild) {
+        gallery.firstElementChild.classList.add('swap-in');
+        clearTimer = setTimeout(() => under.replaceChildren(), 1000);
+      }
+    }).observe(gallery, { childList: true });
+  }
+
   /* Watch for whatever app.js renders next. */
   new MutationObserver((records) => {
     for (const r of records) for (const n of r.addedNodes) prime(n);

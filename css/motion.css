@@ -63,6 +63,11 @@ html.motion body.cover #feature::before {
 .motion #seq { animation-delay: .4s; }
 @keyframes cap-in { from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
 
+.motion .still-under { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.motion .still-under > img, .motion .still-under > .frame { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.02; }
+.motion #gallery > .swap-in { animation: swap-in .9s ease both, push-in 38s .9s ease-in-out infinite alternate both !important; }
+@keyframes swap-in { from { opacity: 0; scale: 1.02; } to { opacity: 1; scale: 1.02; } }
+
 /* ---------- Watchlist ---------- */
 .fly-dot { position: fixed; z-index: 9999; width: 14px; height: 14px; border-radius: 50%; background: var(--y, #f7c928); box-shadow: 0 0 0 3px #f7c92855; pointer-events: none; }
 .motion #saved-count.bump { animation: bump .5s cubic-bezier(.3,1.6,.5,1); display: inline-block; }
