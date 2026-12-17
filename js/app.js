@@ -21,13 +21,50 @@
   function displayName(name) {
     return L.lang === 'en' && /\p{Script=Han}/u.test(name) ? '—' : name;
   }
-  let saved = new Set(),
-    memory = false;
-  try {
-    saved = new Set(JSON.parse(localStorage.getItem('cdr-watch-v1') || '[]'));
-  } catch {
-    memory = true;
+  const watchKey = 'cdr-watch-v1';
+  let saved = new Set(), memory = false;
+  function readWatchlist() {
+    if (memory) return;
+    try {
+      saved = new Set(JSON.parse(localStorage.getItem(watchKey) || '[]'));
+    } catch {
+      memory = true;
+    }
   }
+  function syncWatchlist() {
+    readWatchlist();
+    paintWatchlist();
+  }
+  function paintWatchlist() {
+    if (!ix) return;
+    refreshPins();
+    watch();
+    updateSave();
+  }
+  function changeWatchlist(edit) {
+    // Serialize across tabs and merge each action into the latest saved list.
+    const write = () => {
+      readWatchlist();
+      edit(saved);
+      if (!memory) {
+        try {
+          localStorage.setItem(watchKey, JSON.stringify([...saved]));
+        } catch {
+          memory = true;
+        }
+      }
+      paintWatchlist();
+    };
+    if (navigator.locks && !memory) navigator.locks.request(watchKey, write);
+    else write();
+  }
+  readWatchlist();
+  window.addEventListener('storage', e => {
+    if (e.key === watchKey || e.key === null) syncWatchlist();
+  });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) syncWatchlist();
+  });
   function keyFor(f) {
     return f.db ? 'db:' + f.db : f.lb ? 'lb:' + f.lb : f.link || f.orig + '|' + f.year;
   }
@@ -328,16 +365,8 @@
     const d = b.dataset;
     if ('save' in d) {
       const key = keyFor(ix.data.films[+d.save]);
-      if (saved.has(key)) saved.delete(key);
-      else saved.add(key);
-      try {
-        localStorage.setItem('cdr-watch-v1', JSON.stringify([...saved]));
-      } catch {
-        memory = true;
-      }
-      refreshPins();
-      watch();
-      updateSave();
+      const remove = b.getAttribute('aria-pressed') === 'true';
+      changeWatchlist(list => remove ? list.delete(key) : list.add(key));
       return;
     }
     if ('peopleToggle' in d) { togglePeople(b); return; }
@@ -376,9 +405,17 @@
     document.title = [page, t('title')].filter(Boolean).join(' · ');
   }
   dialog.addEventListener('close', updateTitle);
+  // A few films have no Douban ID. Use their existing Allociné link for
+  // a stable share key, independent of the array order or display language.
+  function filmKey(f) {
+    if (f.db) return String(f.db);
+    const id = f.link?.match(/allocine\.fr\/film\/fichefilm_gen_cfilm=(\d+)\.html/)?.[1];
+    return id ? 'ac-' + id : null;
+  }
+  const sourceName = f => f.link?.includes('allocine.fr/') ? 'Allociné' : tr('豆瓣', 'Douban');
   function openRecord(kind, index, fromHistory = false) {
     const film = kind === 'film';
-    const key = film ? ix.data.films[index].db : ix.data.directors[index].name;
+    const key = film ? filmKey(ix.data.films[index]) : ix.data.directors[index].name;
     if (key && !fromHistory) {
       const url = new URL(location.href);
       url.searchParams.delete('film');
@@ -397,7 +434,7 @@
   function readRecord() {
     const u = new URLSearchParams(location.search);
     if (u.get('film')) {
-      const i = ix.data.films.findIndex(f => String(f.db || '') === u.get('film'));
+      const i = ix.data.films.findIndex(f => filmKey(f) === u.get('film'));
       if (i >= 0) return ['film', i];
     }
     if (u.get('director')) {
@@ -456,7 +493,8 @@
   function directorTile(fi) {
     const f = ix.data.films[fi], title = movieName(f);
     const ranks = (f.r || []).map(({y, n, tie}) => {
-      const year = /s$/.test(y) ? tr(String(y).slice(0,-1) + ' 年代', y) : y;
+      const year = /s$/.test(y) ? tr(String(y).slice(0,-1) + ' 年代', y)
+        : n > 10 ? y + tr(' 扩展', ' Ext.') : y;
       return '<span>' + esc(year + ' · ' + (tie ? tr('并列', 'Joint ') : '') + '#' + n) + '</span>';
     });
     if (!ranks.length && f.t) ranks.push('<span>' + t('tagTop10') + '</span>');
@@ -735,20 +773,18 @@
     return '<a class="credit" href="https://www.themoviedb.org/" target="_blank" rel="noopener">' +
       esc(t('credit')) + '</a>';
   }
-  function rankText({ y, n, tie, e }) {
+  const annualRank = entry => /^\d{4}$/.test(entry.y) && entry.n >= 1 && entry.n <= 10;
+  const annualCount = film => film.r?.reduce((n, entry) => n + Number(annualRank(entry)), 0) || 0;
+  function rankParts({ y, n, tie, e }) {
     const decade = /s$/.test(y);
     const year = decade ? tr(String(y).slice(0, -1) + ' 年代', y) : y;
-    const ext = !e && !decade && n > 10;   // 1951–1968 扩展十佳（第 11 名起）
-    const list = e ? e + ' · ' + year : year + (decade ? tr('十佳', ' Top 10') : ext ? tr(' 扩展十佳', ' Extended Top 10') : tr(' 年度十佳', ' Annual Top 10'));
+    const label = e || (!decade && n > 10 ? y + tr(' 扩展十佳', ' Extended Top 10') : listName(y));
     const place = n === 'sp' ? tr('特别提及', 'Special mention') : tr('第 ' + n + ' 名', '#' + n);
-    return list + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '');
+    return [label, (e ? ' · ' + year : '') + ' ' + place + (tie ? tr('（并列）', ' (tie)') : '')];
   }
   function rankLine(entry) {
-    const key = entry.e ? 'editor' : 'top10';
-    const value = entry.e || entry.y;
-    const label = entry.e || (!/s$/.test(entry.y) && entry.n > 10 ? entry.y + tr(' 扩展十佳', ' Extended Top 10') : listName(entry.y));
-    const suffix = rankText(entry).slice(String(label).length);
-    return '<div>' + listLink(key, value, label) + esc(suffix) + '</div>';
+    const [label, suffix] = rankParts(entry);
+    return '<div>' + listLink(entry.e ? 'editor' : 'top10', entry.e || entry.y, label) + esc(suffix) + '</div>';
   }
   function record(label, content, source = '') {
     return content ? `<section><small>${label}</small>${content}${source ? '<small>' + source + '</small>' : ''}</section>` : '';
@@ -808,7 +844,7 @@
       ...f.p.map(x => esc(x.replaceAll('/', ' / ')) + eraTag(x))].filter(Boolean);
     const synopsis = synopsisText(info);
     const cast = tr(info.cast, info.cast_en);
-    const records = record(tr(f.r?.some(r => r.n > 10 && !/s$/.test(r.y)) ? '榜单名次' : '年度十佳名次','Top 10 rankings'),
+    const records = record(tr(f.r?.some(r => !annualRank(r)) ? '榜单名次' : '年度十佳名次','Top 10 rankings'),
       f.r?.length ? '<div class="ranks">' + f.r.map(rankLine).join('') + '</div>' : '',
       tr('来自手册历年十佳','Cahiers Top 10 lists')) +
       record(tr('中好评时期','Editorial era'), f.p.map(periodRecord).join(''), tr('以当时的主编命名','')) +
@@ -817,7 +853,7 @@
     const directors = f.d.map(i => filmDirector(i, fi)).join('') +
       f.dn.map(displayName).filter(x => x && x !== '—').map(x => '<p>' + esc(x) + '</p>').join('');
     const links = [
-      [tr('豆瓣','Douban'), 'link' in f ? f.link : (f.db && 'https://movie.douban.com/subject/' + f.db + '/')],   // link 为 null：豆瓣不收录
+      [sourceName(f), f.link],
       ['Letterboxd', f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : f.imdb ? 'https://letterboxd.com/imdb/' + f.imdb + '/' : f.tm ? 'https://letterboxd.com/tmdb/' + f.tm + '/' : null],
       ['IMDb', f.imdb && 'https://www.imdb.com/title/' + f.imdb + '/']
     ].filter(([,url]) => url && /^https?:/.test(url))
@@ -876,13 +912,12 @@
   function filmCard(fi) {
     const f = ix.data.films[fi], title = movieName(f);
     const titles = [...new Set([f.orig, f.en, f.year].filter(x => x && x !== title))];
-    const annual = f.r?.find(entry => /^\d{4}$/.test(entry.y) && entry.n <= 10) || f.r?.find(entry => /^\d{4}$/.test(entry.y));
-    const tags = [f.x && t('onlyPick'), annual ? rankText(annual) : f.t && t('tagTop10'),
+    const annual = f.r?.find(annualRank) || f.r?.find(entry => /^\d{4}$/.test(entry.y));
+    const tags = [f.x && t('onlyPick'), annual ? rankParts(annual).join('') : f.t && t('tagTop10'),
       f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
       ...f.p.map(x => x.replaceAll('/', ' / ') + eraTag(x))].filter(Boolean);
     const directors = shortCredits(directorCredits(f), '', x =>
       typeof x === 'number' ? resultDirector(x) : '<div>' + t('director') + esc(x) + '</div>');
-    const douban = 'link' in f ? f.link || '' : f.db ? 'https://movie.douban.com/subject/' + encodeURIComponent(f.db) + '/' : '';
     return `<article class="card result-film">
       <div class="result-poster"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span>${saveButton(fi)}</div>
       <div class="result-heading"><h2>${esc(title)}</h2>
@@ -893,7 +928,7 @@
       ${directors ? '<div class="result-credits">' + directors + '</div>' : ''}
       <div class="result-actions">
         <button data-film="${fi}">${tr('影片详情', 'Film details')} →</button>
-        ${douban ? `<a href="${douban}" target="_blank" rel="noopener">${tr('豆瓣', 'Douban')} ↗</a>` : ''}
+        ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${sourceName(f)} ↗</a>` : ''}
         ${saveButton(fi, true)}
       </div>
     </article>`;
@@ -1095,7 +1130,7 @@
     const { films, dirs, pending, links, unknown, repeat, n } = batch;
     const labels = [
       tr('匹配影片', 'Matched films'),
-      tr('好评导演', 'Directors'),
+      t('bmDir'),
       tr('待确认', 'Review'),
       tr('未匹配', 'Unmatched'),
     ];
@@ -1314,15 +1349,8 @@
       return;
     }
     if (b.id === 'saveBatch') {
-      batch.films.forEach((i) => saved.add(keyFor(ix.data.films[i])));
-      try {
-        localStorage.setItem('cdr-watch-v1', JSON.stringify([...saved]));
-      } catch {
-        memory = true;
-      }
-      refreshPins();
-      watch();
-      updateSave();
+      const keys = [...batch.films].map(i => keyFor(ix.data.films[i]));
+      changeWatchlist(list => keys.forEach(key => list.add(key)));
     }
     if (b.dataset.part) {
       const el = $('#part' + b.dataset.part);
@@ -1504,8 +1532,10 @@
     root.querySelectorAll('.fest-people-wrap.folded').forEach(setFold);
   }
 
-  function filmFilter(key, value, label) {
-    return `<a href="?bm=f&amp;${key}=${encodeURIComponent(value)}&amp;lang=${L.lang}">${esc(label)}</a>`;
+  function filmFilter(key, value, label, period) {
+    const params = new URLSearchParams({bm:'f', [key]:value, lang:L.lang});
+    if (period) params.set('period', period);
+    return `<a href="?${esc(params.toString())}">${esc(label)}</a>`;
   }
   function statBars(title, pairs, label = esc) {
     const max = Math.max(1, ...pairs.map(([,n]) => n));
@@ -1539,7 +1569,7 @@
     ];
     const category = (list, group, filter, title, limit = 8) =>
       statBars(title, list[group].slice(0,limit), code =>
-        filmFilter(filter, code, filmNames[group]?.[code]?.[tr(0,1)] || code));
+        filmFilter(filter, code, filmNames[group]?.[code]?.[tr(0,1)] || code, list.key));
     const countries = (list, limit) => category(list,'countries','production',tr('主要制片国家 / 地区','Primary production countries'),limit);
     root.innerHTML = `<div class="archive-title"><h1>${t('tabStats')}</h1><span>${tr('影片年份','Film years')} · ${a.from}–${a.to}</span></div>
       <div class="stat-facts">${facts.map(([n,label])=>`<div><strong>${number(n)}</strong>${label}</div>`).join('')}</div>
@@ -1635,8 +1665,10 @@
       ${subtitle ? '<div class="original">' + esc(subtitle) + '</div>' : ''}
       ${directors.length ? '<div class="list-by">' + directors + '</div>' : ''}</div></li>`;
   }
-  function ranked(items) {
-    const sorted = [...items].sort(byRank), top = sorted.filter(x => !(x.n > 10)), ext = sorted.filter(x => x.n > 10);
+  function ranked(items, officialYear = false) {
+    const sorted = [...items].sort(byRank);
+    const top = officialYear ? sorted.filter(x => x.n <= 10) : sorted;
+    const ext = officialYear ? sorted.filter(x => x.n > 10) : [];
     return '<ol class="ranked">' + top.map(listRow).join('') + '</ol>' + (ext.length ?
       '<h2>' + tr('扩展十佳', 'Extended Top 10') + '</h2><p class="muted">' +
       tr('《电影手册》当年榜单中排在十佳之后的影片。', 'Films ranked after the Top 10 in that year\'s Cahiers list.') + '</p>' +
@@ -1660,7 +1692,7 @@
     return `<div class="list-tools">${step(-1,decade ? tr('← 上一年代','← Earlier') : tr('← 上一年','← Previous'))}
       <select id="list-year" aria-label="年份 / Year">${all.map(y => opt(y, /s$/.test(y) ? tr(y.slice(0,-1) + ' 年代', y) : y, year)).join('')}</select>
       ${step(1,decade ? tr('下一年代 →','Later →') : tr('下一年 →','Next →'))}</div>
-      <h1>${esc(listName(year))}</h1>${ranked(data[year])}`;
+      <h1>${esc(listName(year))}</h1>${ranked(data[year], !decade)}`;
   }
   function editorDirectory(editors) {
     const container = $('#editor-groups');
@@ -1877,7 +1909,7 @@
       .map(([v, k]) =>
         opt(
           v,
-          k === 'curated' ? tr('精选在前', 'Featured first') : t(k),
+          k === 'curated' ? tr('手册推荐优先', 'Cahiers picks first') : t(k),
           sorts.some((x) => x[0] === cs) ? cs : def
         )
       )
@@ -2010,12 +2042,11 @@
     });
     const tt = movieName;
     if (sort === 'pick') {
-      // No pinned covers any more (Nathan 12-16): top-10 → Allociné 5★ → 4★ → rest, each newest first.
-      const score = (f) => (!f.img ? 100 : 0) + (f.t ? 0 : f.s5 ? 1 : 2);
+      const score = f => f.t ? 0 : f.s5 ? 1 : f.s4 ? 2 : 3;
       list.sort((a, b) => score(F[a]) - score(F[b]) || (F[b].year || 0) - (F[a].year || 0));
     } else if (sort === 'random') shuffle(list);
     else if (sort === 'ranks')
-      list.sort((a,b) => (F[b].r?.length || 0) - (F[a].r?.length || 0) || F[b].year - F[a].year);
+      list.sort((a,b) => annualCount(F[b]) - annualCount(F[a]) || F[b].year - F[a].year);
     else if (sort === 'title')
       list.sort((a, b) => tt(F[a]).localeCompare(tt(F[b]), L.lang === 'en' ? 'en' : 'zh-Hans-CN'));
     else

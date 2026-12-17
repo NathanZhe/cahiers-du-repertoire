@@ -3329,13 +3329,15 @@ body.cover #tab-search .row #batchToggle {
   width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center;
   background: #fffdf3; color: #171710; box-shadow: 0 1px 5px #19160035; transition: transform .2s, background .2s;
 }
+#copy-detail[hidden] { display: none; }
 #copy-detail:hover { transform: scale(1.09); }
 #copy-detail.done { background: var(--y); }
 .film-sheet .crumb { margin-right: 52px; }
 @media (max-width: 700px) {
   .film-sheet .crumb { margin-right: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .film-view #close { width: 34px; height: 34px; line-height: 34px; font-size: 22px; }
-  .title-line { align-items: flex-start; }
+  .title-line { align-items: flex-start; flex-wrap: wrap; }
+  .title-line h2 { max-width: 100%; text-wrap: balance; }
   .sheet-actions { margin-top: 4px; gap: 8px; }
 }
 
