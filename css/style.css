@@ -3648,12 +3648,17 @@ body.cover #tab-search .row #batchToggle {
 .fest-star { color:var(--accent); }
 .career,.inclusion { margin:0 0 18px; color:var(--muted); font-size:14px; }
 .career summary,.inclusion summary { width:fit-content; cursor:pointer; padding:6px 0; }
+.career-key { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; margin:12px 0; }
+.career-key span { display:inline-flex; align-items:center; gap:6px; color:var(--fg); font-size:13px; }
+.career-key span::before { content:""; width:16px; height:10px; border-radius:2px; background:var(--muted); }
+.career-key span:first-child::before { background:var(--y); }
+.career-key small { font-size:12px; }
 .career button {
   display:grid; grid-template-columns:54px minmax(0,1fr) auto; gap:12px; align-items:center;
   padding:9px 4px; width:100%; text-align:left; color:inherit; font-variant-numeric:tabular-nums;
 }
 .career button:is(:hover,[aria-pressed=true]) { background:var(--card); color:var(--fg); text-decoration:underline; }
-.career button small { font-size:13px; }
+.career button small { font-size:13px; width:10.5em; text-align:right; }
 .career i,.career b { height:12px; display:block; background:var(--muted); border-radius:2px; }
 .career b { background:var(--y); }
 .inclusion ul { padding-left:20px; line-height:2; }

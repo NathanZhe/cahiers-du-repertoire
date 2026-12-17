@@ -950,13 +950,19 @@
     const peak = Math.max(1,...[...decades.values()].map(group=>group.length));
     const timeline = ids.length >= 5 && decades.size > 1 ? `<details class="career" ${String(category).startsWith('era-')?'open':''}>
       <summary>${tr('手册收录轨迹','Selections by decade')}</summary>
-      <p>${tr('按影片出品年份统计，黄色表示年度十佳。再次点击年代可恢复全部。','By release year. Yellow marks annual Top 10 films. Select the decade again to reset.')}</p>
+      <p>${tr('按影片出品年份统计。每条色带的总长度表示该年代收录的中好评影片数，不代表导演的全部作品。',
+        'Each bar counts films in this index’s main selection by release decade. It excludes the rest of the director’s filmography.')}</p>
+      <div class="career-key">
+        <span>${tr('年度十佳','Annual Top 10')}</span>
+        <span>${tr('其余中好评影片','Other selected films')}</span>
+        <small>${tr('再次点击已选年代，恢复全部年代。','Select the same decade again to show all decades.')}</small>
+      </div>
       ${[...decades].reverse().map(([y,group])=>{
         const n = group.filter(j=>films[j].r?.some(annualRank)).length;
         const label = group.map(j=>movieName(films[j])).join(' · ');
         return `<button data-category="era-${y}" title="${esc(label)}">${y}s
           <span><i style="width:${group.length/peak*100}%"><b style="width:${n/group.length*100}%"></b></i></span>
-          <small>${group.length} · ${t('tagTop10')} ${n}</small></button>`;
+          <small>${tr('共 '+group.length+' 部 · 十佳 '+n+' 部',group.length+' total · '+n+' in Top 10')}</small></button>`;
       }).join('')}</details>` : '';
     const wall = key => (key.startsWith('era-') ? decades.get(+key.slice(4)) || [] :
       ids.filter(j => key === 'all' || films[j][key])).map(directorTile).join('');
