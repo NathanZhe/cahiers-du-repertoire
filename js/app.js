@@ -313,6 +313,7 @@
   }
   function collectFrom(b) {
     const scope=b.dataset.collect;
+    if(scope==='winners') return collect(firstIds());
     if (/^\d+$/.test(scope)) return collect([+scope],true);
     if (scope==='matches') return collect(matches);
     if (scope==='festival') {
@@ -1290,10 +1291,14 @@
         <div id="selected-wall" class="film-wall">${wall(category)}</div></section>` : ''}
       ${picks.length ? `<section><h3>${tr('编辑个人十佳里的其他作品','Other films in editors’ Top 10 lists')}</h3>
         <div class="film-wall">${picks.map(directorTile).join('')}</div></section>` : ''}
+      <div class="topic-links">${topicLink('pair',tr('与另一位导演对比','Compare directors'),{left:d.name})}</div>
+      <details class="profile20" id="network20"><summary>${tr('编辑与导演','Editors and director')}</summary><div>${t('loading')}</div></details>
+      ${shareTools(name,tr('中好评影片 '+d.n+' 部 · 年度十佳 '+d.top10+' 次',d.n+' films · Annual Top 10 ×'+d.top10),d.q||d.name)}
       <div class="film-links">${credit()}</div>
     </article>`);
     dialog.classList.add('film-view');
     dialog.setAttribute('aria-labelledby', 'director-name');
+    $('#network20').ontoggle=e=>directorNetwork(e.currentTarget,i);
     const sheet = $('.director-sheet');
     const mark = key => sheet.querySelectorAll('[data-category]').forEach(el =>
       el.setAttribute('aria-pressed', String(el.dataset.category === key)));
@@ -1387,6 +1392,7 @@
   };
   function applyStatic() {
     themeButton();
+    $('meta[name=description]').content=tr('检索《电影手册》中好评影片、导演、历年十佳、编辑个人榜单和电影节片目。','Explore films and directors championed by Cahiers du cinéma, annual Top 10 lists, individual critics’ picks and festival programmes.');
     document.documentElement.lang = L.lang === 'en' ? 'en' : 'zh-CN';
     updateTitle();
     document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
@@ -1428,7 +1434,7 @@
     if (current.record) return;
     const u = new URLSearchParams(location.search);
     if ('tab' in o || o.q) {
-      for (const k of ['top10', 'editor', 'editors', 'find', 'festival', 'fq', 'section', 'scope', 'eq', 'compare', 'votes', 'year']) u.delete(k);
+      for (const k of ['top10', 'editor', 'editors', 'find', 'festival', 'fq', 'section', 'scope', 'eq', 'compare', 'votes', 'year', 'topic', 'key', 'left', 'right', 'dec', 'layout', 'historyFilter']) u.delete(k);
     }
     if ('q' in o && !o.batch) u.delete('batch');
     if (o.q || ('tab' in o && o.tab !== 'browse'))
@@ -1697,6 +1703,7 @@
         ${inclusion(f,info)}${records ? '<div class="records">'+records+'</div>':''}</section>` : ''}
       ${directors ? `<section><h3>${tr('导演','Directed by')}</h3>${directors}</section>` : ''}
       ${annual.map(({y})=>sameYear(fi,y)).join('')}
+      ${shareTools(title,[f.year,shortCredits(directorCredits(f),undefined,creditName),annualOf(f).slice(0,1).map(r=>rankParts(r).join('')).join('')].filter(Boolean).join(' · '),filmKey(f)||f.imdb||title)}
       <div class="film-links">${links}${credit()}</div>
     </article>`;
   }
@@ -2332,8 +2339,8 @@
       }
     };
   }
-  function missingPanel() {
-    return `<div class="missing"><h2>${t('emptySearch')}</h2><p>${t('emptyHelp')}</p>
+  function missingPanel(q) {
+    return `<div class="missing"><h2>${t('emptySearch')}</h2><p>${t('emptyHelp')}</p>${nearby20(q)}
       <div class="routes"><button class="ghost" data-lookup>${tr('联网查询 Wikidata','Search Wikidata')} ↗</button>
       ${listLink('bm','f',t('bmFilm')+' →')}${listLink('top10','latest',tr('历年十佳 →','Annual Top 10 →'))}</div>
       <div class="wd-results" role="status"></div></div>`;
@@ -2410,12 +2417,16 @@
       if (r.fuzzy && html) html = `<div class="muted">${esc(t('fuzzy'))}</div>` + html;
       const singleFilm = r.films.length === 1;
       box.innerHTML = (singleFilm && !r.fuzzy && !r.directors.length ? '' : head) + notice + html;
+      if (html) {
+        box.insertAdjacentHTML('afterbegin',matched20(q,r));
+        highlight20(box,q.text);
+      }
       if (singleFilm) previewSynopsis(box, r.films[0]);
       if (html && !r.fuzzy) continue;
       const extra = document.createElement('div');
       box.appendChild(extra);
       if (!html) {
-        extra.innerHTML = missingPanel();
+        extra.innerHTML = missingPanel(q);
         const button = extra.querySelector('[data-lookup]');
         button.onclick = async () => {
           button.disabled = true;
@@ -2465,7 +2476,7 @@
     const fi = f.k ? keyIndex.get(f.k) : null;
     return `<article class="programme-card"><span class="programme-art"><i aria-hidden="true">${esc(title)}</i>${image}</span>
       <div><h4>${fi != null ? `<button class="fest-film" data-film="${fi}">${esc(title)}</button>` : esc(title)}</h4>${original !== title ? '<em>'+esc(original)+'</em>' : ''}
-      <p>${directors}</p></div></article>`;
+      <p>${directors}</p>${ids.map(i=>festivalHistory(i,ids.length>1)).join('')}</div></article>`;
   }
   function programmeSection(name, films, highlight) {
     const content = highlight ? `<div class="programme-grid">${films.map(programmeCard).join('')}</div>` :
@@ -2528,7 +2539,8 @@
     const tools = $('#festival-tools'), results = $('#programme'), fold = $('#fold-fest');
     const sections = [...new Set(fest.films.map(f=>f.section||t('festDefault')))];
     tools.innerHTML = searchBox(tr('搜索本届影片或导演…','Search this programme…'),params.get('fq')||'') +
-      field('section',tr('全部单元','All sections'),sections.map(k=>[k,k]),params.get('section'));
+      field('section',tr('全部单元','All sections'),sections.map(k=>[k,k]),params.get('section'))+
+      field('historyFilter',tr('导演入选记录','Director history'),[['core',tr('手册核心','Core directors')],['annual',t('tagTop10')],['winner',tr('年度第一名','Annual winners')],['recent',tr('近十年入选','Selected in the last decade')]],params.get('historyFilter'));
     const query = tools.querySelector('input'), section = tools.querySelector('select');
     let scope = ['listed','stars','others'].includes(params.get('scope')) ? params.get('scope') : '';
     const captions = [tr('全部','All'),tr('手册导演作品','Indexed directors'),tr('★ 收藏导演作品','★ Favorite directors'),tr('其他入选影片','Other selections')];
@@ -2543,7 +2555,9 @@
     results.addEventListener('toggle',foldLabel,true);
     function render() {
       const q = M.norm(query.value);
+      const historyFilter=tools.querySelector('[name=historyFilter]').value;
       const filtered = fest.films.filter(f=>
+        (!historyFilter || f.d?.some(i=>festivalTest(i,historyFilter))) &&
         (!section.value || (f.section||t('festDefault'))===section.value) &&
         (!q || [f.zh,f.title,f.orig,f.director,...(f.d||[]).flatMap(i=>{
           const d=ix.data.directors[i];
@@ -2562,7 +2576,7 @@
       bulk.disabled=!festivalPool.length;
       fold.hidden = !results.querySelector('details');
       foldLabel();
-      setURL({fq:query.value,section:section.value,scope});
+      setURL({fq:query.value,section:section.value,scope,historyFilter});
     }
     tools.oninput = render;
     $('#fest-scope').onclick = e=>{
@@ -2577,6 +2591,318 @@
     if (period) params.set('period', period);
     return `<a href="?${esc(params.toString())}">${esc(label)}</a>`;
   }
+  // Archive features. All film and director references resolve against the live index.
+  const topicURL=(topic,params={})=>'?'+new URLSearchParams({tab:'stats',topic,lang:L.lang,...params});
+  const topicLink=(key,label,params)=>`<a href="${esc(topicURL(key,params))}">${esc(label)} ↗</a>`;
+  const topicNames=()=>({first:tr('历年第一名','Annual winners'),era:tr('主编时期','Editorial eras'),
+    country:tr('国家与地区','Production countries'),pair:tr('导演对比','Compare directors')});
+  const topicNav=()=>`<nav class="topics">${Object.entries(topicNames()).map(([k,v])=>topicLink(k,v)).join('')}</nav>`;
+  const filmAt=i=>ix.data.films[i];
+  const works=i=>(ix.filmsOf[i]||[]).map(filmAt).filter(selected);
+  const annualOf=f=>(f.r||[]).filter(annualRank);
+  const labelFor=(group,k)=>filmNames[group]?.[k]?.[tr(0,1)]||k;
+  const countBy=keys=>{
+    const m=new Map();
+    for(const k of keys) m.set(k,(m.get(k)||0)+1);
+    return [...m].sort((a,b)=>b[1]-a[1]);
+  };
+  const charts=(...parts)=>'<div class="topic-charts">'+parts.join('')+'</div>';
+  const facts20=rows=>`<div class="topic-facts">${rows.map(([k,v])=>`<div><strong>${esc(v)}</strong>${esc(k)}</div>`).join('')}</div>`;
+  const filmButton=i=>`<button class="author" data-film="${i}">${esc(movieName(filmAt(i)))}</button>`;
+  function nominations(films) {
+    return films.flatMap(f=>annualOf(f).map(r=>({...r,i:dbIndex.get(String(f.db))}))).sort((a,b)=>b.y-a.y);
+  }
+  function winners(entries,showRank=false) {
+    return `<div class="grid winners">${entries.map(r=>`<div><span>${listLink('top10',r.y,r.y+(showRank?' · #'+r.n:'')+(r.tie?tr(' · 并列',' · Tie'):''))}</span>${filmRow(r.i)}<small class="muted">${esc((filmAt(r.i).c||[]).map(k=>labelFor('countries',k)).join(' / '))}</small></div>`).join('')}</div>`;
+  }
+  function firstPage(u) {
+    const rows=nominations(selectedFilms).filter(r=>r.n===1 && r.i!=null);
+    const decades=[...new Set(rows.map(r=>Math.floor(r.y/10)*10))];
+    const d=+u.get('dec'), compact=u.get('layout')==='list';
+    const shown=rows.filter(r=>!d||r.y>=d&&r.y<d+10);
+    const links=(dec,list)=>topicURL('first',{...(dec?{dec}:{}),...(list?{layout:'list'}:{})});
+    const choice=(href,label,active)=>`<a href="${esc(href)}" ${active?'aria-current="page"':''}>${label}</a>`;
+    const missing=spanYears(Math.min(...annualLists.keys()),Math.max(...annualLists.keys())).filter(y=>!annualLists.has(y));
+    return `<p class="eyebrow">LES NUMÉROS UN</p><h1>${topicNames().first}</h1>
+      <p class="muted">${tr('按榜单年份排列，保留并列。未评选或暂无榜单资料的年份','By poll year, including ties. No poll or no records for')} · ${missing.join(', ')}</p>
+      <nav class="topics">${[0,...decades].map(n=>choice(links(n,compact),n?n+'s':tr('全部','All'),n===d)).join('')}</nav>
+      <div class="explore-row"><nav class="topics">${choice(links(d,false),tr('网格','Grid'),!compact)}${choice(links(d,true),tr('列表','List'),compact)}</nav>
+      <button class="inline-link" data-first-save>${tr('全部加入想看','Save selection')} ＋</button>${batchAction('winners',tr('加入片单','Add to list'))}</div>
+      <div id="first-wall">${compact?shown.map(r=>`<div class="first-row">${listLink('top10',r.y,r.y+(r.tie?tr(' 并列',' tie'):''))}${compactFilm(r.i)}</div>`).join(''):winners(shown)}</div>`;
+  }
+  const firstIds=()=>[...document.querySelectorAll('#first-wall [data-film]')].map(el=>+el.dataset.film);
+  function featurePage(kind,u) {
+    const byEra=kind==='era';
+    const choices=byEra?eras.map(([key,years])=>[key,years+' · '+key]):countBy(selectedFilms.flatMap(f=>f.c||[])).map(([k])=>[k,labelFor('countries',k)]);
+    const key=choices.find(([k])=>k===u.get('key'))?.[0]||(byEra?'Delorme':'JP');
+    const pos=eras.findIndex(a=>a[0]===key), era=eras[pos];
+    const pool=selectedFilms.filter(f=>(byEra?f.p:f.c)?.includes(key));
+    const people=countBy(pool.flatMap(f=>f.d));
+    const rows=nominations(pool);
+    const titles=[...pool].filter(f=>f.img).sort((a,b)=>(Math.min(...annualOf(a).map(x=>x.n),99)-Math.min(...annualOf(b).map(x=>x.n),99)) || b.year-a.year).slice(0,6);
+    const counts=byEra?countBy(pool.flatMap(f=>f.c||[])):eras.map(([k])=>[k,pool.filter(f=>f.p.includes(k)).length]);
+    const previous=pos>0?selectedFilms.filter(f=>f.p.includes(eras[pos-1][0])):[];
+    const earlier=new Set(selectedFilms.filter(f=>eras.slice(0,pos).some(([k])=>f.p.includes(k))).flatMap(f=>f.d));
+    const fresh=people.filter(([i])=>!earlier.has(i));
+    const diff=pool.length-previous.length;
+    const years=countBy(pool.filter(f=>f.year).map(f=>Math.floor(f.year/10)*10)).sort((a,b)=>a[0]-b[0]);
+    return `<div class="topic-select">${field(kind,topicNames()[kind],choices,key)}</div>
+      <div class="topic-lead"><div><div class="eyebrow">${byEra?era[1]:tr('制片国家 / 地区 · 含合拍片','Production country · including co-productions')}</div>
+      <h1>${esc(byEra?eraNames[key]:labelFor('countries',key))}</h1>
+      <p>${byEra?esc(era[tr(2,3)]):tr('按制片地区统计，导演可来自其他国家。','Based on production credits, regardless of director nationality.')}</p>
+      ${filmFilter(byEra?'period':'production',key,tr('浏览全部影片 →','Browse all films →'))}</div></div>
+      ${facts20([[tr('影片','Films'),pool.length],[tr('导演','Directors'),people.length],[t('tagTop10'),new Set(rows.map(x=>x.i)).size]])}
+      <h2>${tr('代表作品','Highlights')}</h2><div class="more-films">${titles.map(f=>filmRow(recordIds.get(filmKey(f)))).join('')}</div>
+      ${charts(ranking(tr('入选最多的导演','Leading directors'),people.slice(0,10)),
+        statBars(byEra?tr('制片地区 · 含合拍片','Production countries'):topicNames().era,counts.slice(0,10),k=>topicLink(byEra?'country':'era',byEra?labelFor('countries',k):k,{key:k})))}
+      ${byEra?`<h2>${tr('首次出现在时期片单','First appearances in era lists')} · ${fresh.length}</h2>
+        <p class="muted">${tr('仅比较七份时期片单的收录顺序，含重评作品。','Based on the order of the seven era lists, including retrospectives.')}</p>
+        ${pos>0?`<p>${topicLink('era',eras[pos-1][0],{key:eras[pos-1][0]})} · ${tr('与上一时期相比，影片数变化','Change in film count from previous era')} ${diff>0?'+':''}${diff}</p>`:''}
+        <details><summary>${tr('查看导演','Show directors')}</summary><div class="topic-links">${fresh.map(([i])=>directorLink(i)).join('')}</div></details>`:
+        statBars(tr('出品年代','Release decade'),years,y=>`<a href="?bm=f&production=${esc(key)}&be=${y}&lang=${L.lang}">${y}s</a>`)}
+      ${rows.length?`<h2>${byEra?tr('本时期片单中的年度第一名','Annual winners in this selection'):t('tagTop10')}</h2>${winners(rows.filter(x=>!byEra||x.n===1),!byEra)}`:''}`;
+  }
+
+  function comparePage(u) {
+    const D=ix.data.directors;
+    const find=(k,fallback)=>directorIds.get(u.get(k))??fallback;
+    const left=find('left',0),right=find('right',left===0?1:0);
+    const pair=[left,right].map(i=>{
+      const d=D[i], pool=works(i), ranks=nominations(pool);
+      const periods=new Set(pool.flatMap(f=>f.p));
+      const first=ranks.at(-1)?.y, best=Math.min(...ranks.map(r=>+r.n));
+      const labels=[tr('中好评影片','Selected films'),tr('年度十佳次数','Annual placements'),tr('首次入选年度十佳','First annual placement'),
+        tr('最高名次','Best rank'),tr('主编时期数','Editorial eras'),tr('Allociné 四星 / 五星','Allociné 4★ / 5★')];
+      const values=[pool.length,ranks.length,first||'—',isFinite(best)?'#'+best:'—',periods.size,d.s4+' / '+d.s5];
+      return {i,d,pool,body:`<article>${avatar(d,false,200)}<h2>${directorLink(i)}</h2>
+        ${labels.map((label,j)=>`<p>${label}<b>${values[j]}</b></p>`).join('')}</article>`};
+    });
+    const years=[...new Set(pair.flatMap(({pool})=>pool.map(f=>f.year).filter(Boolean)))].sort((a,b)=>a-b);
+    const peak=Math.max(1,...pair.flatMap(({pool})=>countBy(pool.map(f=>f.year)).map(x=>x[1])));
+    return `<h1>${topicNames().pair}</h1><div class="pair20">${pair.map(({i,body},n)=>`<div>
+      <label>${tr('导演','Director')} ${n+1}<input type="search" placeholder="${tr('搜索并更换导演','Search to replace')}" data-find="${n}"></label>
+      <div class="options20"></div>${body}</div>`).join('')}</div>
+      <h2>${tr('作品时间轴','Films by release year')}</h2><p class="muted">${tr('按影片出品年对齐，黄色为其中入选年度十佳的作品。展开年份查看片名。','Aligned by release year. Yellow marks annual Top 10 selections. Expand a year for titles.')}</p>
+      <div class="axis20"><div>${directorLink(left)}<span>·</span>${directorLink(right)}</div>
+      ${years.map(y=>{
+        const sides=pair.map(({pool})=>pool.filter(f=>f.year===y));
+        const bar=items=>`<span><i style="width:${items.length/peak*100}%"><b style="width:${items.filter(f=>annualOf(f).length).length/(items.length||1)*100}%"></b></i>${items.length||''}</span>`;
+        return `<details><summary>${bar(sides[0])}${y}${bar(sides[1])}</summary><div>${sides.map(items=>`<span>${items.map(f=>filmButton(recordIds.get(filmKey(f)))).join(' · ')||'—'}</span>`).join('<span></span>')}</div></details>`;
+      }).join('')}</div>`;
+  }
+  function renderTopic(root,u) {
+    const key=u.get('topic'), title=topicNames()[key];
+    const body=key==='pair'?comparePage(u):key==='first'?firstPage(u):featurePage(key,u);
+    root.innerHTML=`<div class="feature20"><a href="?tab=stats&lang=${L.lang}">← ${t('tabStats')}</a>${topicNav()}${body}${credit()}</div>`;
+    document.title=root.querySelector('h1').textContent+' · '+t('title');
+    const select=root.querySelector('.topic-select select');
+    const lead=root.querySelector('.topic-lead');
+    if (lead && select) cachedFile('data/stills.json').then(({base,stills})=>{
+      if (!lead.isConnected || !stills) return;
+      const row=stills.find(([id])=>{
+        const f=filmAt(dbIndex.get(String(id)));
+        return f && selected(f) && f[key==='era'?'p':'c']?.includes(select.value);
+      });
+      if (!row) return;
+      const i=dbIndex.get(String(row[0])), f=filmAt(i);
+      const button=document.createElement('button'), image=new Image();
+      button.dataset.film=i;
+      image.alt='';
+      button.append(image, movieName(f)+' · '+f.year+' · TMDB');
+      image.onload=()=>{if (lead.isConnected) lead.append(button);};
+      image.src=base+'w780'+row[1];
+    });
+    if (select) select.onchange=()=>{if(select.value) navigateIndex(topicURL(key,{key:select.value}));};
+    const save=root.querySelector('[data-first-save]');
+    if (save) save.onclick=()=>saveGroup(firstIds());
+    for(const input of root.querySelectorAll('[data-find]')) input.oninput=()=>{
+      const q=M.norm(input.value), n=+input.dataset.find;
+      const pair=[...root.querySelectorAll('.pair20 h2 button')].map(b=>ix.data.directors[b.dataset.director].name);
+      const found=q?ix.data.directors.filter(d=>!pair.includes(d.name)&&[d.name,d.en,d.native,...(d.alt||[])].some(v=>v&&M.norm(v).includes(q))).slice(0,8):[];
+      input.parentElement.nextElementSibling.innerHTML=found.map(d=>topicLink('pair',esc(L.dname(d)[0]),{left:n?pair[0]:d.name,right:n?d.name:pair[1]})).join('');
+    };
+  }
+
+  // One vote per linked title, editor and annual poll. Exclude decade polls and special mentions.
+  const annualPicks=items=>items.filter(p=>annualRank(p)&&dbIndex.has(String(p.db)));
+  function editorProfile(data,name) {
+    const items=annualPicks(data.picks[name]);
+    if(!items.length) return '';
+    const films=items.map(p=>filmAt(dbIndex.get(String(p.db))));
+    const ids=new Set(items.map(p=>String(p.db)));
+    const comparable=items.filter(p=>annualLists.has(+p.y));
+    const overlap=comparable.filter(p=>annualLists.get(+p.y).includes(dbIndex.get(String(p.db))));
+    const other=[...new Set(comparable.filter(p=>!overlap.includes(p)).map(p=>dbIndex.get(String(p.db))))];
+    const similar=Object.entries(data.picks).filter(([e])=>e!==name).map(([e,list])=>{
+      const set=new Set(annualPicks(list).map(p=>String(p.db)));
+      const n=[...set].filter(k=>ids.has(k)).length;
+      return [e,n,Math.round(100*n/(ids.size+set.size-n))];
+    }).filter(x=>x[1]).sort((a,b)=>b[2]-a[2]||b[1]-a[1]).slice(0,6);
+    const group=(k,dict,title)=>statBars(title,countBy(films.flatMap(f=>f[k]||[])).slice(0,5),v=>esc(labelFor(dict,v)));
+    return `<details class="profile20"><summary>${tr('选片档案','Selection profile')} · ${items.length}</summary>
+      <p>${tr('只计已关联的年度个人榜前十名。制片地区和类型可多选。与同年正式十佳重合','Linked annual ranks 1–10 only. All production countries and genres count. Same-year official overlap')} · ${overlap.length} / ${comparable.length} ${comparable.length?'('+Math.round(100*overlap.length/comparable.length)+'%)':''}</p>
+      ${charts(ranking(tr('常选导演','Frequent directors'),countBy(films.flatMap(f=>f.d)).slice(0,6)),group('c','countries',tr('制片地区','Production countries')),group('g','genres',tr('类型','Genres')))}
+      <h3>${tr('选片相近的编辑','Editors with similar selections')}</h3><p class="muted">${tr('共同影片数及其占双方全部去重影片的比例，不限同年。','Shared films as a fraction of all distinct films picked by either editor, across years.')}</p>
+      <div class="topic-links">${similar.map(([e,n,p])=>`<a href="?editor=${encodeURIComponent(name)}&compare=${encodeURIComponent(e)}&lang=${L.lang}">${esc(e)} · ${n} (${p}%)</a>`).join('')}</div>
+      <details><summary>${tr('未进同年正式十佳','Outside the official list that year')} · ${other.length}</summary><div class="topic-links">${other.map(filmButton).join('')}</div></details></details>`;
+  }
+  async function directorNetwork(el,i) {
+    if (!el.open || el.dataset.ready) return;
+    el.dataset.ready='1';
+    const target=el.querySelector('div');
+    const data=await cachedFile('data/editors.json');
+    if(!target.isConnected) return;
+    const ids=new Set(ix.filmsOf[i]);
+    const years=[], editors=[];
+    for(const [e,list] of Object.entries(data.picks||{})) {
+      const picks=annualPicks(list).filter(p=>ids.has(dbIndex.get(String(p.db))));
+      if(picks.length) editors.push([e,picks.length]);
+      years.push(...new Set(picks.map(p=>p.y)));
+    }
+    const periods=countBy(works(i).flatMap(f=>f.p));
+    target.innerHTML=`<p class="muted">${tr('个人榜统计限已关联年度前十名，含仅入选个人榜的影片。时期只计中好评片单。','Linked annual ranks 1–10, including personal picks only. Era counts use the main selection.')}</p>`+
+      charts(statBars(tr('编辑选片次数','Picks by editor'),editors.sort((a,b)=>b[1]-a[1]).slice(0,8),e=>listLink('editor',e,esc(e))),
+        statBars(topicNames().era,periods,k=>topicLink('era',k,{key:k})),
+        statBars(tr('同年选片的编辑人数','Distinct editors by year'),countBy(years).filter(x=>x[1]>1).slice(0,8),y=>annualLists.has(+y)?listLink('top10',y,y):y));
+  }
+
+  function shareTools(title,line,id='') {
+    return `<div class="routes share20" data-title="${esc(title)}" data-line="${esc(line)}" data-ref="${esc(id)}">
+      <button data-copy20>${tr('复制分享文案','Copy share text')}</button>
+      <button data-card20>${tr('保存分享卡','Save share card')}</button>
+      ${id?`<button data-report20>${tr('反馈此条目','Report an error')} ↗</button>`:''}</div>`;
+  }
+  function drawShare(canvas,title,line) {
+    canvas.width=1200;canvas.height=630;
+    const c=canvas.getContext('2d');
+    c.fillStyle='#ffd421';c.fillRect(0,0,1200,630);
+    c.fillStyle='#181711';c.fillRect(68,126,1064,3);c.fillRect(68,512,1064,3);
+    c.font='bold 40px Georgia, serif';c.fillText('Cahiers du Répertoire',68,91);
+    c.textAlign='right';c.fillText('手册名录',1132,91);c.textAlign='left';
+    let lines;
+    for(let size=96;size>=36;size-=4) {
+      c.font='bold '+size+'px Georgia, serif';
+      lines=[''];
+      for(const char of title) {
+        if(c.measureText(lines.at(-1)+char).width>1060) lines.push('');
+        lines[lines.length-1]+=char;
+      }
+      if(lines.length*size*1.15<=264) break;
+    }
+    const step=Math.min(110,264/lines.length);
+    lines.forEach((l,i)=>c.fillText(l,68,322+(i-(lines.length-1)/2)*step,1064));
+    c.font='32px system-ui';c.fillText(line,68,473,1064);
+    c.font='26px system-ui';c.fillText('nathanzhe.github.io/cahiers-du-repertoire',68,579);
+  }
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('.share20 button');
+    if (!b) return;
+    const {title,line,ref}=b.parentElement.dataset;
+    const current=new URL(location.href), target=new URL(location.pathname,location.origin);
+    const key=ref ? (current.searchParams.has('director')?'director':'film') : 'top10';
+    if (current.searchParams.has(key)) target.searchParams.set(key,current.searchParams.get(key));
+    if (L.lang==='en') target.searchParams.set('lang','en');
+    const url=target.href;
+    if (b.hasAttribute('data-copy20')) {
+      const text=[title,line,'— '+t('title'),url].join('\n');
+      try {await navigator.clipboard.writeText(text);notice(t('copied'));}
+      catch {prompt(tr('请复制','Copy'),text);}
+    } else if(b.hasAttribute('data-card20')) {
+      const a=document.createElement('a'), canvas=document.createElement('canvas');
+      drawShare(canvas,title,line);
+      a.href=canvas.toDataURL();a.download='cahiers-card.png';a.click();
+    } else {
+      const kinds=tr(['片名或姓名','导演归属','年份','图片','收录遗漏','其他'],['Title or name','Director credit','Year','Artwork','Missing entry','Other']);
+      showPicker(tr('反馈此条目','Report an error'),`<p>${esc(title)}</p>${field('issue',tr('选择错误类型','Issue type'),kinds.map(x=>[x,x]))}
+        <p>${tr('下一步打开 GitHub，补充说明后由你提交。','Review and submit the issue on GitHub.')}</p>`,data=>{
+          const params=new URLSearchParams({title:'['+(data.get('issue')||kinds.at(-1))+'] '+title,body:[title,ref,url,'',tr('更正内容与来源','Correction and source')].join('\n')});
+          window.open(repository+'/issues/new?'+params,'_blank','noopener');
+        });
+    }
+  });
+  function festivalTest(i,kind) {
+    const d=ix.data.directors[i];
+    if (kind==='core') return d.tier==='核心';
+    if (kind==='recent') return d.recent>0;
+    if (kind==='annual') return d.top10>0;
+    return works(i).some(f=>annualOf(f).some(r=>r.n===1));
+  }
+  function festivalHistory(i,multiple) {
+    const d=ix.data.directors[i], last=works(i).sort((a,b)=>b.year-a.year)[0];
+    return `<div class="fest-history">${multiple?directorLink(i):''} ${badge(d)} ${tr('入选 '+d.n+' 部 · 十佳 '+d.top10+' 次',d.n+' films · Top 10 ×'+d.top10)}
+      ${last?`<br>${tr('最近作品','Latest film')} · ${filmButton(recordIds.get(filmKey(last)))} ${esc(last.year)}`:''}</div>`;
+  }
+  function dataStatus(years,editors,fest) {
+    const count=selectedFilms.length;
+    const pct=n=>n+' / '+count+' · '+(100*n/count).toFixed(1)+'%';
+    const gap=spanYears(Math.min(...years),Math.max(...years)).filter(y=>!years.includes(y));
+    const staff=editors.editors||[];
+    return `<section class="status20"><div class="eyebrow">DATA · ${esc(ix.data.version)}</div>
+      <h2>${tr('资料覆盖与更新','Coverage and updates')}</h2>
+      <p>${t('bmFilm')} ${count} · ${t('bmDir')} ${ix.data.directors.length}</p>
+      <p>${tr('海报','Posters')} · ${pct(selectedFilms.filter(f=>f.img).length)}</p>
+      <button class="inline-link" id="check-synopsis">${tr('核算简介覆盖率（按需读取全部简介分片）','Calculate synopsis coverage (loads all synopsis files)')}</button>
+      <p>${t('tagTop10')} · ${years.length} ${tr('份年度榜，未评或资料暂缺','polls. No poll or missing data')} · ${gap.join(', ')}</p>
+      <p>${t('editorsPicks')} · ${staff.length?staff.length+' · '+Math.min(...staff.map(e=>e.from))+'–'+Math.max(...staff.map(e=>e.to)):'—'}</p>
+      <p>${t('tabFest')} · ${Array.isArray(fest)?fest.map(f=>`<a href="?tab=fest&festival=${encodeURIComponent(f.id)}&lang=${L.lang}">${esc(tr(f.name,f.name_en))}</a>`).join(' · '):'—'}</p>
+      <details><summary>${tr('更新记录','Release notes')}</summary>
+      <p>20 · ${tr('主编与地区专题、导演对比、编辑选片档案、分享与纠错','Archive features, director comparisons, editor profiles, sharing and corrections')}</p>
+      <p>19 · ${tr('片单管理、相关影片、时间轴导航','List management, related films and timelines')}</p>
+      <p>18 · ${tr('自定义片单、导演网格、年份区间','Custom lists, director grid and year ranges')}</p></details></section>`;
+  }
+  async function checkSynopsis(b) {
+    b.disabled=true;
+    const pool=selectedFilms.filter(f=>f.ov&&f.db);
+    const parts=[...new Set(pool.map(f=>String(f.db).slice(-2)))];
+    let done=0,total=0,failed=false;
+    async function worker() {
+      while(parts.length && b.isConnected) {
+        const part=parts.pop();
+        const data=await cachedFile('data/overviews/'+part+'.json');
+        if(!Object.keys(data).length) failed=true;
+        total+=pool.filter(f=>String(f.db).endsWith(part)&&synopsisText(data[f.db]||{})).length;
+        b.textContent=tr('正在核算','Checking')+' · '+(++done);
+      }
+    }
+    await Promise.all(Array.from({length:4},worker));
+    b.disabled=!failed;
+    b.textContent=failed?tr('部分分片未加载，点击重试','Incomplete data. Retry'):tr('可显示简介','Available synopses')+' · '+total+' / '+selectedFilms.length+' · '+(100*total/selectedFilms.length).toFixed(1)+'%';
+  }
+  function highlight20(root,text) {
+    if (!text) return;
+    const q=text.toLowerCase();
+    for (const el of root.querySelectorAll('.result-heading h2,.result-heading .original,.movie strong,.dhead .author,.dhead .alt,#sugg [data-k] span')) {
+      const node=el.firstChild;
+      if (node?.nodeType!==3) continue;
+      const at=node.data.toLowerCase().indexOf(q);
+      if(at<0) continue;
+      const mark=document.createElement('mark');
+      mark.textContent=node.data.slice(at,at+text.length);
+      node.replaceWith(node.data.slice(0,at),mark,node.data.slice(at+text.length));
+    }
+  }
+  function matched20(q,r) {
+    const fields=r.films.length===1?(()=>{
+      const f=filmAt(r.films[0]);return [[f.zh,tr('中文片名','Chinese title')],[f.orig,tr('原名','Original title')],[f.en,tr('英文片名','English title')]];
+    })():r.directors.length===1?(()=>{
+      const d=ix.data.directors[r.directors[0]];
+      return [[d.en,tr('英文名','English name')],[d.native,tr('原名','Native name')],[d.name,tr('中文名','Chinese name')],...(d.alt||[]).map(a=>[a,tr('别名','Alias')])];
+    })():[];
+    const found=fields.find(([value])=>value&&M.norm(value)===M.norm(q.text));
+    return found?`<p class="muted">${tr('匹配依据','Matched by')} · ${found[1]}</p>`:'';
+  }
+  function nearby20(q) {
+    const word=M.norm(q.text);
+    if(word.length<2) return '';
+    const prefix=word.slice(0,Math.max(1,Math.min(4,word.length-1)));
+    const near=(...names)=>names.some(x=>x&&M.norm(x).startsWith(prefix));
+    const dirs=ix.data.directors.flatMap((d,i)=>near(d.en,d.name,d.native)?[i]:[]).slice(0,3);
+    const films=ix.data.films.flatMap((f,i)=>near(f.zh,f.en,f.orig)?[i]:[]).slice(0,4);
+    const options=[...dirs.map(directorLink),...films.map(i=>filmButton(i)+' '+esc(filmAt(i).year))];
+    return options.length?`<p>${tr('相近条目','Similar entries')}</p><div class="topic-links">${options.join('')}</div>`:'';
+  }
+
+
   function statBars(title, pairs, label = esc) {
     const max = Math.max(1, ...pairs.map(([,n]) => n));
     return `<section class="stat-bars"><h3>${title}</h3>${pairs.map(([key,n]) =>
@@ -2596,7 +2922,10 @@
   }
   async function renderStatistics() {
     const root = $('#tab-stats');
+    const params=new URLSearchParams(location.search);
+    if(Object.hasOwn(topicNames(),params.get('topic'))) return renderTopic(root,params);
     const s = await cachedFile('data/stats.json');
+    if(new URLSearchParams(location.search).has('topic')) return;
     if (!s.totals) {
       root.textContent = tr('统计加载失败，请刷新重试。','Statistics unavailable. Please reload.');
       return;
@@ -2612,7 +2941,7 @@
         filmFilter(filter, code, filmNames[group]?.[code]?.[tr(0,1)] || code, list.key));
     const countries = (list, limit) => category(list,'countries','production',tr('主要制片国家 / 地区','Primary production countries'),limit);
     root.innerHTML = `<div class="archive-title"><h1>${t('tabStats')}</h1><span>${tr('影片年份','Film years')} · ${a.from}–${a.to}</span></div>
-      <div class="stat-facts">${facts.map(([n,label])=>`<div><strong>${number(n)}</strong>${label}</div>`).join('')}</div>
+      ${topicNav()}<div class="stat-facts">${facts.map(([n,label])=>`<div><strong>${number(n)}</strong>${label}</div>`).join('')}</div>
       <h2>${tr('影片年代','Films by decade')}</h2>${decadeChart(s.decades)}
       <p class="muted">${tr('1969–1980 年《电影手册》未评选年度十佳，因此 1970 年代的十佳影片很少。','Cahiers published no annual top 10 from 1969 to 1980, so few 1970s films carry a top-10 mark.')}</p>
       <h2>${tr('影片分布','Films in the index')}</h2>
@@ -2972,6 +3301,8 @@
       <select id="list-year" aria-label="年份 / Year">${all.map(y => opt(y, /s$/.test(y) ? tr(y.slice(0,-1) + ' 年代', y) : y, year)).join('')}</select>
       ${step(1,decade ? tr('下一年代 →','Later →') : tr('下一年 →','Next →'))}</div>
       ${ruler(group,!decade)}${jumpRow}${guide}<h1>${esc(listName(year))}</h1>
+      <div class="topic-links">${topicLink('first',topicNames().first)}</div>
+      ${shareTools(listName(year),data[year].filter(x=>x.n===1).map(x=>movieName(filmAt(dbIndex.get(String(x.db))))).join(' / '))}
       ${decade?'':'<div id="annual-tabs" class="switches"></div>'}
       <div id="official">${ranked(data[year], decade?'decade':true)}</div><div id="annual-panel" hidden></div>`;
   }
@@ -3070,7 +3401,18 @@
     }
     const top = new Set(official.filter(x=>x.n<=10).map(x=>String(x.db)));
     const films = [...mentions].sort((a,b)=>b[1].size-a[1].size);
+    const insideCount=films.filter(([i])=>top.has(String(filmAt(i).db))).length;
+    const max=films[0]?.[1].size;
+    const subset=(title,test)=>{
+      const ids=films.filter(([i,v])=>test(v.size,top.has(String(filmAt(i).db))));
+      return ids.length?`<details><summary>${title} · ${ids.length}</summary><div class="topic-links">${ids.map(([i,v])=>'<span>'+filmButton(i)+' ×'+v.size+'</span>').join('')}</div></details>`:'';
+    };
     return `<section class="ballots">
+      <h2>${tr('编辑部之外','Beyond the official list')}</h2>
+      <p>${tr('正式十佳中也被编辑选中的影片','Official titles also on individual lists')} · ${insideCount} / ${top.size}</p>
+      ${subset(tr('最多编辑共同选择','Most widely selected'),n=>n===max)}
+      ${subset(tr('多位编辑选择，未进正式十佳','Multiple editors, outside the official list'),(n,inTop)=>n>1&&!inTop)}
+      ${subset(tr('仅一位编辑选择','One editor only'),n=>n===1)}
       <p class="muted">${tr('根据本站已收录的编辑个人十佳统计，可能并非完整投票记录。特别提及、十名以外及未关联条目不计入人数。',
       'Based on available individual lists, which may be incomplete. Special mentions, ranks beyond ten and unlinked entries are excluded from counts.')}</p>
       <h2>${tr('按入选编辑人数','By number of editors')}</h2>
@@ -3125,7 +3467,7 @@
     if (!Array.isArray(items)) return back + '<p>' + tr('找不到这位编辑','Editor not found') + '</p>';
     const years = groupedPicks(items);
     const keys = [...years.keys()].sort((a,b) => Number(a.endsWith('s')) - Number(b.endsWith('s')) || parseInt(b) - parseInt(a));
-    return `<div class="editor-picks">${back}<h1>${esc(name)}</h1>
+    return `<div class="editor-picks">${back}<h1>${esc(name)}</h1>${editorProfile(data,name)}
       <div class="tool-grid" id="pick-tools">${searchBox(t('bfFText'),new URLSearchParams(location.search).get('eq')||'')}
         ${field('year',tr('跳至年份','Jump to year'),keys.map(y=>[y,y]))}</div>
       <div class="year-dock"><strong>${esc(name)}</strong>${ruler(keys.slice().reverse())}</div>
@@ -3767,7 +4109,7 @@
       return best;
     };
     D.forEach((d, i) => {
-      const s = score([d.name, d.en, d.native]);
+      const s = score([d.name, d.en, d.native,...(d.alt||[])]);
       if (s < 9) res.push({ s, w: -d.n, kind: 'd', i });
     });
     F.forEach((f, i) => {
@@ -3789,9 +4131,10 @@
           return `<div data-k="${k}"><span>${esc(a)}</span>${b ? `<span class="s">${esc(b)}</span>` : ''}<span class="k">${esc(t('sugDir'))} · ${esc(L.tier(d.tier))}</span></div>`;
         }
         const f = F[r.i];
-        return `<div data-k="${k}"><span>${esc(L.ftitle(f))}${pickBadge(f)}</span><span class="s">${f.year || ''}</span><span class="k">${esc(t('sugFilm'))}</span></div>`;
+        return `<div data-k="${k}"><span>${esc(L.ftitle(f))}${pickBadge(f)}</span><span class="s">${esc([f.year,shortCredits(directorCredits(f),undefined,creditName)].filter(Boolean).join(' · '))}</span><span class="k">${esc(t('sugFilm'))}</span></div>`;
       })
       .join('');
+    highlight20(box,text.trim());
     box.hidden = false;
     box.querySelectorAll('div[data-k]').forEach(
       (el) =>
@@ -3948,7 +4291,7 @@
   async function about() {
     const version = ++aboutVersion;
     const root = $('#about');
-    const [top, editors] = await Promise.all([cachedFile('data/top10.json'), cachedFile('data/editors.json')]);
+    const [top, editors,fest] = await Promise.all([cachedFile('data/top10.json'), cachedFile('data/editors.json'),cachedFile('data/festivals/index.json')]);
     if (version !== aboutVersion) return;
     const years = Object.keys(top).filter(y => /^\d{4}$/.test(y)).map(Number);
     if (!years.length) {
@@ -3989,10 +4332,12 @@
       <div class="faq">${t('faq').map(([q,a],i) => `<button aria-expanded="false" aria-controls="answer-${i}">${q}</button>
         <p hidden id="answer-${i}">${a}${i ? '' : ' <a target="_blank" rel="noopener" href="https://www.cahiersducinema.com/">cahiersducinema.com ↗</a>'}</p>`).join('')}</div>
       <small>${tr('以上是本站对版权问题的理解和做法，不构成法律意见。','This describes our understanding and practice and does not constitute legal advice.')}</small></section>
+      ${dataStatus(years,editors,fest)}
       <section class="feedback"><div><h3>${tr('发现错误或遗漏？','Found an error or omission?')}</h3>
       ${tr('欢迎指正，最好附上手册期号或豆瓣、IMDb 链接。','Please include the Cahiers issue number or a Douban or IMDb link if possible.')}</div>
       <a href="${repository}/issues" target="_blank" rel="noopener">${tr('在 GitHub 反馈','Report on GitHub')} ↗</a></section>
       <small>${tr('本站使用 TMDB API，但未获 TMDB 认可或认证。导演资料来自 Wikidata（CC0），照片来自 Wikimedia Commons，版权归各摄影者。','This product uses the TMDB API but is not endorsed or certified by TMDB. Director data comes from Wikidata (CC0). Photographs from Wikimedia Commons belong to their respective photographers.')}</small>`;
+    $('#check-synopsis').onclick=e=>checkSynopsis(e.currentTarget);
     setupTimeline(counts);
     root.querySelectorAll('.tag-guide').forEach(card => {
       card.onclick = () => card.focus({ preventScroll: true });
