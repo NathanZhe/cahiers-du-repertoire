@@ -210,6 +210,7 @@
   const listIcon=i=>`<button class="add-list" data-collect="${i}" title="${tr('加入片单','Add to list')}" aria-label="${tr('加入片单','Add to list')}">
     <svg width="19" height="19" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h16M2 9h10M2 14h7M15 11v8M11 15h8"/></svg></button>`;
   function storeLists(next) {
+    next=next.map(l=>l.cover && !l.keys.includes(l.cover)?{...l,cover:null}:l);
     if (!persist(listsKey,next)) {
       alert(tr('存储空间不足或不可用，片单未保存。','Browser storage unavailable. Changes were not saved.'));
       return false;
@@ -241,6 +242,7 @@
           JSON.stringify(x.keys)===JSON.stringify(row.keys))) continue;
       const copy=newList(row.name,[...new Set(row.keys)],row.note);
       if (/^[a-z0-9-]{1,80}$/i.test(row.id) && !known.has(row.id)) copy.id=row.id;
+      if (copy.keys.includes(row.cover)) copy.cover=row.cover;
       known.add(copy.id);
       result.push(copy);
     }
@@ -324,27 +326,101 @@
     collect(ids,false,root.querySelectorAll('li.unlinked:not([hidden])').length);
   }
 
+  let collectionGrid=stored('cdr-collection-grid',false), collectionSort='';
+  function coverIds(list) {
+    const cover=list.keys.includes(list.cover) ? recordIds.get(list.cover) : null;
+    return cover==null ? listIds(list).slice(0,4) : [cover];
+  }
+  function listActions(list,i) {
+    const f=ix.data.films[i], key=filmKey(f);
+    const targets=lists.filter(l=>l.id!==list.id);
+    const actions=[['cover',list.cover===key?tr('恢复拼贴封面','Restore collage'):tr('设为片单封面','Set as cover')]];
+    if (targets.length) actions.push(['copy',tr('复制到其他片单','Copy to another list')],['move',tr('移动到其他片单','Move to another list')]);
+    showPicker(movieName(f),`<label>${tr('操作','Action')}<select name="op">${actions.map(([k,v])=>opt(k,v,'')).join('')}</select></label>
+      <label hidden>${tr('目标片单','Destination')}<select name="dest">${targets.map(l=>opt(l.id,l.name,'')).join('')}</select></label>`, data=>{
+      const op=data.get('op'), id=data.get('dest');
+      if (op==='cover') return updateList(list.id,{cover:list.cover===key?null:key});
+      if (!targets.some(l=>l.id===id)) return false;
+      const now=Date.now();
+      return storeLists(lists.map(l=>{
+        if (l.id===id) return {...l,updated:now,keys:[...new Set([...l.keys,key])]};
+        if (op==='move' && l===list) return {...l,updated:now,keys:l.keys.filter(k=>k!==key)};
+        return l;
+      }));
+    });
+    const op=picker.querySelector('[name=op]');
+    op.onchange=()=>picker.querySelector('[name=dest]').parentElement.hidden=op.value==='cover';
+  }
+
+  function bindOrder(wall,move) {
+    let drag;
+    function end() {
+      if (!drag) return;
+      clearTimeout(drag.timer);
+      cancelAnimationFrame(drag.frame);
+      drag.row.classList.remove('moving');
+      drag.target?.classList.remove('drop-at');
+      drag=null;
+    }
+    function track() {
+      if (!drag || !wall.isConnected) return end();
+      const {x,y}=drag;
+      if (y<54 || y>innerHeight-54) window.scrollBy(0,y<54?-9:9);
+      const target=document.elementFromPoint(x,y)?.closest('.list-entry');
+      drag.target?.classList.remove('drop-at');
+      drag.target=target && wall.contains(target) && target!==drag.row ? target : null;
+      drag.target?.classList.add('drop-at');
+      drag.frame=requestAnimationFrame(track);
+    }
+    wall.onpointerdown=e=>{
+      if (!e.target.closest('.grip') || e.button!==0 || drag) return;
+      e.preventDefault();
+      wall.setPointerCapture(e.pointerId);
+      drag={row:e.target.closest('.list-entry'),id:e.pointerId,x:e.clientX,y:e.clientY};
+      drag.timer=setTimeout(()=>{
+        drag.row.classList.add('moving');
+        track();
+      },e.pointerType==='mouse'?0:290);
+    };
+    wall.onpointermove=e=>{
+      if (!drag || drag.id!==e.pointerId) return;
+      drag.x=e.clientX; drag.y=e.clientY;
+    };
+    wall.onlostpointercapture=wall.onpointercancel=end;
+    wall.onpointerup=e=>{
+      if (!drag || drag.id!==e.pointerId) return;
+      const {row,frame}=drag;
+      const to=document.elementFromPoint(e.clientX,e.clientY)?.closest('.list-entry');
+      end();
+      if (frame && to && to!==row && wall.contains(to)) move(+row.dataset.index,+to.dataset.index);
+    };
+  }
+
   function renderMyLists() {
     const root=$('#my-lists'), list=lists.find(x=>x.id===currentList);
     if (!list) {
       root.innerHTML=`<div class="explore-row"><span class="muted">${tr('仅保存在当前浏览器，请定期备份。','Stored in this browser. Back up regularly.')}</span>
         <button class="ghost" data-create>${tr('＋ 新建片单','＋ New list')}</button></div>
         <div class="collection-grid">${lists.map(l=>`<button data-list="${esc(l.id)}">
-          <span class="covers">${listIds(l).slice(0,4).map(i=>`<span class="art"><i>${esc(movieName(ix.data.films[i]))}</i>${poster(ix.data.films[i])}</span>`).join('')}</span>
+          <span class="covers">${coverIds(l).map(i=>`<span class="art"><i>${esc(movieName(ix.data.films[i]))}</i>${poster(ix.data.films[i])}</span>`).join('')}</span>
           <strong>${esc(l.name)}</strong><small>${listCount(l.keys.length)} · ${new Date(l.updated).toLocaleDateString(L.lang)}</small></button>`).join('')}</div>`;
       root.querySelector('[data-create]').onclick=()=>editList();
-      root.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>{currentList=b.dataset.list;listQuery='';renderMyLists();});
+      root.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>{collectionSort='';currentList=b.dataset.list;listQuery='';renderMyLists();});
       return;
     }
     const ids=listIds(list);
     root.innerHTML=`<button class="inline-link" data-back>← ${listNameLabel()}</button><h2>${esc(list.name)}</h2>
       <p>${esc(list.note)}</p><div class="routes">${[['edit',tr('编辑','Edit')],['copy',tr('复制','Duplicate')],['remove',tr('删除','Delete')],['csv','Letterboxd CSV ↓'],['random',tr('随机一部','Random')]].map(([k,v])=>`<button data-op="${k}">${v}</button>`).join('')}</div>
-      <div class="tool-grid">${searchBox(t('bfFText'),listQuery)}<span class="muted"></span></div>
+      <div class="tool-grid">${searchBox(t('bfFText'),listQuery)}
+        <select data-list-sort aria-label="${tr('片单排序','Sort list')}">
+        ${[['',tr('自定义顺序','Manual order')],['year',tr('年份 · 新到旧','Newest films')],['rt',tr('片长 · 短到长','Shortest first')],['director',tr('导演姓名','Director name')]].map(([k,v])=>opt(k,v,collectionSort)).join('')}</select></div>
+      <div class="explore-row"><div class="switches"><button data-layout="grid">${tr('网格','Grid')}</button><button data-layout="list">${tr('列表','List')}</button></div>
+        <span class="muted" data-size></span></div>
       <div class="collection-films"></div>`;
     const op=k=>root.querySelector('[data-op="'+k+'"]');
     root.querySelector('[data-back]').onclick=()=>{currentList='';renderMyLists();};
     op('edit').onclick=()=>editList(list);
-    op('copy').onclick=()=>storeLists([newList(list.name+tr(' 副本',' copy'),list.keys.slice(),list.note),...lists]);
+    op('copy').onclick=()=>storeLists([{...newList(list.name+tr(' 副本',' copy'),list.keys.slice(),list.note),cover:list.cover},...lists]);
     op('remove').onclick=()=>{
       if (confirm(tr('确认删除片单「','Delete “')+list.name+tr('」？','”?'))) storeLists(lists.filter(x=>x!==list));
     };
@@ -352,25 +428,55 @@
     op('csv').disabled=!csv.length;
     op('csv').textContent+=' ('+csv.length+')';
     op('csv').onclick=()=>download('cahiers-list.csv',M.letterboxdCSV(ix,csv),'text/csv;charset=utf-8');
+    const wall=root.querySelector('.collection-films');
+    const sort=root.querySelector('[data-list-sort]');
+    sort.value=collectionSort;
+    sort.onchange=()=>{collectionSort=sort.value;draw();};
+    root.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{
+      collectionGrid=b.dataset.layout==='grid';
+      persist('cdr-collection-grid',collectionGrid);
+      draw();
+    });
+    const F=ix.data.films;
+    const author=i=>directorCredits(F[i]).map(creditName).join(', ');
     function draw() {
-      const pool=ids.filter(i=>filmMatches(ix.data.films[i],M.norm(listQuery)));
+      const pool=ids.filter(i=>filmMatches(F[i],M.norm(listQuery)));
+      if (collectionSort==='director') pool.sort((a,b)=>author(a).localeCompare(author(b),L.lang));
+      if (collectionSort==='year') pool.sort((a,b)=>(+F[b].year||0)-(+F[a].year||0));
+      if (collectionSort==='rt') pool.sort((a,b)=>(F[a].rt||Infinity)-(F[b].rt||Infinity));
       op('random').disabled=!pool.length;
       op('random').onclick=()=>drawFilm(pool);
-      root.querySelector('.tool-grid span').textContent=listCount(pool.length)+' / '+list.keys.length;
-      root.querySelector('.collection-films').innerHTML=pool.map(i=>`<div class="list-entry">${compactFilm(i)}
-        <div class="reorder">${['↑','↓','×'].map((v,n)=>`<button data-move="${n}" data-i="${i}" aria-label="${tr(['上移','下移','移除'],['Move up','Move down','Remove'])[n]}">${v}</button>`).join('')}</div></div>`).join('');
-      root.querySelector('.collection-films').onclick=e=>{
-        const {move,i}=e.target.dataset;
-        if (move==null) return;
-        const keys=list.keys.slice(), pos=keys.indexOf(filmKey(ix.data.films[+i]));
-        if (move==='2') keys.splice(pos,1);
-        else {
-          const target=pool[pool.indexOf(+i)+(move==='0'?-1:1)];
-          if (target==null) return;
-          const other=keys.indexOf(filmKey(ix.data.films[target]));
-          [keys[pos],keys[other]]=[keys[other],keys[pos]];
-        }
+      root.querySelector('[data-size]').textContent=listCount(pool.length)+' / '+list.keys.length;
+      root.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.layout==='grid')===collectionGrid));
+      wall.classList.toggle('grid',collectionGrid);
+      const manual=!collectionSort && !listQuery.trim();
+      wall.innerHTML=pool.map((i,n)=>`<div class="list-entry" data-index="${i}">${collectionGrid?filmRow(i):compactFilm(i)}
+        <div class="reorder">
+        ${manual?`<span class="grip" aria-hidden="true" title="${tr('按住拖动','Hold to drag')}">⠿</span>
+        <button data-move="0" ${n?'':'disabled'} aria-label="${tr('上移','Move up')}">↑</button>
+        <button data-move="1" ${n+1===pool.length?'disabled':''} aria-label="${tr('下移','Move down')}">↓</button>`:''}
+        <button data-move="menu" aria-label="${tr('封面、复制与移动','Cover, copy and move')}">•••</button>
+        <button data-move="2" aria-label="${tr('移除','Remove')}">×</button></div></div>`).join('');
+      function move(i,to) {
+        const keys=list.keys.slice(), pos=keys.indexOf(filmKey(F[i]));
+        const end=to==null?-1:keys.indexOf(filmKey(F[to]));
+        if(pos<0 || (to!=null && end<0)) return;
+        const [key]=keys.splice(pos,1);
+        if(end>=0) keys.splice(end,0,key);
         updateList(list.id,{keys});
+      }
+      bindOrder(wall,move);
+      wall.onclick=e=>{
+        const action=e.target.dataset.move;
+        if (!action) return;
+        const i=+e.target.closest('.list-entry').dataset.index;
+        if (action==='menu') return listActions(list,i);
+        if (action==='2') return move(i);
+        const to=pool[pool.indexOf(i)+(action==='0'?-1:1)];
+        if (manual && to!=null) {
+          move(i,to);
+          root.querySelector(`[data-index="${i}"] [data-move="${action}"]`)?.focus({preventScroll:true});
+        }
       };
     }
     root.querySelector('input').oninput=e=>{listQuery=e.target.value;draw();};
@@ -1594,54 +1700,74 @@
       <div class="film-links">${links}${credit()}</div>
     </article>`;
   }
-  function setupDiscovery(sheet, fi) {
-    const films = ix.data.films, f = films[fi];
-    const skip = new Set([fi,...Array.from(sheet.querySelectorAll('[data-film]'), el=>+el.dataset.film)]);
-    const groups = [
-      ['p',tr('同一主编时期','Editorial era')], ['g',tr('同类型','Genre')],
-      ['c',tr('同地区','Region')], ['year',tr('同年代','Decade')]
-    ].map(([key,label]) => {
-      const pool = [];
-      if (f[key]?.length || (key === 'year' && f.year)) films.forEach((other,i) => {
-        if (!selected(other) || !other.img || skip.has(i)) return;
-        if (key === 'year' ? Math.floor(other.year/10) === Math.floor(f.year/10) :
-          other[key]?.some(code=>f[key].includes(code))) pool.push(i);
-      });
-      return {label,pool};
-    }).filter(g=>g.pool.length);
-    if (!groups.length) return;
-    const section = document.createElement('section');
-    section.className = 'discovery';
-    section.innerHTML = `<div class="explore-row"><h3>${tr('更多探索','Discover more')}</h3>
-      <button class="inline-link" data-next>${tr('换一组','Shuffle')} ↻</button></div>
-      <div class="switches">${groups.map((g,i)=>`<button data-group="${i}">${g.label}</button>`).join('')}</div>
-      <div class="more-films" aria-live="polite"></div>`;
-    const wall = section.querySelector('.more-films');
-    let previous = [], active = 0;
-    function show(i) {
-      active = i;
-      const pool = groups[i].pool;
-      const choices = pool.filter(id=>!previous.includes(id));
-      const next = [];
-      while (choices.length && next.length < 6) {
-        const r = Math.floor(Math.random()*choices.length);
-        next.push(choices[r]);
-        choices[r] = choices[choices.length-1];
-        choices.pop();
-      }
-      previous = next.concat(previous.filter(id=>pool.includes(id))).slice(0,6);
-      section.querySelectorAll('[data-group]').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
-      section.querySelector('[data-next]').hidden = pool.length <= 6;
-      wall.innerHTML = previous.map(filmRow).join('');
-      wall.scrollLeft = 0;
-    }
-    section.onclick = e => {
-      const button = e.target.closest('button');
-      if (button?.hasAttribute('data-next')) show(active);
-      if (button?.hasAttribute('data-group') && active !== +button.dataset.group) show(+button.dataset.group);
-    };
-    show(0);
+  function setupDiscovery(sheet,fi) {
+    const films=ix.data.films, f=films[fi];
+    const skip=new Set([fi,...Array.from(sheet.querySelectorAll('[data-film]'),el=>+el.dataset.film)]);
+    const section=document.createElement('section');
+    section.className='discovery';
+    section.innerHTML=`<details><summary>${tr('相关影片','Related films')}</summary>
+      <div class="explore-row"><div class="switches"></div>
+      <button class="inline-link" data-next hidden>${tr('换一组','Shuffle')} ↻</button></div>
+      <div class="more-films" aria-live="polite">${t('loading')}</div></details>`;
     sheet.querySelector('.film-links').before(section);
+    const details=section.querySelector('details'), wall=section.querySelector('.more-films');
+    details.ontoggle=async()=>{
+      if (!details.open) return;
+      details.ontoggle=null;
+      const [shard,names]=await Promise.all([overviewFile(f),cachedFile('data/names.json')]);
+      const ballots=shard[f.db]?.ed||[];
+      const editors=ballots.length ? await cachedFile('data/editors.json') : {};
+      if (!section.isConnected) return;
+      const shared=new Map();
+      for (const {e,y} of ballots) {
+        for (const pick of editors.picks?.[e]||[]) {
+          const id=dbIndex.get(String(pick.db));
+          if (String(pick.y)===String(y) && id!=null) shared.set(id,e+' · '+y+tr(' 个人十佳',' personal picks'));
+        }
+      }
+      const years=new Set((f.r||[]).filter(annualRank).map(r=>String(r.y)));
+      const groups=[tr('综合','Closest'),tr('同一主编时期','Editorial era'),tr('同类型','Genre'),
+        tr('同地区','Region'),tr('同年代','Decade'),tr('编辑个人十佳','Editors’ picks')].map(label=>({label,pool:[]}));
+      const label=(key,code)=>names[key]?.[code]?.[tr(0,1)];
+      films.forEach((other,i)=>{
+        if (skip.has(i) || !selected(other)) return;
+        const match=k=>other[k]?.find(v=>f[k]?.includes(v));
+        const year=other.r?.find(r=>annualRank(r)&&years.has(String(r.y)))?.y;
+        const era=match('p'), genre=match('g'), region=match('c');
+        const decade=f.year && Math.floor(f.year/10)===Math.floor(other.year/10) && Math.floor(f.year/10)*10;
+        const reasons=[year && tr('同入选 ','Both in the ')+listName(String(year)),era && era+eraTag(era),genre && label('genres',genre),
+          region && label('countries',region),decade && decade+tr(' 年代','s'),shared.get(i)];
+        const score=(year?12:0)+(shared.has(i)?9:0)+(era?3:0)+(genre?2:0)+(region?2:0)+(decade?1:0);
+        if (!score) return;
+        const summary=reasons[0] || reasons[5] ||
+          [reasons[3],reasons[2],reasons[4],reasons[1]].filter(Boolean).slice(0,2).join(' · ');
+        reasons[0]=summary;
+        reasons.forEach((reason,j)=>{if(reason) groups[j].pool.push({i,score,reason});});
+      });
+      const tabs=section.querySelector('.switches'), shuffle=section.querySelector('[data-next]');
+      const available=groups.filter(g=>g.pool.length);
+      if (!available.length) { wall.textContent=tr('暂无相关影片','No related films found');return; }
+      tabs.innerHTML=available.map((g,j)=>`<button data-group="${j}">${g.label}</button>`).join('');
+      let active, previous=[], seen=new Set();
+      function show(j) {
+        const pool=available[j].pool;
+        if (active!==j) { previous=[]; seen.clear(); }
+        active=j;
+        if (seen.size===pool.length) seen.clear();
+        const priority=id=>previous.includes(id)?2:seen.has(id)?1:0;
+        const choices=pool.map(item=>({...item,rank:item.score+Math.random()}))
+          .sort((a,b)=>priority(a.i)-priority(b.i) || b.rank-a.rank).slice(0,6);
+        choices.forEach(item=>seen.add(item.i));
+        previous=choices.map(x=>x.i);
+        tabs.querySelectorAll('button').forEach((el,n)=>el.setAttribute('aria-pressed',n===j));
+        shuffle.hidden=pool.length<=6;
+        wall.innerHTML=choices.map(({i,reason})=>`<div class="related-item">${filmRow(i)}<p>${esc(reason)}</p></div>`).join('');
+        wall.scrollLeft=0;
+      }
+      tabs.onclick=e=>{if(e.target.dataset.group!=null) show(+e.target.dataset.group);};
+      shuffle.onclick=()=>show(active);
+      show(0);
+    };
   }
 
   const viewer = $('#poster-viewer');
@@ -2610,9 +2736,17 @@
         ${gap?'disabled':''}>${esc(y)}</button>`;
     }).join('')}</div>`;
   }
+  function fadeEdges(bar) {
+    function edges() {
+      bar.classList.toggle('has-before',bar.scrollLeft>1);
+      bar.classList.toggle('has-after',bar.scrollLeft+bar.clientWidth<bar.scrollWidth-1);
+    }
+    edges();
+    bar.addEventListener('scroll',edges,{passive:true});
+  }
   function wireRuler(bar,value,commit,preview) {
     const buttons = [...bar.children];
-    let drag, timer, manual=false, active;
+    let drag, timer, manual=false, active, suppressClick=false;
     const enabled = ()=>buttons.filter(b=>!b.disabled && !b.hidden);
     const center = b=>b.offsetLeft + b.offsetWidth/2 - bar.clientWidth/2;
     function mark(y,align=true) {
@@ -2642,8 +2776,10 @@
       timer=setTimeout(settle,160);
     };
     bar.onwheel=e=>{if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) manual=true;};
+    fadeEdges(bar);
     bar.onpointerdown=e=>{
       if (e.button!==0) return;
+      suppressClick=false;
       manual=true;
       if (e.pointerType==='mouse') drag={start:e.clientX,left:bar.scrollLeft};
     };
@@ -2659,11 +2795,12 @@
     bar.onpointerup=()=>{
       const moved=drag?.moved;
       drag=null;
-      if (moved) settle();
+      if (moved) { suppressClick=true; settle(); }
     };
     bar.onpointerleave=()=>{if (drag && !drag.moved) drag=null;};
     bar.onpointercancel=()=>{drag=null;};
     bar.onclick=e=>{
+      if (suppressClick && e.detail) return;
       manual=false;
       if (e.target.dataset.year) commit(e.target.dataset.year);
     };
@@ -2698,7 +2835,7 @@
     let last;
     trackScroll=()=>{
       if (!bar.isConnected || !root.closest('.active') || dialog.open) return;
-      const top = bar.getBoundingClientRect().bottom+28;
+      const top = dock.getBoundingClientRect().bottom+28;
       const current=groups.filter(g=>!g.hidden && g.getBoundingClientRect().top<=top).at(-1)||groups.find(g=>!g.hidden);
       if (current && last!==current) { last=current; mark(year(current)); }
     };
@@ -2748,10 +2885,11 @@
     const locate=y=>bars.children[y-min];
     if (focus && locate(+focus)) locate(+focus).focus({preventScroll:true});
     if (exact||interval||decade) scroller.scrollLeft=locate(Math.min(max,Math.max(min,Math.round((lo+hi)/2)))).offsetLeft-scroller.clientWidth/2;
+    fadeEdges(scroller);
+    fadeEdges(root.querySelector('.decade-strip'));
     const range=root.querySelector('.range-tools');
     function choose(a,b=a,era=false) {
       if (a>b) [a,b]=[b,a];
-      pushPage(location.href);
       interval=a!==b?[a,b]:null;
       $('#bf-era').value=era?String(a):'';
       $('#bf-year').value=!era && a===b && a?String(a):'';
@@ -3038,7 +3176,7 @@
     const year = params.get('top10'), editor = params.get('editor');
     const root = $('#list-content');
     $('#list-tabs').innerHTML = listNav(year ? 'top10' : 'editors');
-    root.textContent = t('loading');
+    if (!year || !root.querySelector('#list-year')) root.textContent = t('loading');
     const data = await cachedFile(year ? 'data/top10.json' : 'data/editors.json');
     if (request !== listRequest || !$('#tab-lists').classList.contains('active')) return;
     if (!Object.keys(data).length) {
@@ -3549,7 +3687,13 @@
     } else { $('#q').value = ''; showTab('search'); }
   }
   function navigateIndex(href) {
-    pushPage(href);
+    const annual = !dialog.open && $('#tab-lists.active #list-year') &&
+      new URL(href,location.href).searchParams.has('top10');
+    if (annual) {
+      history.replaceState(current,'',href);
+      return renderLists();
+    }
+    else pushPage(href);
     if (dialog.open) dialog.close();
     restoreView();
   }
@@ -3567,7 +3711,6 @@
     (id) =>
       ($(id).onchange = () => {
         if (bState.mode==='f' && (id==='#bf-year'||id==='#bf-era')) {
-          pushPage(location.href);
           interval=null;
           $(id==='#bf-year'?'#bf-era':'#bf-year').value='';
         }
