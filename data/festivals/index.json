@@ -1,18 +1,20 @@
 [
  {
-  "id": "iffr-2027",
-  "name": "鹿特丹国际电影节 2027",
-  "file": "iffr-2027.json",
-  "name_en": "International Film Festival Rotterdam 2027",
-  "start": "2027-01-28",
-  "end": "2027-02-07",
-  "city": "荷兰鹿特丹",
-  "city_en": "Rotterdam, Netherlands",
-  "site": "https://iffr.com/",
-  "films": 484,
-  "listed": 40,
-  "images": 218,
-  "badge": "IFFR 2027"
+  "id": "mcw-2027",
+  "name": "蒙特利尔影评人周 2027",
+  "file": "mcw-2027.json",
+  "name_en": "Montréal Critics’ Week 2027",
+  "start": "2027-01-15",
+  "end": "2027-01-21",
+  "city": "加拿大蒙特利尔",
+  "city_en": "Montréal, Canada",
+  "site": "https://www.semainedelacritique.ca/",
+  "note": "第 3 届蒙特利尔影评人周 · Cinéma du Musée",
+  "note_en": "3rd Montréal Critics’ Week · Cinéma du Musée",
+  "films": 26,
+  "listed": 5,
+  "images": 24,
+  "badge": "MCW 2027"
  },
  {
   "id": "sundance-2027",
@@ -29,5 +31,20 @@
   "films": 201,
   "listed": 9,
   "images": 146
+ },
+ {
+  "id": "iffr-2027",
+  "name": "鹿特丹国际电影节 2027",
+  "file": "iffr-2027.json",
+  "name_en": "International Film Festival Rotterdam 2027",
+  "start": "2027-01-28",
+  "end": "2027-02-07",
+  "city": "荷兰鹿特丹",
+  "city_en": "Rotterdam, Netherlands",
+  "site": "https://iffr.com/",
+  "films": 484,
+  "listed": 40,
+  "images": 218,
+  "badge": "IFFR 2027"
  }
 ]

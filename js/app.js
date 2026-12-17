@@ -1668,7 +1668,9 @@
     const read = m => cachedFile('data/festivals/'+m.file);
     const credit = `<p class="muted">${tr('海报和剧照来自','Posters and stills from')} <a href="https://www.themoviedb.org/">TMDB</a></p>`;
     if (!meta) {
-      const cards = await Promise.all(index.map(async m=>festivalBanner(m,(await read(m)).films || [],false)));
+      // ISO opening dates sort chronologically. Keep undated editions last.
+      const ordered = [...index].sort((a,b) => (a.start || '9999-12-31').localeCompare(b.start || '9999-12-31'));
+      const cards = await Promise.all(ordered.map(async m=>festivalBanner(m,(await read(m)).films || [],false)));
       if (version === festivalVersion) root.innerHTML = `<div class="archive-title"><h1>${t('tabFest')}</h1></div>${cards.join('')}${credit}`;
       return;
     }

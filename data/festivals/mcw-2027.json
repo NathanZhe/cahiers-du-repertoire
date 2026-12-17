@@ -1,0 +1,271 @@
+{
+ "name": "蒙特利尔影评人周 2027",
+ "url": "https://www.semainedelacritique.ca/",
+ "updated": "2026-12-16",
+ "films": [
+  {
+   "title": "Fire Flies",
+   "orig": "",
+   "director": "Zheng Lu Xinyuan",
+   "section": "Start Your Engines",
+   "d": [
+    1643
+   ],
+   "zh": "咒语",
+   "tmdb": 1748850,
+   "p": "/90Gfy4sXTiwUHSkH1c2acYCPd5h.jpg"
+  },
+  {
+   "title": "L'odeur du diesel",
+   "orig": "",
+   "director": "Simon Larochelle",
+   "section": "Start Your Engines",
+   "d": [],
+   "tmdb": 1870448,
+   "p": "/z4BL6Rx0YFu85uqgxoB5sUDxjih.jpg"
+  },
+  {
+   "title": "In Which Annie Gives It Those Ones",
+   "orig": "",
+   "director": "Pradip Krishen",
+   "section": "Restored Cinema",
+   "d": [],
+   "tmdb": 364875,
+   "p": "/74Qf7TOJR2w0ekWWp0hja3tF7Dc.jpg",
+   "bd": "/wAGZuwqS8NVMVaW6fz3PB5TJjv2.jpg"
+  },
+  {
+   "title": "Put Down",
+   "orig": "",
+   "director": "Nora Rosenthal",
+   "section": "Circular ruins",
+   "d": [],
+   "tmdb": 1811032,
+   "p": "/Avu88yWcuyfmJJnAaO3lddjjDLw.jpg"
+  },
+  {
+   "title": "Tycoon",
+   "orig": "",
+   "director": "Charlotte Zhang",
+   "section": "Circular ruins",
+   "d": [],
+   "tmdb": 1599497,
+   "p": "/4d3NVEyqTEyxjZ99PIrHFc50lB7.jpg",
+   "bd": "/fdTXbg2bOAhzFpWqfDjZlY7CZWC.jpg"
+  },
+  {
+   "title": "Drinking and Driving",
+   "orig": "",
+   "director": "Jillian Frank, Avalon Fast",
+   "section": "Circular ruins",
+   "d": [],
+   "tmdb": 1423316,
+   "p": "/yHsuEK8MdSRO1MMbJvllYgI8idI.jpg",
+   "bd": "/8RpHcEaNlDVKYpQUkLGQYJncfto.jpg"
+  },
+  {
+   "title": "Life of Jorge Luis Borges",
+   "orig": "Biografía de Jorge Luis Borges",
+   "director": "Mariano Llinás",
+   "section": "Special Presentation",
+   "d": [
+    446
+   ],
+   "tmdb": 1736494,
+   "p": "/iKCuDrDTeZL0EzkZsIoSaHiuMxN.jpg",
+   "bd": "/njAKIRAbuteJmFR4Spi4eZreIpF.jpg"
+  },
+  {
+   "title": "Amid Mounting Evidence",
+   "orig": "",
+   "director": "Sarah Foulkes",
+   "section": "Through the Threshold",
+   "d": [],
+   "tmdb": 1823558
+  },
+  {
+   "title": "ZZZZZZZZZZZ",
+   "orig": "",
+   "director": "Anna Joos",
+   "section": "Through the Threshold",
+   "d": [],
+   "tmdb": 1870452
+  },
+  {
+   "title": "new folk song",
+   "orig": "",
+   "director": "Luke Donovan",
+   "section": "Through the Threshold",
+   "d": [],
+   "tmdb": 1751592,
+   "p": "/8sCPULVmHkygTCUgimw70jSPfEG.jpg",
+   "bd": "/nHmLSPFTPvxIDfdcVUlJbLg37Cj.jpg"
+  },
+  {
+   "title": "Realm",
+   "orig": "",
+   "director": "Kurt Walker",
+   "section": "Through the Threshold",
+   "d": [],
+   "tmdb": 1843327,
+   "p": "/9fRts5yQS7lo9VMY94R8i2C55rV.jpg"
+  },
+  {
+   "title": "After Image",
+   "orig": "",
+   "director": "Rita Ferrando",
+   "section": "Through the Threshold",
+   "d": [],
+   "tmdb": 1748828,
+   "p": "/unXwBXKntazerJ7QsiAZIAsS4oN.jpg"
+  },
+  {
+   "title": "Parmi les fleurs entre montagnes et rivière se trouve la maison du bonheur",
+   "orig": "",
+   "director": "Emma Roufs",
+   "section": "Through the Threshold",
+   "d": [],
+   "tmdb": 1870467,
+   "bd": "/k5ckeqZTulqRMdb0ZXY4ckmtSha.jpg"
+  },
+  {
+   "title": "Masao Adachi Takes a Passport Photo",
+   "orig": "足立正生、パスポート写真を撮る",
+   "director": "Kamal Aljafari",
+   "section": "Through the Threshold",
+   "d": [
+    1123
+   ],
+   "tmdb": 1743616,
+   "p": "/pD9kqBftUlB2LzzyOdV7jgWIvzK.jpg",
+   "bd": "/a31pAUSU1spjhMOfNAbgDoaduQT.jpg"
+  },
+  {
+   "title": "The Address Book",
+   "orig": "",
+   "director": "Mustafa Uzuner",
+   "section": "The Art of Speech",
+   "d": [],
+   "tmdb": 1748844,
+   "p": "/7BpewpdUVKOKdrjd2TJ0yX9JrfB.jpg"
+  },
+  {
+   "title": "Foreign Travel",
+   "orig": "Auslandsreise",
+   "director": "Ted Fendt",
+   "section": "The Art of Speech",
+   "d": [
+    1479
+   ],
+   "tmdb": 1616882,
+   "p": "/amJ69kbUvUhOCAvgL7MpUETtLYk.jpg",
+   "bd": "/zask570HbYPXlbFhiKbpaMJp3HB.jpg"
+  },
+  {
+   "title": "What Can't Be Mentioned",
+   "orig": "",
+   "director": "Dan Sallitt",
+   "section": "The Art of Speech",
+   "d": [],
+   "tmdb": 1528717,
+   "p": "/9HQyK6RJSc4SpwYFDs0DfyBTUb9.jpg",
+   "bd": "/2UYGNThQEsmn6c6yLgMhTESRGqo.jpg"
+  },
+  {
+   "title": "The Rib of the Greater Bay Area",
+   "orig": "大湾区之肋",
+   "director": "Zhou Tao",
+   "section": "Vanishing Landscapes",
+   "d": [],
+   "tmdb": 1627962,
+   "p": "/f8vbcGqWuM6JTd4g2QFdJMoYgDs.jpg",
+   "bd": "/k6lCjhMropGI4ESAQMeo5JO9wBE.jpg",
+   "zh": "大湾区之肋"
+  },
+  {
+   "title": "How to Listen to Fountains",
+   "orig": "Ako počúvať fontány",
+   "director": "Eva Sajanová",
+   "section": "Vanishing Landscapes",
+   "d": [],
+   "tmdb": 1537269,
+   "p": "/u3SxdFfBEife7glBTsIxWl4xfSL.jpg"
+  },
+  {
+   "title": "Tomorrow a Long Time Ago",
+   "orig": "Morgen vor langer Zeit",
+   "director": "Luise Donschen",
+   "section": "Vanishing Landscapes",
+   "d": [],
+   "tmdb": 1431129,
+   "p": "/xQcsixJ2Vay8ptSFISfcPv2xOUN.jpg",
+   "bd": "/9N6MvJrYvozidRcZ98CJ68EOIu4.jpg"
+  },
+  {
+   "title": "L'heure fœtale",
+   "orig": "",
+   "director": "Dorothée Gingras-Bernardin",
+   "section": "In Limbo",
+   "d": [],
+   "tmdb": 1870458,
+   "p": "/dgi1jg0VXpPwKgqhRnSfHOf3Oq7.jpg",
+   "bd": "/eI90BPvaiKvp14ATKMFnmnYRPz4.jpg"
+  },
+  {
+   "title": "Wind Gap",
+   "orig": "",
+   "director": "Zheng Lu Xinyuan",
+   "section": "In Limbo",
+   "d": [
+    1643
+   ],
+   "tmdb": 1645621,
+   "p": "/li9dn8DU8U4Ck5ozUUGeA1QNPkd.jpg",
+   "bd": "/dqciqv4F1EZSLS3v2ryQhu7X33O.jpg",
+   "zh": "风口"
+  },
+  {
+   "title": "Masayume",
+   "orig": "まさゆめ",
+   "director": "Nao Yoshigai",
+   "section": "In Limbo",
+   "d": [],
+   "tmdb": 1578170,
+   "p": "/6eMAlEUz2SwIoJsIyuG2UnOG8iW.jpg",
+   "bd": "/fVTa5TLNTw7rBoW56S882ioYBfR.jpg"
+  },
+  {
+   "title": "Sous les mêmes nuages",
+   "orig": "",
+   "director": "Jérémi Roy",
+   "section": "Partition of the Perceptible",
+   "d": [],
+   "tmdb": 1735475,
+   "p": "/vYmcLQzsQAVu9gkSTIIEzZ24bjw.jpg"
+  },
+  {
+   "title": "Car la lune",
+   "orig": "",
+   "director": "Éric Baudelaire",
+   "section": "Partition of the Perceptible",
+   "d": [],
+   "tmdb": 1748770,
+   "p": "/nnmaQXVUqd9glsE9xAAget5ut2f.jpg",
+   "bd": "/yaSz3oTux37iNG0rQrY688sI1ZY.jpg"
+  },
+  {
+   "title": "Merci d'être venu",
+   "orig": "",
+   "director": "Alain Cavalier",
+   "section": "Partition of the Perceptible",
+   "d": [
+    26
+   ],
+   "zh": "感谢你能来",
+   "k": "db:38424781",
+   "tmdb": 1670563,
+   "p": "/sg8u5F3cTrDl6UM0InfbXwVlkeL.jpg",
+   "bd": "/uxUwpYPlFSidyaF7g4NyZvpoksE.jpg"
+  }
+ ]
+}
