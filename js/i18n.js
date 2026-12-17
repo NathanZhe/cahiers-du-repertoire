@@ -6,7 +6,7 @@
   const S = {
     zh: {
       unsupported: '不支持链接搜索，请输入片名或导演名',
-      recentTitle: '最近查询', emptySearch: '暂未找到匹配记录',
+      viewed: '最近浏览', watchTitle: '我的想看', recentTitle: '最近查询', emptySearch: '暂未找到匹配记录',
       emptyHelp: '试试影片原名、英文译名或导演姓名。未收录可能与译名、资料进度或影片尚未获评有关，不能据此判断为差评。',
       yearMismatch: (title, year) => `未找到 ${year} 年的《${title}》，以下是其他年份的匹配结果。`,
       surprise: '随机一部', listGuide: '关于历年榜单',
@@ -57,7 +57,7 @@
     },
     en: {
       unsupported: "Links aren't supported. Please enter a film title or director name.",
-      recentTitle: 'Recent searches', emptySearch: 'No matching records',
+      viewed: 'Recently viewed', watchTitle: 'My watchlist', recentTitle: 'Recent searches', emptySearch: 'No matching records',
       emptyHelp: 'Try the original title, an English title or the director’s name. Titles vary and coverage is incomplete. A missing entry does not imply a negative review.',
       yearMismatch: (title, year) => `No match for “${title}” in ${year}. Showing other years.`,
       surprise: 'Pick a film', listGuide: 'About the lists',

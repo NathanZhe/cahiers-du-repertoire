@@ -178,7 +178,7 @@
   let openedAt = 0, enterTimer = 0;
   if (detailBody) new MutationObserver((records) => {
     const added = records.flatMap((r) => [...r.addedNodes]).filter((n) => n.nodeType === 1);
-    const opening = !dlg.classList.contains('anim-in') && added.some((n) => n.matches('article'));
+    const opening = !dlg.classList.contains('anim-in') && added.some((n) => n.parentElement === detailBody && n.matches('.film-sheet'));
     if (opening) {
       openedAt = performance.now();
       dlg.classList.add('anim-in');
