@@ -2682,15 +2682,13 @@
     const bar=root.querySelector('.ruler');
     if (!bar) return;
     const year=g=>g.dataset.pickYear;
-    function jump(y,replace=false) {
+    const dock=bar.closest('.year-dock');
+    function jump(y) {
       const group=groups.find(g=>year(g)===y && !g.hidden);
       if (!group) return;
-      const url=new URL(location.href);
-      if (url.searchParams.get('year')!==y) {
-        url.searchParams.set('year',y);
-        if (replace) setURL({year:y});
-        else pushPage(url);
-      }
+      // A year is a position within the same editor page.
+      setURL({year:y});
+      group.style.setProperty('--dock-height', dock.offsetHeight+'px');
       const details=group.matches('details')?group:group.querySelector('details');
       details.open=true;
       mark(y);
@@ -2705,7 +2703,7 @@
       if (current && last!==current) { last=current; mark(year(current)); }
     };
     const requested=new URLSearchParams(location.search).get('year');
-    if (requested) jump(requested,true);
+    if (requested) jump(requested);
     return jump;
   }
 

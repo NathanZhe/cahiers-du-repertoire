@@ -3359,6 +3359,30 @@ body.cover #tab-search .row #batchToggle {
 :where(html[data-theme="dark"]) .programme-art { background-size: min(22%, 64px) auto, auto, auto; }
 #detail-body .poster.big.none { color: transparent; }
 
+/* Match the poster stock and line weight with a portrait frame. */
+.director-grid .brow .avatar.ini {
+  position:relative;
+  color:transparent;
+  --portrait-ink:#8a7f62;
+  background:
+    repeating-linear-gradient(135deg, #0000 0 9px, #8a7f620d 9px 10px),
+    linear-gradient(160deg, #efe8d6, #e4dcc6);
+}
+html[data-theme="dark"] .director-grid .brow .avatar.ini {
+  --portrait-ink:#9b9278;
+  background:
+    repeating-linear-gradient(135deg, #0000 0 9px, #ffffff08 9px 10px),
+    linear-gradient(160deg, #2c2a24, #22201b);
+}
+.director-grid .avatar.ini::before {
+  content:"";
+  position:absolute;
+  width:min(42%, 72px);
+  aspect-ratio:1;
+  background:var(--portrait-ink);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='1.6'%3E%3Crect x='10' y='10' width='44' height='44' rx='3'/%3E%3Ccircle cx='32' cy='26' r='7.5'/%3E%3Cpath d='M18 49c0-15 28-15 28 0'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
 /* Contextual navigation, active filters and discovery */
 .explore-row, #filter-chips, #director-filter, .decade-jumps, .missing .routes {
   display: flex;
@@ -3562,7 +3586,7 @@ body.cover #tab-search .row #batchToggle {
 .programme summary small { color:var(--muted); font:normal 14px Georgia,serif; }
 .programme summary::marker,.editor-picks summary::marker { color:var(--muted); font-size:13px; }
 .programme details:not([open]),.editor-picks section { border-bottom:1px solid var(--line); }
-.editor-picks section { scroll-margin-top:16px; }
+
 .editor-picks summary { font-size:24px; }
 .annual-link:not(:empty) { margin:-5px 0 16px; font-size:14px; }
 .year-strip { margin:0 0 26px; gap:4px 16px; }
@@ -3745,7 +3769,7 @@ body.cover #tab-search .row #batchToggle {
 .year-dock strong { max-width:24%; font:700 17px var(--serif); overflow-wrap:anywhere; }
 .year-dock .ruler { flex:1; margin:0; }
 .year-dock .ruler button { height:52px; }
-[data-pick-year] { scroll-margin-top:78px; }
+[data-pick-year] { scroll-margin-top:calc(var(--dock-height, 53px) + 16px); }
 .time-tools,.range-tools:not([hidden]) { display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; }
 #film-time { margin:16px 0 20px; }
 .time-tools { min-height:38px; font-size:13px; }
