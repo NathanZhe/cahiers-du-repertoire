@@ -18,7 +18,7 @@
       } catch {}
     </script>
     <link rel="icon" type="image/svg+xml" href="assets/wordmark.svg?v=13" />
-    <link rel="stylesheet" href="css/style.css?v=26" />
+    <link rel="stylesheet" href="css/style.css?v=27" />
     <link rel="stylesheet" href="css/motion.css?v=10" />
   </head>
   <body>
@@ -127,7 +127,11 @@
           <select aria-label="中好评时期 / Editorial era" class="extra" id="bf-period" hidden></select>
           <select aria-label="排序 / Sort" id="bf-sort"></select>
         </div>
-        <div id="bf-count" aria-live="polite" class="muted"></div>
+        <div id="filter-chips"></div>
+        <div class="explore-row">
+          <div id="bf-count" aria-live="polite" class="muted"></div>
+          <button class="draw-film" id="random-result" data-i18n="surprise" hidden></button>
+        </div>
         <div id="bf-list"></div>
       </section>
       <section class="panel" id="tab-lists">
@@ -142,7 +146,10 @@
         <div id="about"></div>
       </section>
       <section class="panel" id="tab-watch">
-        <h2 data-zh="我的想看" data-en="My watchlist"></h2>
+        <div class="explore-row">
+          <h2 data-zh="我的想看" data-en="My watchlist"></h2>
+          <button class="draw-film" id="random-watch" data-i18n="surprise" hidden></button>
+        </div>
         <p id="watch-note"></p>
         <div id="watch-links"></div>
         <div class="export-watch">
@@ -184,8 +191,8 @@
     </dialog>
     <footer class="wrap muted" id="foot"></footer>
     <script src="js/match.js?v=24"></script>
-    <script src="js/i18n.js?v=25"></script>
-    <script src="js/app.js?v=25"></script>
+    <script src="js/i18n.js?v=26"></script>
+    <script src="js/app.js?v=26"></script>
     <script src="js/motion.js?v=10"></script>
   </body>
 </html>

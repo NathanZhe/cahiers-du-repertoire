@@ -6,6 +6,11 @@
   const S = {
     zh: {
       unsupported: '不支持链接搜索，请输入片名或导演名',
+      recentTitle: '最近查询', emptySearch: '暂未找到匹配记录',
+      emptyHelp: '试试影片原名、英文译名或导演姓名。未收录可能与译名、资料进度或影片尚未获评有关，不能据此判断为差评。',
+      yearMismatch: (title, year) => `未找到 ${year} 年的《${title}》，以下是其他年份的匹配结果。`,
+      surprise: '随机一部', listGuide: '关于历年榜单',
+      listNotes: ['1951–1968 年部分榜单另收录第 11 名起的扩展十佳。','1969–1980 年《电影手册》未评选年度十佳。','本站暂缺 2003 年年度榜单资料。','年代十佳独立于年度榜，目前部分年代榜尚未收录完整。','沿用原榜并列名次，部分年份超过十部影片。'],
       coverLabel: '封面', dailyStill: '每日剧照', shuffleStill: '随机', todayStill: '回到今日',
       randomStill: '随机剧照', viewStill: '查看影片详情 · ',
       credit: '影片简介、海报与剧照来自 TMDB，本站未获 TMDB 认可或认证。',
@@ -52,6 +57,11 @@
     },
     en: {
       unsupported: "Links aren't supported. Please enter a film title or director name.",
+      recentTitle: 'Recent searches', emptySearch: 'No matching records',
+      emptyHelp: 'Try the original title, an English title or the director’s name. Titles vary and coverage is incomplete. A missing entry does not imply a negative review.',
+      yearMismatch: (title, year) => `No match for “${title}” in ${year}. Showing other years.`,
+      surprise: 'Pick a film', listGuide: 'About the lists',
+      listNotes: ['Some lists from 1951 to 1968 include extended rankings from 11th place onward.','Cahiers published no annual lists from 1969 to 1980.','The 2003 list is missing from this archive.','Decade lists are separate from annual lists. Some are incomplete.','Tied ranks are preserved, so some years have more than ten films.'],
       coverLabel: 'Cover', dailyStill: 'Daily still', shuffleStill: 'Shuffle', todayStill: 'Today',
       randomStill: 'Random still', viewStill: 'View film · ',
       credit: 'Film stills from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.',
