@@ -11,21 +11,21 @@
   const ease = 'cubic-bezier(.2,.8,.2,1)';
 
   /* 1. Scroll reveal: cards rise in, a few at a time, as they enter the view. */
-  const REVEAL = '.tile, .programme-card, .fest-person, .programme-list li, .editor-grid > *, .stat-bars, .ranking, .decades, .stat-facts > div, .metrics > div, .brow';
+  const REVEAL = '.tile, .programme-card, .fest-person, .programme-list li, .stat-bars, .ranking, .decades, .stat-facts > div, .metrics > div, .brow';
   let batch = 0, batchTimer = 0;
   const shown = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       const el = e.target;
       shown.unobserve(el);
-      el.style.setProperty('--rv', Math.min(batch++, 12));
+      el.style.setProperty('--rv', Math.min(batch++, 2));
       clearTimeout(batchTimer);
       batchTimer = setTimeout(() => (batch = 0), 120);
       requestAnimationFrame(() => el.classList.add('rv-in'));
       if (el.matches('.stat-bars, .decades')) grow(el);
       count(el);
     }
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+  }, { rootMargin: '0px 0px 12% 0px', threshold: 0.01 });
   function prime(node) {
     if (!(node instanceof Element)) return;
     const list = node.matches(REVEAL) ? [node] : [];
