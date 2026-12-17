@@ -3604,3 +3604,106 @@ body.cover #tab-search .row #batchToggle {
   .personal-tabs { gap:18px; }
   .personal-tabs button { font-size:17px; }
 }
+
+/* Library: directors, film previews and portable backups */
+.director-row,.fav-head,.compare-tools,.pair-count {
+  display:flex; align-items:center; gap:12px; min-width:0;
+}
+.director-row { border-top:1px solid var(--line); }
+#tab-browse .director-row .brow { min-width:0; border:none; flex:1; }
+.star {
+  display:inline-grid; place-items:center; flex:none; vertical-align:middle;
+  width:34px; height:34px; border-radius:50%; color:var(--fg); background:var(--card);
+  border:1px solid var(--line); padding:0; cursor:pointer;
+}
+.star svg { stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; fill:none; }
+.star[aria-pressed=true] { background:#211e18; color:var(--y); }
+.star[aria-pressed=true] svg { fill:currentColor; }
+.star:hover,.star:focus-visible { border-color:var(--accent); }
+@media (hover:hover) {
+  :is(.director-row,.dhead,.result-director):not(:hover,:focus-within) .star[aria-pressed=false] { opacity:0; pointer-events:none; }
+}
+#library-tools { border-top:1px solid var(--line); margin-top:28px; padding-top:10px; }
+#backup-tools { flex-wrap:wrap; }
+#favorites a,.ballots a,.compare-tools a,.editor-comparison a,.inclusion a {
+  text-decoration:underline; text-underline-offset:4px;
+}
+#favorites select,.compare-tools select {
+  width:min(100%,320px); min-width:0; height:44px; box-sizing:border-box;
+  background:var(--card); border:1px solid var(--line); color:var(--fg); font:inherit; padding:0 10px; border-radius:5px;
+}
+.favorite-grid,.comparison-grid,.fav-previews,.pair-lists {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px;
+}
+#favorites .explore-row { margin-bottom:20px; }
+.favorite-grid>article p { margin:10px 0; }
+.favorite-grid>article { border:1px solid var(--line); border-radius:9px; background:var(--card); padding:20px; }
+.fav-head>div { flex:1; min-width:0; overflow-wrap:anywhere; }
+.fav-head .author { font-size:19px; text-align:left; }
+.fav-head small { display:block; }
+.fav-head small,.favorite-grid p,.career p { color:var(--muted); font-size:14px; line-height:1.7; }
+.fav-previews { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.fav-previews .rank-label { display:none; }
+.fest-banner .fest-favorites { display:block; color:var(--y); margin:6px 0; font-weight:bold; }
+.fest-star { color:var(--accent); }
+.career,.inclusion { margin:0 0 18px; color:var(--muted); font-size:14px; }
+.career summary,.inclusion summary { width:fit-content; cursor:pointer; padding:6px 0; }
+.career button {
+  display:grid; grid-template-columns:54px minmax(0,1fr) auto; gap:12px; align-items:center;
+  padding:9px 4px; width:100%; text-align:left; color:inherit; font-variant-numeric:tabular-nums;
+}
+.career button:is(:hover,[aria-pressed=true]) { background:var(--card); color:var(--fg); text-decoration:underline; }
+.career button small { font-size:13px; }
+.career i,.career b { height:12px; display:block; background:var(--muted); border-radius:2px; }
+.career b { background:var(--y); }
+.inclusion ul { padding-left:20px; line-height:2; }
+.inclusion a { color:var(--fg); }
+/* Editorial comparisons and individual annual lists */
+.compare-tools { flex-wrap:wrap; margin-bottom:22px; }
+.comparison,.ballots { overflow-wrap:anywhere; }
+.comparison details,.ballots details { border-top:1px solid var(--line); margin:0; }
+.comparison summary,.ballots summary {
+  cursor:pointer; padding:16px 0; color:var(--fg); font: bold 19px/1.45 var(--serif);
+}
+:is(.comparison,.ballots) summary::marker { color:var(--muted); font-size:12px; }
+:is(.comparison,.ballots) details[open]>summary::marker { color:var(--accent); }
+.comparison-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px 14px; margin:10px 0 32px; }
+.pair-count { justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); }
+.pair-count span,.pair-count kbd { white-space:nowrap; }
+.pair-lists .ranked li,.ballots .ranked li { grid-template-columns:48px 54px minmax(0,1fr); gap:10px; padding-block:12px; }
+:is(.pair-lists,.ballots) .place { font-size:25px; }
+:is(.pair-lists,.ballots) .list-title { font-size:18px; }
+:is(.pair-lists,.ballots) :is(.list-by,.original) { font-size:14px; }
+#annual-tabs:not(:empty) { margin-bottom:20px; }
+.votes { margin-top:18px; }
+.votes summary { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.votes summary b,.votes summary small { font:14px/1.6 system-ui,sans-serif; color:var(--muted); white-space:nowrap; }
+.votes summary b::after { content:' ＋'; }
+.votes details[open] b::after { content:' −'; }
+.votes summary small { border-bottom:2px solid var(--y); }
+.votes p { line-height:2; }
+#keys-help { max-width:min(420px,92vw); padding:24px; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:10px; }
+#keys-help button { float:right; font-size:22px; }
+#keys-help h2 { margin:0 32px 16px 0; }
+#keys-help::backdrop { background:#0009; }
+#keys-help kbd { font-size:16px; }
+@media(max-width:800px) {
+  .favorite-grid,.pair-lists { grid-template-columns:minmax(0,1fr); }
+  .comparison-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:580px) {
+  .comparison-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .favorite-grid>article { padding:12px; }
+  .personal-tabs { gap:5px 12px; }
+  .personal-tabs button { font-size:15px; }
+  .personal-tabs small { font-size:12px; }
+  html[lang=en] .personal-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:6px; }
+  html[lang=en] .personal-tabs button { font:600 13px/1.25 system-ui,sans-serif; padding:4px 0 8px; }
+  html[lang=en] .personal-tabs small { display:block; margin-top:4px; }
+  .favorite-grid>article p { font-size:13px; }
+  .director-row { gap:4px; }
+  .career button { gap:6px; font-size:13px; }
+  .career button small { font-size:11px; }
+  .votes summary { font-size:16px; }
+  .votes summary b { font-size:12px; }
+}
