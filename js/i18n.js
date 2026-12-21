@@ -42,7 +42,7 @@
         ],
         [
           "海报、剧照、简介和导演照片来自哪里？",
-          "简介、海报与剧照通过 TMDB 公开接口获取，海报版权属于片方或发行方。导演资料来自 Wikidata（公共领域 CC0）。导演照片来自 Wikimedia Commons，版权归各摄影者，按各自许可证使用。"
+          "简介、海报与剧照通过 TMDB 公开接口获取，海报版权属于片方或发行方。导演资料来自 Wikidata（公共领域 CC0）。导演照片来自 Wikimedia Commons，版权归各摄影者，按各自许可证使用；Commons 没有照片的导演使用 TMDB 人物照。本站使用 TMDB API，但未获 TMDB 认可或认证。"
         ],
         [
           "我们不做哪些事？",
@@ -93,7 +93,7 @@
         ],
         [
           "Where do the posters, stills, synopses and portraits come from?",
-          "Posters, film stills and synopses come from TMDB. Poster rights belong to the producers or distributors. Director data comes from Wikidata (CC0). Portraits from Wikimedia Commons belong to their photographers and are used under their respective licences."
+          "Posters, film stills and synopses come from TMDB. Poster rights belong to the producers or distributors. Director data comes from Wikidata (CC0). Portraits from Wikimedia Commons belong to their photographers and are used under their respective licences; directors without a Commons photo use their TMDB profile picture. This product uses the TMDB API but is not endorsed or certified by TMDB."
         ],
         [
           "What does this site exclude?",

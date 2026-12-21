@@ -183,7 +183,7 @@ for x in F:
     for i in x['d']: _by[i].append(x)
 for i, d in enumerate(D):
     fs = _by[i]; ys = sorted(x['year'] for x in fs if x['year'])
-    if d['n'] == len(fs): continue
+    # 作品数没变也要重算：四星五星、年份跨度、分档可能因纠错而变（审计 12-21：原先这里会跳过）
     d['n'] = len(fs); d['top10'] = sum(x['t'] for x in fs); d['s4'] = sum(x['s4'] for x in fs); d['s5'] = sum(x['s5'] for x in fs)
     d['recent'] = sum(1 for y in ys if y >= 2016); d['last'] = ys[-1] if ys else None
     d['span'] = f'{ys[0]}–{ys[-1]}' if ys else ''
@@ -249,8 +249,11 @@ _EDB = _ld(os.path.join(_sd, 'editor_douban.json'), {})   # editor_resolve.py：
 _er = [r[:5] + [r[5] or _EDB.get(f"{r[3]}|{r[4] or ''}", '')] for r in _er]
 _em = match_rows(F, D, _er, _skip)
 _er = [r[:5] + [_em.get(i, r[5])] for i, r in enumerate(_er)]
-for i, db in _em.items():
-    e, y, n = _er[i][:3]; ED.setdefault(db, []).append({'e': e, 'y': y, 'n': n})
+# 所有关联到影片的编辑选片都写进影片详情（审计 12-21：原先只写自动匹配的行，漏了 editor_douban.json 查到编号的 345 条）
+for e, y, n, t, d, db in _er:
+    if not db: continue
+    db = _rk(db); x = {'e': e, 'y': y, 'n': n}
+    if x not in ED.setdefault(db, []): ED[db].append(x)
 RANK = {}
 _rp = os.path.join(_sd, 'top10_ranks.txt')
 _rx = os.path.join(_sd, 'top10_ext.txt')   # 扩展十佳（1951–1968 第 11 名起）

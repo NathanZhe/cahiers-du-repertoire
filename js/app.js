@@ -1509,10 +1509,13 @@
     const ini = esc(
       ([...(L.lang === 'en' ? d.en || d.name : d.name).replace(/[^\p{L}]/gu, '')][0] || '?').toUpperCase()
     );
-    if (!d.img) return `<span class="avatar ini">${ini}</span>`;
-    const img = `<img loading="lazy" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d.img)}?width=${size}" onerror="this.parentNode.outerHTML='<span class=&quot;avatar ini&quot;>${ini}</span>'">`;
+    if (!d.img && !d.ti) return `<span class="avatar ini">${ini}</span>`;
+    // Commons photo (d.img) first; otherwise the TMDB profile picture (d.ti path, d.tp person id)
+    const src = d.img ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(d.img)}?width=${size}` : `https://image.tmdb.org/t/p/${size > 185 ? 'h632' : 'w185'}${encodeURI(d.ti)}`;
+    const href = d.img ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(d.img)}` : `https://www.themoviedb.org/person/${encodeURIComponent(d.tp)}`;
+    const img = `<img loading="lazy" alt="" src="${src}" onerror="this.parentNode.outerHTML='<span class=&quot;avatar ini&quot;>${ini}</span>'">`;
     return link
-      ? `<a class="avatar" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(d.img)}" target="_blank" rel="noopener" title="Wikimedia Commons">${img}</a>`
+      ? `<a class="avatar" href="${href}" target="_blank" rel="noopener" title="${d.img ? 'Wikimedia Commons' : 'TMDB'}">${img}</a>`
       : `<span class="avatar">${img}</span>`;
   }
   // Leave the underlying title visible for missing or failed artwork.
@@ -4359,7 +4362,7 @@
       <section class="feedback"><div><h3>${tr('发现错误或遗漏？','Found an error or omission?')}</h3>
       ${tr('欢迎指正，最好附上手册期号或豆瓣、IMDb 链接。','Please include the Cahiers issue number or a Douban or IMDb link if possible.')}</div>
       <a href="${repository}/issues" target="_blank" rel="noopener">${tr('在 GitHub 反馈','Report on GitHub')} ↗</a></section>
-      <small>${tr('本站使用 TMDB API，但未获 TMDB 认可或认证。导演资料来自 Wikidata（CC0），照片来自 Wikimedia Commons，版权归各摄影者。','This product uses the TMDB API but is not endorsed or certified by TMDB. Director data comes from Wikidata (CC0). Photographs from Wikimedia Commons belong to their respective photographers.')}</small>`;
+      <small>${tr('本站使用 TMDB API，但未获 TMDB 认可或认证。导演资料来自 Wikidata（CC0），照片来自 Wikimedia Commons 和 TMDB，版权归各摄影者。','This product uses the TMDB API but is not endorsed or certified by TMDB. Director data comes from Wikidata (CC0). Portraits come from Wikimedia Commons and TMDB and belong to their respective photographers.')}</small>`;
     $('#check-synopsis').onclick=e=>checkSynopsis(e.currentTarget);
     setupTimeline(counts);
     root.querySelectorAll('.tag-guide').forEach(card => {

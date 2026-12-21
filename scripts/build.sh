@@ -9,4 +9,5 @@ python3 -I scripts/export_xlsx.py "$X" build/raw.json
 python3 -I scripts/match_directors.py build/raw.json build/wd.json build/dirmap.json
 python3 -I scripts/wd_by_name.py build/raw.json build/dirmap.json build/byname.json
 python3 -I scripts/build_data.py build/raw.json build/wd.json build/dirmap.json build/byname.json data/lookup.json "$X"
+python3 -I scripts/data_patch.py   # 审计修正（scripts/audit_fixes.json），并重写 site.json、stats.json
 cp js/match.js data/lookup.json extension/
