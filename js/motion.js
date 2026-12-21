@@ -11,7 +11,7 @@
   const ease = 'cubic-bezier(.2,.8,.2,1)';
 
   /* 1. Scroll reveal: cards rise in, a few at a time, as they enter the view. */
-  const REVEAL = '.tile, .programme-card, .fest-person, .programme-list li, .stat-bars, .ranking, .decades, .stat-facts > div, .metrics > div, .brow';
+  const REVEAL = '.tile, .programme-card, .fest-person, .programme-list li, .stat-bars, .ranking, .decades, .metrics > div, .brow';
   let batch = 0, batchTimer = 0;
   const shown = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -31,14 +31,14 @@
     const list = node.matches(REVEAL) ? [node] : [];
     list.push(...node.querySelectorAll(REVEAL));
     for (const el of list) {
-      if (el.classList.contains('rv') || el.closest('#detail')) continue; // the detail sheet appears as-is
+      if (el.classList.contains('rv') || el.closest('#detail, #results')) continue; // the detail sheet appears as-is
       el.classList.add('rv');
       shown.observe(el);
     }
   }
 
   /* 2. Numbers count up when they come into view. */
-  const NUM = '.stat-facts strong, .metrics strong, .director-stats b';
+  const NUM = '.metrics strong, .director-stats b';
   function count(scope) {
     const els = scope.matches(NUM) ? [scope] : [...scope.querySelectorAll(NUM)];
     for (const el of els) {

@@ -4028,3 +4028,92 @@ html[data-theme="dark"] .director-grid .brow .avatar.ini {
 .topic-lead button { min-width:0; text-align:left; font-size:13px; color:var(--muted); }
 .topic-lead img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:8px; border-radius:5px; }
 .topic-lead button:hover { text-decoration:underline; }
+
+/* Round 21: mobile controls, compact archive navigation and readable search. */
+#tab-search.active { animation: none; }
+.topic-navigation, .winner-decades, .winner-layout {
+  position: relative;
+  order: 0;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+  max-width: 100%;
+  margin-left: 0;
+}
+.topic-navigation a, .winner-decades a, .winner-layout a {
+  flex: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.topic-navigation { gap: 22px; }
+.winner-decades {
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0;
+}
+.winner-decades a {
+  min-width: 66px;
+  padding: 12px 10px 8px;
+  text-align: center;
+}
+.winner-tools { gap: 8px 16px; margin: 8px 0 20px; align-items: center; }
+.winner-layout { width: auto; gap: 14px; margin: 0; }
+.winner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.winner-actions button { min-height: 40px; }
+#sugg[role=listbox] { max-height: min(45dvh, 380px); overflow-y: auto; }
+@media (hover: none) and (pointer: coarse) {
+  .keyboard-help { display: none; }
+  .film-view #close { width: 44px; height: 44px; line-height: 44px; }
+  .film-view .crumb { margin-right: 50px; }
+  .sheet-actions :is(#copy-detail,.pin,.star,.add-list),
+  .director-row .star, #poster-viewer button {
+    width: 44px; height: 44px; min-width: 44px;
+  }
+  .sheet-actions { gap: 6px; }
+  .sheet-actions button { scroll-margin-top: 54px; }
+  :is(.tile,.result-film,.ranked li,.compact-film,.visit) .pin[aria-pressed] {
+    width: 44px; height: 44px; min-width: 44px;
+    line-height: 1; box-shadow: none;
+    background: radial-gradient(circle, #fffdf3 0 15px, transparent 16px);
+  }
+  :is(.tile,.result-film,.ranked li,.compact-film,.visit) .pin[aria-pressed=true] {
+    width: 44px; height: 44px;
+    background: radial-gradient(circle, var(--y) 0 15px, transparent 16px);
+  }
+  :is(.tile,.result-film,.ranked li,.compact-film,.visit) .pin svg { width: 20px; height: 20px; }
+  .tile .pin, .result-poster .pin { top: 0; right: 0; }
+  .ranked li:not(.unlinked) { padding-right: 52px; }
+  .winner-tools { justify-content: flex-start; }
+  .winner-actions { margin-left: 0; }
+  .topic-navigation a, .winner-decades a, .winner-layout a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .winner-decades a { justify-content: center; }
+  #sugg [role=option] { min-height: 44px; align-items: center; }
+}
+@media (max-width: 700px) {
+  .topic-navigation { gap: 18px; margin: 10px 0 18px; }
+  .winner-tools { display: flex; align-items: center; gap: 6px 12px; }
+  .winner-tools .winner-actions { gap: 8px; }
+  .winner-actions button { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  #bf-list:not(.director-grid) .director-row .brow {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr);
+    gap: 4px 10px;
+    text-align: left;
+  }
+  #bf-list:not(.director-grid) .director-row .brow .avatar { grid-row: 1 / span 2; align-self: center; }
+  #bf-list:not(.director-grid) .director-row .brow .meta {
+    grid-column: 2;
+    margin-left: 0;
+    text-align: left;
+    max-width:none;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
