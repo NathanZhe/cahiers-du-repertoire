@@ -4117,3 +4117,14 @@ html[data-theme="dark"] .director-grid .brow .avatar.ini {
     line-height: 1.45;
   }
 }
+
+/* Editor picks: several films in one pick, director picks, notes (data audit 2026-12) */
+.ranked li.joint { border-top: 0; padding-top: 0; }
+.ranked li.joint .place small { margin: 0; }
+.ranked .pick-note { color: var(--muted); }
+.pick-dir .pick-faces { display: flex; gap: 4px; justify-content: center; }
+.pick-dir .pick-faces .avatar { width: 52px; height: 52px; border-radius: 50%; flex: none; }
+.unlinked.pick-dir > div:last-child { grid-column: auto; }
+@media (max-width: 700px) { .pick-dir .pick-faces .avatar { width: 42px; height: 42px; } }
+.pick-dir .pick-faces:has(.avatar + .avatar) .avatar { width: 40px; height: 40px; }
+.pick-dir .pick-faces .avatar + .avatar { margin-left: -14px; }

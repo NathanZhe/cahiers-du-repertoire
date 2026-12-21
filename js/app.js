@@ -37,6 +37,12 @@
   }
   function paintWatchlist() {
     if (!ix) return;
+    // Saved films that were merged into another entry: follow them to the kept one.
+    const mv = ix.data.moved || {};
+    for (const k of [...saved]) {
+      const to = mv[k.startsWith('db:') ? k.slice(3) : k];
+      if (to) { saved.delete(k); saved.add('db:' + to); }
+    }
     refreshPins();
     watch();
     updateSave();
@@ -1151,7 +1157,8 @@
   function readRecord() {
     const u = new URLSearchParams(location.search);
     if (u.get('film')) {
-      const i = ix.data.films.findIndex(f => filmKey(f) === u.get('film'));
+      const want = ix.data.moved?.[u.get('film')] || u.get('film');   // films merged into another entry keep their old links
+      const i = ix.data.films.findIndex(f => filmKey(f) === want);
       if (i >= 0) return ['film', i];
     }
     if (u.get('director')) {
@@ -1549,12 +1556,21 @@
   const filmFiles = new Map();
   function cachedFile(path) {
     if (!filmFiles.has(path)) {
-      filmFiles.set(path, readJSON(path).catch(() => {
+      filmFiles.set(path, readJSON(path).then(d => path === 'data/editors.json' ? expandPicks(d) : d).catch(() => {
         filmFiles.delete(path);
         return {};
       }));
     }
     return filmFiles.get(path);
+  }
+  // One editor pick can name several films (dbs: "黑社会1+2"). Expand it into one entry per film, so counts and
+  // links treat each film as picked; gi/gn keep them together on the list (gi 0 shows the rank and the original text).
+  function expandPicks(data) {
+    for (const [e, list] of Object.entries(data.picks || {})) {
+      if (!list.some(p => p.dbs)) continue;
+      data.picks[e] = list.flatMap(p => p.dbs ? p.dbs.map((db, gi) => ({...p, db, gi, gn: p.dbs.length})) : [p]);
+    }
+    return data;
   }
   function overviewFile(f) {
     return f.ov && f.db ? cachedFile('data/overviews/' + String(f.db).slice(-2) + '.json') : {};
@@ -3023,25 +3039,37 @@
   }
   let dbIndex, listRequest = 0;
   const byRank = (a,b) => (a.n === 'sp' ? Infinity : a.n) - (b.n === 'sp' ? Infinity : b.n);
+  function pickNote(item) {
+    const also = item.also?.length ? tr('同一条还选了：', 'Also in this pick: ') + item.also.map(esc).join(tr('；', '; ')) : '';
+    return [item.gi === 0 && item.t ? tr('这一条选了 ' + item.gn + ' 部：', 'One pick, ' + item.gn + ' films: ') + esc(item.t) : '',
+      also, item.note ? esc(item.note) : ''].filter(Boolean).map(x => '<small class="pick-note">' + x + '</small>').join('');
+  }
   function listRow(item) {
     const fi = dbIndex.get(String(item.db));
     const f = ix.data.films[fi];
-    const rank = item.n === 'sp' ? '<small>' + tr('特别提及', 'Special mention') + '</small>'
+    const rank = item.gi > 0 ? '<small>' + tr('同上', 'same pick') + '</small>' : item.n === 'sp' ? '<small>' + tr('特别提及', 'Special mention') + '</small>'
       : esc(item.n) + (item.tie ? '<small>' + tr('并列','tie') + '</small>' : '');
     const number = '<div class="place">' + rank + '</div>';
+    if (item.kind === 'dir') {
+      // The editor picked a director (or a retrospective), not a film called by that name.
+      const ids = (item.di || []).filter(i => ix.data.directors[i]);
+      return `<li class="unlinked pick-dir">${number}<span class="pick-faces">${ids.map(i => avatar(ix.data.directors[i], false, 112)).join('')}</span>
+        <div>${ids.length ? ids.map(directorLink).join(tr('、', ', ')) : esc(item.t)}
+        <small>${tr('选的是导演，不是某一部影片', 'A director, not a single film')}</small>${pickNote(item)}</div></li>`;
+    }
     if (!f) {
-      const credits = pickDirectors(item);
+      const credits = item.kind === 'game' ? '' : pickDirectors(item);
       return `<li class="unlinked">${number}<div>${esc(item.t)}
-        ${credits ? '<small>' + credits + '</small>' : ''}</div></li>`;
+        ${credits ? '<small>' + credits + '</small>' : ''}${pickNote(item)}</div></li>`;
     }
     const title = movieName(f);
     const subtitle = [f.orig !== title && f.orig, f.year].filter(Boolean).join(' · ');
     const directors = filmCredits(f);
-    return `<li>${number}
+    return `<li${item.gi > 0 ? ' class="joint"' : ''}>${number}
       <button class="list-art" data-film="${fi}" aria-label="${esc(title)}"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span></button>
       <div><button class="list-title" data-film="${fi}">${esc(title)}</button>${pickBadge(f)}
       ${subtitle ? '<div class="original">' + esc(subtitle) + '</div>' : ''}
-      ${directors.length ? '<div class="list-by">' + directors + '</div>' : ''}</div>${saveButton(fi)}</li>`;
+      ${directors.length ? '<div class="list-by">' + directors + '</div>' : ''}${pickNote(item)}</div>${saveButton(fi)}</li>`;
   }
   function refreshAnnual() {
     for (const button of document.querySelectorAll('#official [data-save-group]')) {
@@ -4399,7 +4427,8 @@
     .then(([data, names]) => {
       filmNames = names;
       ix = M.buildIndex(data);
-      dbIndex = new Map(data.films.flatMap((f,i) => f.db ? [[String(f.db),i]] : []));
+      // Picks name films by Douban id, tm<TMDB id>, or ac-<Allociné id> for films without either.
+      dbIndex = new Map(data.films.flatMap((f,i) => f.db ? [[String(f.db),i]] : filmKey(f) ? [[filmKey(f),i]] : []));
       selectedFilms = data.films.filter(selected);
       data.films.forEach((f,i)=>{
         filmIds.set(keyFor(f),i);

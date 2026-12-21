@@ -43,6 +43,15 @@ for nd in FX.get('new_directors', []):
     D.append(d); byname[nd['name']] = len(D) - 1
     log('新增导演', nd['name'], '', None, f"下标 {len(D) - 1}，{nd['country']}，{nd.get('q')}")
 
+# 1a. add_films: editor-only (x=1) entries for films picked in editors' lists that are not in the library yet.
+#     dirs = director names already in the list (-> d); dn = other credited directors (plain names).
+have = {key(f) for f in F}
+for nf in FX.get('add_films', []):
+    rec = {k: v for k, v in nf.items() if k not in ('dirs', 'why')}
+    rec['d'] = [byname[n] for n in nf.get('dirs', [])]
+    if key(rec) in have: continue
+    F.append(rec); have.add(key(rec)); log('新增影片（仅编辑个人十佳）', rec['zh'], rec['db'], None, f"{rec['orig']}，{rec['year']}")
+
 # 1. films
 bykey = {key(f): f for f in F}
 for k, fx in FX.get('films', {}).items():
@@ -60,6 +69,41 @@ for k, fx in FX.get('films', {}).items():
             f['dn'] = [x for x in f.get('dn', []) if x not in v and x != '（导演不详）']
             continue
         log('影片', f['zh'] + f'（{k}）', field, f.get(field), v); f[field] = v
+
+# 1b. merge_films: the same film entered twice (same IMDb). Keep `into`, carry over its marks, drop `from`.
+#     L['moved'] maps the dropped film's share key to the kept one (?film= links and watchlists keep working).
+def share_key(f):
+    if f['db']: return str(f['db'])
+    import re as _re
+    m = _re.search(r'cfilm=(\d+)', f.get('link') or '')
+    return 'ac-' + m[1] if m else None
+moved = L.setdefault('moved', {})
+for mg in FX.get('merge_films', []):
+    a_, b_ = bykey.get(mg['from']), bykey.get(mg['into'])
+    if b_ is None: print('!! merge target not found', mg); continue
+    if a_ is None: continue          # already merged
+    for k in ('t', 's4', 's5'):
+        if a_.get(k) and not b_.get(k): log('合并影片', b_['zh'], k, b_.get(k), True); b_[k] = True
+    b_['p'] = list(dict.fromkeys(b_.get('p', []) + a_.get('p', [])))
+    rs = b_.get('r', [])
+    for r in a_.get('r', []):
+        if r not in rs: rs.append(r)
+    if rs: b_['r'] = rs
+    old, new = share_key(a_), share_key(b_)
+    moved[old] = new
+    if a_.get('link'): moved[a_['link']] = new
+    for e, picks in EDS['picks'].items():
+        for p in picks:
+            if p.get('db') == old: p['db'] = new
+    for fp in glob.glob('data/festivals/*.json'):
+        if fp.endswith('index.json'): continue
+        fe = json.load(open(fp)); ch = False
+        for x in fe.get('films', []):
+            if x.get('k') == mg['from']: x['k'] = mg['into']; ch = True
+        if ch: json.dump(fe, open(fp, 'w'), ensure_ascii=False, indent=1)
+    F.remove(a_); del bykey[mg['from']]
+    log('合并影片', a_['zh'] + f"（{mg['from']}）", '并入', None, f"{b_['zh']}（{mg['into']}）：{mg.get('why', '')}")
+if not moved: L.pop('moved')
 
 # 3. directors
 dbyname = {d['name']: d for d in D}
@@ -100,6 +144,32 @@ if len(used) < len(D):
                 if nd_ != x['d']: x['d'] = nd_; ch = True
         if ch: json.dump(fe, open(fp, 'w'), ensure_ascii=False, indent=1)
 
+# 3d. editor picks (data/editors.json), matched by the original text t (and year y when given):
+#     db = the film (key: Douban id / tm<TMDB id> / ac-<Allociné id>); dbs = every film when one pick names several;
+#     kind 'dir' = the editor picked a director (di = director indexes); kind 'game' = not a film; note = shown under the pick;
+#     also = titles in the same pick that have no film entry.
+names_ix = {d['name']: i for i, d in enumerate(D)}
+fkeys = {share_key(f) for f in F}
+for op in FX.get('editor_picks', []):
+    hit = 0
+    for e, picks in EDS['picks'].items():
+        for p in picks:
+            if p.get('t') != op['t'] or (op.get('y') and p['y'] not in op['y']): continue
+            hit += 1
+            s_ = dict(op['set'])
+            if 'dirs' in s_: s_['di'] = [names_ix[n] for n in s_.pop('dirs')]
+            for k_ in [k_ for k_ in s_ if k_ in ('db', 'dbs')]:
+                for x in (s_[k_] if k_ == 'dbs' else [s_[k_]]):
+                    if x not in fkeys: print('!! pick film not found', op['t'], x)
+            if 'db' in s_:
+                for k_ in ('d', 'di', 'kind'): p.pop(k_, None)
+                if 'dbs' not in s_ and 'also' not in s_: p.pop('t', None)
+            for k_, v in s_.items():
+                if p.get(k_) != v: log('编辑选片', f"{e} {p['y']} 第 {p['n']}", k_, p.get(k_), v); p[k_] = v
+    if not hit and not any(p.get('db') == op['set'].get('db') for ps in EDS['picks'].values() for p in ps):
+        print('!! editor pick not found', op['t'])
+json.dump(EDS, open('data/editors.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
 # 4. ties
 for y, n in FX.get('ties', []):
     dbs = {e['db'] for e in T10.get(y, []) if e['n'] == n}
@@ -135,11 +205,12 @@ shard = lambda db: db[-2:].rjust(2, '0')
 bydb = {f['db']: f for f in F if f['db']}
 for e, picks in EDS['picks'].items():
     for p in picks:
-        if 'db' not in p: continue
-        ent = OV.setdefault(shard(p['db']), {}).setdefault(p['db'], {})
-        ed = ent.setdefault('ed', [])
-        if not any(x['e'] == e and x['y'] == p['y'] and x['n'] == p['n'] for x in ed):
-            ed.append({'e': e, 'y': p['y'], 'n': p['n']}); log('编辑榜反向记录', bydb[p['db']]['zh'], e, None, f"{p['y']} 第 {p['n']}")
+        for db in (p.get('dbs') or ([p['db']] if 'db' in p else [])):
+            if db not in bydb: continue   # Allociné films (ac-…) have no overview shard
+            ent = OV.setdefault(shard(db), {}).setdefault(db, {})
+            ed = ent.setdefault('ed', [])
+            if not any(x['e'] == e and x['y'] == p['y'] and x['n'] == p['n'] for x in ed):
+                ed.append({'e': e, 'y': p['y'], 'n': p['n']}); log('编辑榜反向记录', bydb[db]['zh'], e, None, f"{p['y']} 第 {p['n']}")
 for db, s in FX.get('overviews', {}).items():
     ent = OV.setdefault(shard(db), {}).setdefault(db, {})
     for k, v in s.items():

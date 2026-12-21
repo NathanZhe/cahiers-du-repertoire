@@ -15882,6 +15882,38 @@
    "why": {
     "add_dirs": "IMDb 导演栏列为（联合）导演；按 Nathan 12-21 规则补进名录"
    }
+  },
+  "db:1293626": {
+   "zh": "最长的一天",
+   "set": {
+    "remove_dirs": [
+     "Darryl F. Zanuck",
+     "Gerd Oswald"
+    ]
+   },
+   "why": {
+    "remove_dirs": "片头只署安纳金、马顿、维基三位分段导演；扎努克、奥斯瓦尔德未署名（IMDb uncredited）。Nathan 12-21 确认只留三位"
+   }
+  },
+  "db:1963089": {
+   "zh": "小溪的呼唤",
+   "set": {
+    "year": 1958
+   },
+   "why": {
+    "year": "1958 年首映（戈达尔 1958 年个人十佳）；豆瓣写 1960"
+   }
+  },
+  "db:35088871": {
+   "zh": "真心的符号 电影版",
+   "set": {
+    "zh": "真心的符号 电影版",
+    "orig": "本気のしるし"
+   },
+   "why": {
+    "zh": "豆瓣片名「真心的符号 电影版」被切错位置",
+    "orig": "同上"
+   }
   }
  },
  "overviews": {
@@ -15893,6 +15925,150 @@
   },
   "36919125": {
    "zh": "记录英国古植物学家马克·布朗在诺曼底海岸的七次野外散步，观察并讲解当地古老植物‌。影片片长104分钟，2024年6月28日在马赛电影节首映，2025年1月15日在法国公映，被《电影手册》评为2025年度十佳影片第七名。‌‌"
+  },
+  "6753780": {
+   "en": "In another lifetime, a Spanish couple takes drugs and teleports through their television set. A troubled young man travels through the countryside and meets a lost woman. During the trip, they discover a museum housing the expatriated paintings of the most important Filipino artist of the revolution. Eventually, the Spanish couple disappears toward their colony. Inspired by one of the earliest teleportation accounts, which happened between the Philippines and Mexico during the colonial period."
+  },
+  "30447660": {
+   "en": "I saw people flee in fright before the force of Chromaticité I, during which I remained fastened to my seat, in the clutches of fear. The last image, the screen turns white: I glance at my neighbour, immobilised just as myself. (Bernard Weidmann, Rhizome Hérétique, 1980)"
+  },
+  "33956708": {
+   "en": "Audio from a birdwatching walk is woven with images inspired by W.H. Auden's sentiment that it seems \"only proper that words/Should be withheld from vegetables and birds.\""
+  },
+  "36571211": {
+   "en": "\"Complet 6 pièces\" takes place in Paris in some couture workshops. It is a film made up of sketches, where by six times, working situations slip."
+  },
+  "tm171462": {
+   "en": "The short life of the Uruguayan poet Delmira Agustini is colourfully portrayed, not as a conventional biopic, but as a visual poem which evokes the turbulent life and complex personality of the literary heroine as she develops her genius for writing."
+  },
+  "5115305": {
+   "en": "Cécile thinks one thing and its opposite. She wants one thing and its opposite. She doesn't know what she thinks or what she wants. So she talks about one thing and its opposite."
+  },
+  "tm1773023": {
+   "en": "As part of her \"Body High\" tour - FKA twigs brings her visionary spectacle to Paris for a genre-defying show. The performance served as a culmination of all that the artist has represented to culture over the last decade. It highlighted her mastery of WuShu, opera, visual arts, vogueing, pole-dancing, and her professional background in dance, while she performed songs from her GRAMMY-award-winning album 'EUSEXUA' and her lauded discography. A towering figure in modern music, FKA twigs is celebrated for her unique perspective and her total art approach – where sound, visuals, and performance merge into a single, immersive experience. The performance unfolds within a breathtaking scenography: video projections, theatrical vignettes, and choreography, all of which have earned praise from numerous publications, including The Guardian, which has described the tour as \"an Olympian display of pop prowess."
+  },
+  "35419761": {
+   "en": "Hexagone, shot in the Parisian suburb of Goussainville, documents the life of a working-class banlieue through a fragmented, episodic narrative which interweaves the lives of a variety of characters, principally drawn from the Maghrebi community."
+  },
+  "35748457": {
+   "en": "Seraphin arrives in a small station of the Pyrénées-Orientales to walt to Port-Bou, in Spain. It is a question of going, through mountains, Walter Benjamin's route, Jewish philosopher who tried to cross the border in 1940, but who committed suicide after the Spanish authorities had repulsed him. Seraphin has the project to make this treck with Paul, a friend. But it is his sister, Gabrielle, who welcomes him at the station and suggests accompanying him. Seraphin's pilgrimage is going to be disturbed."
+  },
+  "tmtv5650": {
+   "en": "Loft Story is a French reality show started in 2001 on the M6 channel."
+  },
+  "tm1639712": {
+   "en": "Lost in the middle of a universal internet, visitors wander through a virtual museum, dressed in wacky avatars. In this psychedelic-tinged anticipation documentary, it is through the bewildered gaze of a fish who arrived there by chance while surfing the internet that the filmmakers lift the veil on the visitors' imaginations and their intimate view of art and the museum space."
+  },
+  "tm129488": {
+   "en": "In darkness, we hear a recording of the scandalous 1954 debut performance of Edgar Varèse’s revolutionary Déserts at the Théâtre des Champs-Élysées. Then, in a different sort of Elysian Field, we hear a recitation of Canto XXXIII from The Inferno, a final vision of the Divine Light, in which Dante apprehends the will and desire of man in perfect harmony with the love of God."
+  },
+  "35474806": {
+   "en": "Created at irregular intervals, Pierre Léon’s small oeuvre oscillates between experimental home movie and theatrical mise-en-scène, found footage and documentary assemblages. PHANTOM POWER is a kind of sum of these rich and lavish efforts, a poetic series of cinematic fragments, an inventory of his cinematic output. What unfolds between russian folk songs and Ingrid Caven’s singing, between micro-dramas and found footage, is the poetic world of this wayward and still unknown artist, whose discovery and recognition is long overdue.  - Viennale"
+  },
+  "25758632": {
+   "en": "Produced in an era before 24-hour programming cycles, Video 50 was initially used as a late night filler on TV stations in Germany, France, Belgium, and Switzerland. Random, surreal, and unexpected, Video 50 resembles the dream cycle of a dormant TV station after it conscious programming has ceased. Its structure and form anticipate the dissociated sequence of moving images we are now accustomed to encountering on YouTube and social media."
+  },
+  "25758631": {
+   "en": "Stavros and Charlotte - i.e. the director and his partner in life and art, Charlotte van Gelder - are wandering the streets of a burdensome reality like immigrants, tracing the world around them through friendships, journeys and political quests.  Made with minimal means with a few rolls of black and white film they managed to scrape together, this is a thoroughly unconventional film that defies traditional narrative structures, spectacularly revealing the director's true vision: a primordial cinema full of imagery that comes out of nowhere and communicates freely, like a small wonder.  A large slice of the international film critic community - including Frenchman Louis Skorecki who described the film as a comet - will adore \"Coatti\" and continue to support Tornes' lonely path until the end."
+  },
+  "36461144": {
+   "en": "In this documentary filmed in 2009, Christian von Borries uses a range of filmic techniques to contrast the idealised and skilfully marketed image of the city of Dubai with the reality of the system of exploitation of a transnational proletariat needed to build and run the city."
+  },
+  "tm392613": {
+   "en": "The lives of three young people in their teens are linked through their experiences in this drama from director Gian Franco Mingozzi. A girl wins a pop singing contest and begins a successful career, at the same time taking on various lovers, discarding them at whim with no regard to their feelings. A curious teenage boy spies on the lonely bachelor who lives across the street and observes that he always has a handful of bills, so the boy decides to rob him. When the boy can't go through with the crime, he seeks out the bachelor to teach him something about life that the teen feels he is missing."
+  },
+  "26783008": {
+   "zh": "一名年轻美国女子被派往罗马、展开服侍教会的人生，却接触到了令她质疑信仰的黑暗力量，并揭露恶魔转世的可怕阴谋。",
+   "en": "When a young American woman is sent to Rome to begin a life of service to the church, she encounters a darkness that causes her to question her own faith and uncovers a terrifying conspiracy that hopes to bring about the birth of evil incarnate."
+  },
+  "10440112": {
+   "zh": "单身失业巴黎男以第一人称的口吻讲述一个法国屌丝的平凡生活。",
+   "en": "A lost thirty-something shares his struggles, from failed relationships to boring jobs and pointless nights out. Stuck in his routine at first, he slowly evolves, searching for meaning in his life. In short, he's just trying to live."
+  },
+  "tm251037": {
+   "zh": "这是一部纪录片，呈现了一个孤独者每日与艰难生活做斗争的影像，他远离了农村和城市生活，一个人住在洞穴里，仿佛英国的鲁宾逊。他没有希望，或者说他的希望仅是多收几粒玉米，借雨后的泥巴加固窑洞的土墙。对旁观者来说，他是一个绝望的存在，但对他而言，只意味着简单的生存。",
+   "en": "The character of this story lives far from the worlds of the material and the spirit. He has built his own subsistence conditions. He often goes to the neighboring villages, although he doesn’t communicate with other people. He collects some waste but doesn’t beg. He prowls about the ruins of deserted villages, as an animal or as a ghost. Under double political and economical pressure, most of people are depriving of their last dignity into a world where it exists a lack of material and spirit. But a human being stays a human being. He is looking for reasons to continue to live. —Wang Bing"
+  },
+  "36493845": {
+   "en": "With high school in the rearview, five teenagers from inland Oregon embark on one last adventure. Piling into a van with a busted tail light, their mission takes them to a place they’ve never been—the Pacific coast, five hundred miles away. Their plan, in full: “Fuck it.”"
+  },
+  "26724120": {
+   "en": "It’s not uncommon for a film to have a moving love story at its core. Yet this particular set-up is unusual. The lovers here are Ingeborg Bachmann and Paul Celan, both important representatives of post-war German-language poetry. The story of the relationship between the Austrian and the Jew from Czernowitz is told through their nearly 20-year correspondence (1948–1967). Or, more precisely, by a young woman and a young man reading from their letters in a studio in Vienna’s venerable Funkhaus."
+  },
+  "27089171": {
+   "zh": "这部电影围绕肥皂剧的概念展开。 它的结构基于这样的假设：智利的现实不存在，而是肥皂剧的合奏。",
+   "en": "The film revolves around the concept of soap opera. Its structure is based on the assumption that Chilean reality does not exist, but rather is an ensemble of soap operas."
+  },
+  "tm382410": {
+   "en": "Mike may always be wandering, but you’d hardly call him a man on the move. His stamping ground is modest, the strip of suburbia between his mom’s house in New Jersey and the pizza place where he works. Mike’s no great conversationalist and isn’t big on direction either, preferring to let things happen than making them happen himself. Feeding a neighbour’s dog, bumping into a friend, catching a hockey game: all just different reasons to trudge along the same wintry streets, unhurried, ungainly, alone.  One day, opportunity knocks. Mike bumps into his old school friend Mark, who asks Mike to take over his walking tour job and Philadelphia apartment during his trip to Poland. A change of season, a change of scene, a change of fortune? The streets Mike now wanders through are different and the sun is shining, but otherwise it’s the same old story: new people and new encounters, laced with the usual awkwardness and inertia."
+  },
+  "36068379": {
+   "zh": "大卫·达斯马齐安 (David Dastmalchian) 饰演电视节目《夜猫子》的魅力主持，这部电影追溯了这个节目 1977 年万圣节现场特辑的录制过程，几个有特殊能力的嘉宾来访，而很快这个准备以招魂作为娱乐的节目遭到了真正恶魔的困扰。",
+   "en": "A live broadcast of a late-night talk show in 1977 goes horribly wrong, unleashing evil into the nation's living rooms."
+  },
+  "tm211714": {
+   "en": "Heddy Honigmann returns to her birthplace of Lima, Peru to reacquaint herself with a place and people dear to her heart. It is about a forgotten city, a forgotten history and a forgotten people. With irony as their loved weapon for survival, they have to forget as well, in order not to give way to cynicism, hatred and grief. It is about remembering the old days when life - despite class differences, corruption and violence - was still good: waiters, bartenders and shopkeepers who are fighting a losing battle and have lost everything. It is also about the children who manage to survive by mastering the art of street life and who reveal the country in it's true colours. Just like the dogs they share the streets with, they have no good memories to forget."
+  },
+  "11611021": {
+   "zh": "小铃（能年玲奈 配音）是一个整日里慢慢腾腾迷迷糊糊的姑娘，最大的爱好就是画画。眼看着到了嫁人的年纪，在父母的安排下，小铃来到了吴市，嫁给了名为北条周作（细谷佳正 配音）的男子，成为了北条家的媳妇。\r 径子（尾身美词 配音）是周作的姐姐，带着女儿晴美（稻叶菜月 配音）住回了娘家。和贤惠老实的小铃不同，径子性格张扬而泼辣，虽然她常常对唯唯诺诺的小铃感到不满，但两人之间的感情其实十分要好。战争开始了，越来越多的战斗机飞过天空，刺耳的防空警报声常常划破夜晚的宁静，战争的阴影一点一点的覆盖着北条一家人的生活。在一场空袭中，晴美不幸遇难，小铃亦失去了右手再也无法作画，然而，在如此残酷的时局下，一家人依然没有放弃对生存的渴望。",
+   "en": "Japan, 1943, during World War II. Young Suzu leaves her village near Hiroshima to marry and live with her in-laws in Kure, a military harbor. Her creativity to overcome deprivation quickly makes her indispensable at home. Inhabited by an ancestral wisdom, Suzu impregnates the simple gestures of everyday life with poetry and beauty. The many hardships, the loss of loved ones, the frequent air raids of the enemy, nothing alters her enthusiasm…"
+  },
+  "1482382": {
+   "zh": "弗兰德斯，一位著名的女性作家，在柏林墙倒塌后的1989年前往德国首都旅行。她对这一事件感到极度沮丧，因为她把共产主义国家看作是一件非常好的事情，现在却已经结束了。在这些欢乐的日子里，她找不到一个能理解她的人，所以她不得不返回慕尼黑。在遇到几个知名和不知名的人之后，似乎已经没有了前进的道路。",
+   "en": "Flanders, a famous female author, travels in 1989 after the fall of the Berlin wall into the German capital. She is deeply depressed by the events because she saw the communist state as a very good thing that has now ended. In the joy of these days she finds no one to understand her, so she has to travel back to Munich. After meeting several people, known and unknown, it seems as if there will be no way to go."
+  },
+  "2298820": {
+   "zh": "西达尔托·乔杜里，一位才华横溢的年轻医学生，在父亲突然离世后被迫中断学业。他不得不在20世纪60年代加尔各答的高失业率与共产主义社会政治氛围中艰难求存，只为寻找一份工作。他与已就业的妹妹、投身革命的哥哥以及守寡的母亲同住在一间公寓里。现实的重压最终使他陷入幻觉的深渊。",
+   "en": "Siddhartho Chowdhury, a brilliant young medical student, is forced to leave his studies after his father's sudden demise. He is forced to navigate the high unemployment rate and the communist socio-political climate of 1960s Calcutta in search of a job."
+  },
+  "1432669": {
+   "zh": "这部革命颂歌既是激进政治电影的里程碑，亦堪称影史最具视觉震撼力的作品之一。它如同反抗的迷梦，在银幕上灼灼生辉。作为苏联与古巴电影界一次非凡的雄心共创，米哈伊尔·卡拉托佐夫执导的本片以四个迸发式片段展开，捕捉了古巴处于蜕变前夕的社会图景——从残酷的经济剥削与不平等，到工人阶级的奋起。在卡洛斯·法里尼亚斯激昂配乐的烘托下，谢尔盖·乌鲁谢夫斯基那令人目眩的摄影技艺（启发了后世无数电影人）为影片的解放主题插上了羽翼。[标准收藏]",
+   "en": "A study in contrasts set in and around Havana that explores Cuba's 1959 revolution: a young woman's fascination with the excess of an American-owned casino leads to her downfall in the eyes of her street vendor boyfriend; a tenant farmer revolts the only way he knows how, attacking the land he works; university students gain first-hand knowledge of political upheaval; and, in the hills outside the city, the members of a poor peasant family are patriotically swept up into the burgeoning revolt."
+  },
+  "30214145": {
+   "zh": "本片以印度传奇自由战士阿卢里·西塔拉马·拉朱与科马拉姆·比姆的故事为蓝本进行虚构创作，两人分别抗击英国殖民统治与海得拉巴的尼扎姆政权。",
+   "en": "A fictional history of two legendary revolutionaries' journey away from home before they began fighting for their country in the 1920s."
+  },
+  "1998756": {
+   "en": "This documentary follows the French soccer team on their way to victory in the 1998 World Cup in France. Stéphane Meunier spent the whole time filming the players, the coach and some other important characters of this victory, giving us a very intimate and nice view of them, as if we were with them."
+  },
+  "35874508": {
+   "en": "Cédric is a child like millions of others. The only difference is that the little boy is seriously ill and must spend six months in a hospital. Fortunately, the medical staff are well aware that Cédric, like other kids named Steve or Dolores, must - above all else - live his child's life."
+  },
+  "35419414": {
+   "en": "A look at the life of society's outcasts through three locations: the Fleury-Mérogis prison, a low-income housing project in the Paris region, and the shacks of a vacant lot at the gateway to Saint-Ouen. A reflection on the idea and use of freedom."
+  },
+  "37526378": {
+   "zh": "一个人寻找工作，却忽视了雇员的选拔过程。选自《现代故事：关于工作》。",
+   "en": "A man looks for a job, ignoring the selection process of employees.  Part of \"Contes modernes: A propos du travail.\""
+  },
+  "26751941": {
+   "en": "Jorge de Sena was forced to leave his country. First he moved to Brazil, and later to the USA. He never returned to Portugal. During his 20-year-long exile, he kept an epistolary correspondence with Sophia de Mello Breyner Andresen. These letters are a testimony of the profound friendship between the two poets, letters of longing and of desire to “fill years of distance with hours of conversation”. Through excerpts and verses, a dialog is established, revealing their divergent opinions but mostly their strong bond, and their efforts to preserve it until their last breaths."
+  },
+  "26349409": {
+   "en": "A french engineer travels in a ship that stops in Buenos Aires, where he must deliver a packet to a mysterious man that is to hard to catch. He then must pursuit him in a labyrinthic city."
+  },
+  "24838339": {
+   "en": "Serge Daney, the most influential film critic after André Bazin, interviewed by Régis Debray a few months before his death."
+  },
+  "27173631": {
+   "en": "The interconnected circuitry. The aggregated flora. Alternating currents of the visual field."
+  },
+  "26835884": {
+   "en": "Tairo, a young lion-tamer, is unhappy. Losing his lucky charm gives him a reason to set off for a journey across Italy in search of Arthur Robin, a former Mister Universe, who gave him the charm a long time ago."
+  },
+  "1298127": {
+   "zh": "祖母為了把琪琪培養成一名優雅的淑女，特地送她到姨媽家接受每週一次的品格教育。而琪琪卻對此種教育，不以為然。賈斯東常常來作客，漸漸被長大的琪琪吸引，不禁愛上她。琪琪是否會接受賈斯東的追求呢？",
+   "en": "A home, a motorcar, servants, the latest fashions: the most eligible and most finicky bachelor in Paris offers them all to Gigi. But she, who's gone from girlish gawkishness to cultured glamour before our eyes, yearns for that wonderful something money can't buy."
+  },
+  "1919494": {
+   "en": "The 1910 Mexican Revolution is on its way when six brave peasants, known as \"Los Leones de San Pablo\", decide to join Pancho Villa's army and help end the suffering in their community by assisting in the struggle. Together, they will endure the tragedies and hardships of a civil war."
+  },
+  "27107642": {
+   "en": "The main characters of the film are Zinedine Zidane and Marco Materazzi, participants in the most scandalous episode in the history of football. During extra time of the final match of the 2006 World Cup, pitting France against Italy, the French leader, superstar Zidane, for some unknown reason took a running start and head-butted Materazzi in the chest. Zidane was sent off the field and, as a result, the French lost the match on penalties. This head-butt and the unexpected loss were now bound together in the minds of sports fans forever. But the burning question - why did it happen? – has never been properly answered. After thoroughly studying the lives of the participants in this match, the filmmakers reveal an amazing story: The 2006 World Cup appears to us in the form of a play “directed by the Creator”."
+  },
+  "1306039": {
+   "en": "An aging cowhand tries to help a young rancher settle down by buying him a wife."
   }
  },
  "new_directors": [
@@ -19380,5 +19556,2831 @@
    "tp": 1445916
   }
  },
- "_photo_note": "director_photos_tmdb：没有 Commons 照片的导演用 TMDB 人物照（ti=头像路径，tp=TMDB 人物编号）。Nathan 12-21 同意，网站须保留 TMDB 署名。"
+ "_photo_note": "director_photos_tmdb：没有 Commons 照片的导演用 TMDB 人物照（ti=头像路径，tp=TMDB 人物编号）。Nathan 12-21 同意，网站须保留 TMDB 署名。",
+ "merge_films": [
+  {
+   "from": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000001776.html",
+   "into": "db:35510300",
+   "why": "同一部片（IMDb tt15140116），Nathan 12-21 确认合并"
+  },
+  {
+   "from": "https://www.allocine.fr/film/fichefilm_gen_cfilm=51932.html",
+   "into": "db:5117502",
+   "why": "同一部片（IMDb tt0362085），Nathan 12-21 确认合并"
+  },
+  {
+   "from": "db:34463430",
+   "into": "db:35088871",
+   "why": "原 Excel 只有一行「真心的符号 电影版」，链接误指剧集版；Nathan 12-21 确认只留电影版"
+  }
+ ],
+ "add_films": [
+  {
+   "zh": "晚安，西班牙",
+   "orig": "Buenas noches, España",
+   "en": "Good Night, Spain",
+   "year": 2011,
+   "d": [],
+   "dirs": [
+    "拉亚·马丁"
+   ],
+   "dn": [],
+   "db": "6753780",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/6753780/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1994501",
+   "tm": 99504,
+   "img": "https://image.tmdb.org/t/p/w185/oqlDzLNaySYtfpOLhyDI6qkX7a3.jpg",
+   "rt": 70,
+   "c": [
+    "PH",
+    "ES"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    878,
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Chromaticité I",
+   "orig": "Chromaticité I",
+   "en": "",
+   "year": 1977,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Patrice Kirchhofer"
+   ],
+   "db": "30447660",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/30447660/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt6548678",
+   "tm": 380641,
+   "img": "https://image.tmdb.org/t/p/w185/j0BzWF2LomqSqhcY5zsQCcbArux.jpg",
+   "rt": 11,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "come wishes be horses",
+   "orig": "come wishes be horses",
+   "en": "",
+   "year": 2016,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Rebecca Meyers"
+   ],
+   "db": "33956708",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/33956708/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 453622,
+   "img": "https://image.tmdb.org/t/p/w185/ySYn4hhzVVZvs2WYozqf6EUgo3I.jpg",
+   "rt": 8,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Complet 6 pièces",
+   "orig": "Complet 6 pièces",
+   "en": "",
+   "year": 2012,
+   "d": [],
+   "dirs": [
+    "帕斯卡尔·博德"
+   ],
+   "dn": [],
+   "db": "36571211",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/36571211/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt2186719",
+   "tm": 527512,
+   "img": "https://image.tmdb.org/t/p/w185/urhxd83Desd89NLMZv2gXBEloNG.jpg",
+   "rt": 32,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Demain?",
+   "orig": "Demain?",
+   "en": "",
+   "year": 2011,
+   "d": [],
+   "dirs": [
+    "Christine Laurent"
+   ],
+   "dn": [],
+   "db": "tm171462",
+   "lb": "demain",
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1857673",
+   "tm": 171462,
+   "img": "https://image.tmdb.org/t/p/w185/d60cFM5EQOBZyN7RHiC2yUmeEqa.jpg",
+   "rt": 100,
+   "c": [
+    "FR",
+    "PT"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Dis-moi oui, dis-moi non",
+   "orig": "Dis-moi oui, dis-moi non",
+   "en": "Tell Me Yes, Tell Me No",
+   "year": 1989,
+   "d": [],
+   "dirs": [
+    "诺埃米·洛夫斯基"
+   ],
+   "dn": [],
+   "db": "5115305",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/5115305/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0097209",
+   "tm": 824132,
+   "img": "https://image.tmdb.org/t/p/w185/41e3QyWuIasxhNYb73QgrAFSaCx.jpg",
+   "rt": 17,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    35
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "En passant",
+   "orig": "En passant",
+   "en": "",
+   "year": 1984,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Michael Klier"
+   ],
+   "db": "tm825898",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0087201",
+   "tm": 825898,
+   "c": [
+    "DE"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "FKA twigs: Live at the Adidas Arena, Paris",
+   "orig": "FKA twigs: Live at the Adidas Arena, Paris",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "James Barnes"
+   ],
+   "db": "tm1773023",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 1773023,
+   "img": "https://image.tmdb.org/t/p/w185/oe9XrRxgpiRBaC1stqlZ57aioZL.jpg",
+   "rt": 91,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    10402
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Hexagone",
+   "orig": "Hexagone",
+   "en": "",
+   "year": 1994,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Malik Chibane"
+   ],
+   "db": "35419761",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35419761/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0107106",
+   "tm": 540498,
+   "img": "https://image.tmdb.org/t/p/w185/9mPsNfvLnnyWAkLYl5HdwoVBwgh.jpg",
+   "rt": 90,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    35,
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Les anges de Port Bou",
+   "orig": "Les anges de Port Bou",
+   "en": "",
+   "year": 2011,
+   "d": [],
+   "dirs": [
+    "Vladimir Léon"
+   ],
+   "dn": [],
+   "db": "35748457",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35748457/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1976581",
+   "tm": 315699,
+   "rt": 45,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Loft Story",
+   "orig": "Loft Story",
+   "en": "",
+   "year": 2001,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "John de Mol"
+   ],
+   "db": "tmtv5650",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0283756",
+   "img": "https://image.tmdb.org/t/p/w185/vSRdqAZydsKqUHGsfUFvjDBFni9.jpg",
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    10764
+   ],
+   "tv": 1,
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Memory Palace",
+   "orig": "Memory Palace",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [
+    "克莱门特·柯杰特"
+   ],
+   "dn": [],
+   "db": "tm1753316",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 1753316,
+   "img": "https://image.tmdb.org/t/p/w185/qYUTVamJX66YASo9mCqcjR5L9ie.jpg",
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Normal Planet",
+   "orig": "Normal Planet",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [
+    "埃吉姆·巴比尔",
+    "古尔赫姆·考西",
+    "昆汀·海格亚克"
+   ],
+   "dn": [],
+   "db": "tm1639712",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 1639712,
+   "img": "https://image.tmdb.org/t/p/w185/LXbqoFwvgRGpcT7jd3w7lVFWQ1.jpg",
+   "rt": 30,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    16,
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "O somma luce",
+   "orig": "O somma luce",
+   "en": "",
+   "year": 2011,
+   "d": [],
+   "dirs": [
+    "让-马里·斯特劳布"
+   ],
+   "dn": [],
+   "db": "tm129488",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1720181",
+   "tm": 129488,
+   "img": "https://image.tmdb.org/t/p/w185/46jgkxcGIt6KiXI78m3IaXTL7VK.jpg",
+   "rt": 18,
+   "c": [
+    "FR",
+    "IT"
+   ],
+   "lg": [
+    "it"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Phantom Power",
+   "orig": "Phantom Power",
+   "en": "",
+   "year": 2014,
+   "d": [],
+   "dirs": [
+    "皮埃尔·雷昂"
+   ],
+   "dn": [],
+   "db": "35474806",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35474806/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt5567286",
+   "tm": 298505,
+   "img": "https://image.tmdb.org/t/p/w185/6Um7H3sbBhFHOh2L71lavWnPYdN.jpg",
+   "rt": 75,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Video 50",
+   "orig": "Video 50",
+   "en": "",
+   "year": 1978,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Robert Wilson"
+   ],
+   "db": "25758632",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/25758632/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0491225",
+   "tm": 187246,
+   "img": "https://image.tmdb.org/t/p/w185/fCNLufRhVfuzYaZOEOXB1KVkgE9.jpg",
+   "rt": 51,
+   "c": [
+    "CH",
+    "DE"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Coatti",
+   "orig": "Coatti",
+   "en": "",
+   "year": 1977,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Stavros Tornes"
+   ],
+   "db": "25758631",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/25758631/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0256695",
+   "tm": 295238,
+   "img": "https://image.tmdb.org/t/p/w185/a2j0u7fZS8gyUFzW6pILdLc6nBA.jpg",
+   "rt": 76,
+   "c": [
+    "IT",
+    "GR"
+   ],
+   "lg": [
+    "en"
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "The Dubai in Me",
+   "orig": "The Dubai in Me",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Christian von Borries"
+   ],
+   "db": "36461144",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/36461144/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1714905",
+   "tm": 1243246,
+   "rt": 78,
+   "c": [
+    "DE"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Trio",
+   "orig": "Trio",
+   "en": "",
+   "year": 1967,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Gianfranco Mingozzi"
+   ],
+   "db": "tm392613",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0211682",
+   "tm": 392613,
+   "img": "https://image.tmdb.org/t/p/w185/f2B6tEuL0nRV0gVoMNCl5iHDM92.jpg",
+   "rt": 105,
+   "c": [
+    "IT"
+   ],
+   "lg": [
+    "it"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "À vous de jouer",
+   "orig": "À vous de jouer",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [
+    "伊夫·热兰"
+   ],
+   "dn": [],
+   "db": "tm1784674",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt44936064",
+   "tm": 1784674,
+   "img": "https://image.tmdb.org/t/p/w185/wiXyBsjxU8nElj33tA5R8Yobmxf.jpg",
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "凶兆前传",
+   "orig": "The First Omen",
+   "en": "",
+   "year": 2024,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Arkasha Stevenson"
+   ],
+   "db": "26783008",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/26783008/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt5672290",
+   "tm": 437342,
+   "img": "https://image.tmdb.org/t/p/w185/tnsDyNNkOxYUyjD8CNJoAla6YvY.jpg",
+   "rt": 119,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    27,
+    9648
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "总而言之 第一季",
+   "orig": "Bref",
+   "en": "",
+   "year": 2011,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Kyan Khojandi",
+    "Bruno Muschio"
+   ],
+   "db": "10440112",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/10440112/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt2044128",
+   "img": "https://image.tmdb.org/t/p/w185/ddCxr3JOEh8tTebrHlXv31wY37r.jpg",
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    35,
+    18
+   ],
+   "tv": 1,
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "无名者",
+   "orig": "无名者",
+   "en": "Man With No Name",
+   "year": 2010,
+   "d": [],
+   "dirs": [
+    "王兵"
+   ],
+   "dn": [],
+   "db": "tm251037",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1802198",
+   "tm": 251037,
+   "img": "https://image.tmdb.org/t/p/w185/s6c1QAleTAoJqxafuXOuchsJKwD.jpg",
+   "rt": 92,
+   "c": [
+    "CN",
+    "FR"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "汽油彩虹",
+   "orig": "Gasoline Rainbow",
+   "en": "",
+   "year": 2023,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Bill Ross IV",
+    "Turner Ross"
+   ],
+   "db": "36493845",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/36493845/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt28494031",
+   "tm": 1156110,
+   "img": "https://image.tmdb.org/t/p/w185/3wZPMKCrL4jwpAMWgQQoV75VaU.jpg",
+   "rt": 111,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    18,
+    12
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "沉梦与爱",
+   "orig": "Die Geträumten",
+   "en": "The Dreamed Ones",
+   "year": 2016,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Ruth Beckermann"
+   ],
+   "db": "26724120",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/26724120/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt5463370",
+   "tm": 383254,
+   "img": "https://image.tmdb.org/t/p/w185/fSJaZIZruK8ppDcUHMJ5UgrkUnk.jpg",
+   "rt": 89,
+   "c": [
+    "AT"
+   ],
+   "lg": [
+    "de"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "漫游肥皂剧",
+   "orig": "La telenovela errante",
+   "en": "The Wandering Soap Opera",
+   "year": 2017,
+   "d": [],
+   "dirs": [
+    "拉乌·鲁兹",
+    "瓦莱丽亚·萨米恩托"
+   ],
+   "dn": [],
+   "db": "27089171",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/27089171/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0100275",
+   "tm": 467254,
+   "img": "https://image.tmdb.org/t/p/w185/hsVZr1hdkfnxIxJNjeOQGC97VF3.jpg",
+   "rt": 80,
+   "c": [
+    "CL"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    14,
+    35,
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "短暂停留",
+   "orig": "Short Stay",
+   "en": "",
+   "year": 2016,
+   "d": [],
+   "dirs": [
+    "泰德·芬特"
+   ],
+   "dn": [],
+   "db": "tm382410",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt5353372",
+   "tm": 382410,
+   "img": "https://image.tmdb.org/t/p/w185/rdgLc2fJvXMbQkiV8ahj8ZVyL7c.jpg",
+   "rt": 61,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    35
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "魔鬼深夜秀",
+   "orig": "Late Night with the Devil",
+   "en": "",
+   "year": 2023,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Cameron Cairnes",
+    "Colin Cairnes"
+   ],
+   "db": "36068379",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/36068379/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt14966898",
+   "tm": 938614,
+   "img": "https://image.tmdb.org/t/p/w185/mu8LRWT9GHkfiyHm7kgxT6YNvMW.jpg",
+   "rt": 93,
+   "c": [
+    "AU",
+    "AE",
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    27
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Oblivion",
+   "orig": "El olvido",
+   "en": "Oblivion",
+   "year": 2008,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Heddy Honigmann"
+   ],
+   "db": "tm211714",
+   "lb": "oblivion-2008",
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1444306",
+   "tm": 211714,
+   "img": "https://image.tmdb.org/t/p/w185/bm3Q7shwPLlOHVdPo0kgBOzo1ib.jpg",
+   "rt": 93,
+   "c": [
+    "NL",
+    "PE"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "在这世界的角落",
+   "orig": "この世界の片隅に",
+   "en": "In This Corner of the World",
+   "year": 2016,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Sunao Katabuchi"
+   ],
+   "db": "11611021",
+   "lb": "in-this-corner-of-the-world",
+   "link": "https://movie.douban.com/subject/11611021/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt4769824",
+   "tm": 378108,
+   "img": "https://image.tmdb.org/t/p/w185/9Z4H4M2F8OQTB04YC1Opds8MFBb.jpg",
+   "rt": 130,
+   "c": [
+    "JP"
+   ],
+   "lg": [
+    "ja"
+   ],
+   "g": [
+    16,
+    18,
+    10752,
+    36
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "无处可逃",
+   "orig": "Die Unberührbare",
+   "en": "No Place to Go",
+   "year": 2000,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Oskar Roehler"
+   ],
+   "db": "1482382",
+   "lb": "no-place-to-go",
+   "link": "https://movie.douban.com/subject/1482382/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0235841",
+   "tm": 10500,
+   "img": "https://image.tmdb.org/t/p/w185/717vz9TOdNejUm8eHKPxXcCvoW8.jpg",
+   "rt": 110,
+   "c": [
+    "DE"
+   ],
+   "lg": [
+    "de"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "正义者",
+   "orig": "প্রতি দ্বন্দ্বী",
+   "en": "The Adversary",
+   "year": 1970,
+   "d": [],
+   "dirs": [
+    "萨蒂亚吉特·雷伊"
+   ],
+   "dn": [],
+   "db": "2298820",
+   "lb": "the-adversary",
+   "link": "https://movie.douban.com/subject/2298820/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0066237",
+   "tm": 42498,
+   "img": "https://image.tmdb.org/t/p/w185/7Qr7nYkP4liin4mFa2T5rQwfIcu.jpg",
+   "rt": 110,
+   "c": [
+    "IN"
+   ],
+   "lg": [
+    "bn"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "我是古巴",
+   "orig": "Soy Cuba",
+   "en": "I Am Cuba",
+   "year": 1964,
+   "d": [],
+   "dirs": [
+    "米哈伊尔·卡拉托佐夫"
+   ],
+   "dn": [],
+   "db": "1432669",
+   "lb": "i-am-cuba",
+   "link": "https://movie.douban.com/subject/1432669/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0058604",
+   "tm": 32015,
+   "img": "https://image.tmdb.org/t/p/w185/qQxv27Lae6Uph7iOEzyZ5BOZxJh.jpg",
+   "rt": 141,
+   "c": [
+    "CU",
+    "SU"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "RRR：双雄起义",
+   "orig": "రౌద్రం రణం రుధిరం",
+   "en": "RRR",
+   "year": 2022,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "S. S. Rajamouli"
+   ],
+   "db": "30214145",
+   "lb": "rrr",
+   "link": "https://movie.douban.com/subject/30214145/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt8178634",
+   "tm": 579974,
+   "img": "https://image.tmdb.org/t/p/w185/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+   "rt": 187,
+   "c": [
+    "IN"
+   ],
+   "lg": [
+    "te"
+   ],
+   "g": [
+    28,
+    36,
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Lei",
+   "orig": "Lei",
+   "en": "",
+   "year": 2002,
+   "d": [],
+   "dirs": [
+    "托尼诺·德·贝尔马尔蒂"
+   ],
+   "dn": [],
+   "db": "tm362008",
+   "lb": "lei",
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0810934",
+   "tm": 362008,
+   "img": "https://image.tmdb.org/t/p/w185/kgUWsYQ285P5dWyEv0VgpwDpVuu.jpg",
+   "rt": 97,
+   "c": [
+    "IT"
+   ],
+   "lg": [
+    "it"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "98世界杯之旅",
+   "orig": "Les yeux dans les Bleus",
+   "en": "",
+   "year": 1998,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Stéphane Meunier"
+   ],
+   "db": "1998756",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1998756/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0309093",
+   "tm": 1881,
+   "img": "https://image.tmdb.org/t/p/w185/nC6csHcMh7Qm0uL1WxH7hWxHgaI.jpg",
+   "rt": 157,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "法兰西之恋",
+   "orig": "Bonne chance Frenchie",
+   "en": "",
+   "year": 1992,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Alain Bonnot"
+   ],
+   "db": "3103540",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/3103540/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "L'amour en France",
+   "orig": "L'amour en France",
+   "en": "",
+   "year": 1990,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Daniel Karlin"
+   ],
+   "db": "35419748",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35419748/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "La vie est immense et pleine de dangers",
+   "orig": "La vie est immense et pleine de dangers",
+   "en": "Life Is Boundless and Full of Dangers",
+   "year": 1995,
+   "d": [],
+   "dirs": [
+    "Denis Gheerbrant"
+   ],
+   "dn": [],
+   "db": "35874508",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35874508/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0111621",
+   "tm": 477282,
+   "img": "https://image.tmdb.org/t/p/w185/fajoeoZGgInVPK7JVjW7sphXe0a.jpg",
+   "rt": 80,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "LE JOUR DE MON ANNIVERSAIRE",
+   "orig": "LE JOUR DE MON ANNIVERSAIRE",
+   "en": "",
+   "year": 1992,
+   "d": [],
+   "dirs": [
+    "若昂·伯特洛"
+   ],
+   "dn": [],
+   "db": "35419416",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35419416/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "N'avons-nous pas toujours été bienveillants?",
+   "orig": "N'avons-nous pas toujours été bienveillants?",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [
+    "皮埃尔·克雷顿",
+    "Vincent Barré"
+   ],
+   "dn": [],
+   "db": "36414810",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/36414810/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1714694",
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "Non-Lieux",
+   "orig": "Non-Lieux",
+   "en": "",
+   "year": 1991,
+   "d": [],
+   "dirs": [
+    "玛丽安娜·奥德诺"
+   ],
+   "dn": [
+    "Alejandra Rojo"
+   ],
+   "db": "35419414",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35419414/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 1078110,
+   "rt": 75,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "招聘启事",
+   "orig": "Offre d'emploi",
+   "en": "Employment Offer",
+   "year": 1982,
+   "d": [],
+   "dirs": [
+    "让·厄斯塔什"
+   ],
+   "dn": [],
+   "db": "37526378",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/37526378/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt14599204",
+   "tm": 334722,
+   "img": "https://image.tmdb.org/t/p/w185/jUmYMk9HLorNBXEIlMVgGbtof9G.jpg",
+   "rt": 19,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "书简传音",
+   "orig": "Correspondências",
+   "en": "Correspondences",
+   "year": 2016,
+   "d": [],
+   "dirs": [
+    "丽塔·阿齐维多·戈麦斯"
+   ],
+   "dn": [],
+   "db": "26751941",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/26751941/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt5921198",
+   "tm": 408264,
+   "img": "https://image.tmdb.org/t/p/w185/82fNWgWy7TyuAn93m1RR99wkpVS.jpg",
+   "rt": 145,
+   "c": [
+    "PT"
+   ],
+   "lg": [
+    "pt"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "人马的天空",
+   "orig": "El cielo del centauro",
+   "en": "The Sky of the Centaur",
+   "year": 2015,
+   "d": [],
+   "dirs": [
+    "雨果·圣地亚哥"
+   ],
+   "dn": [],
+   "db": "26349409",
+   "lb": "the-sky-of-the-centaur",
+   "link": "https://movie.douban.com/subject/26349409/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt3497384",
+   "tm": 446023,
+   "img": "https://image.tmdb.org/t/p/w185/hD8QjDdBfHeX7OB1JUviyvmwMot.jpg",
+   "rt": 93,
+   "c": [
+    "FR",
+    "AR"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "塞尔日·达内：电影之子的旅程",
+   "orig": "Serge Daney: Itinéraire d'un 'ciné-fils'",
+   "en": "Journey of a “Cine-Son”",
+   "year": 1992,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Dominique Rabourdin",
+    "Pierre-André Boutang"
+   ],
+   "db": "24838339",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/24838339/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0342977",
+   "tm": 487914,
+   "img": "https://image.tmdb.org/t/p/w185/7DqFdMgINGE0fNpXjezeqokZnvI.jpg",
+   "rt": 186,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "废土一号：炽热的，翠绿的",
+   "orig": "Wasteland No. 1: Ardent Verdant",
+   "en": "",
+   "year": 2017,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Jodie Mack"
+   ],
+   "db": "27173631",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/27173631/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt7293168",
+   "tm": 465379,
+   "img": "https://image.tmdb.org/t/p/w185/2Wt3l3a5CGlSsBLgpkDsJxUOquT.jpg",
+   "rt": 4,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    16
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "神秘宇宙",
+   "orig": "Mister Universo",
+   "en": "",
+   "year": 2016,
+   "d": [],
+   "dirs": [
+    "莱纳·弗里梅尔",
+    "Tizza Covi"
+   ],
+   "dn": [],
+   "db": "26835884",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/26835884/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt5943690",
+   "tm": 408290,
+   "img": "https://image.tmdb.org/t/p/w185/bIxxAhpRXprNvaHi9fDk34x1seg.jpg",
+   "rt": 90,
+   "c": [
+    "IT",
+    "AT"
+   ],
+   "lg": [
+    "it"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "金粉世界",
+   "orig": "Gigi",
+   "en": "",
+   "year": 1958,
+   "d": [],
+   "dirs": [
+    "文森特·明奈利"
+   ],
+   "dn": [],
+   "db": "1298127",
+   "lb": "gigi",
+   "link": "https://movie.douban.com/subject/1298127/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0051658",
+   "tm": 17281,
+   "img": "https://image.tmdb.org/t/p/w185/3GSuecnDr4N5ZaqTrwElSzt6eC2.jpg",
+   "rt": 115,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    35,
+    10749
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "让我们追随潘乔维亚",
+   "orig": "¡Vámonos con Pancho Villa!",
+   "en": "Let's Go with Pancho Villa!",
+   "year": 1936,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Fernando de Fuentes"
+   ],
+   "db": "1919494",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1919494/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0027240",
+   "tm": 106266,
+   "img": "https://image.tmdb.org/t/p/w185/dRGfPAvdAOdOvYCr6Rqw4V91073.jpg",
+   "rt": 92,
+   "c": [
+    "MX"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    10752,
+    12,
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "训诫",
+   "orig": "Назидание",
+   "en": "Nazidanie",
+   "year": 2017,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Alexander Shein",
+    "Boris Yukhananov"
+   ],
+   "db": "27107642",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/27107642/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt8710568",
+   "tm": 467753,
+   "img": "https://image.tmdb.org/t/p/w185/aeiMZ65yBrn4K4cTKbTgTyMdvu2.jpg",
+   "rt": 148,
+   "c": [
+    "RU"
+   ],
+   "lg": [
+    "ru"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "邮寄新娘",
+   "orig": "Mail Order Bride",
+   "en": "",
+   "year": 1964,
+   "d": [],
+   "dirs": [
+    "伯特·肯尼迪"
+   ],
+   "dn": [],
+   "db": "1306039",
+   "lb": "mail-order-bride-1964",
+   "link": "https://movie.douban.com/subject/1306039/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0058318",
+   "tm": 202941,
+   "img": "https://image.tmdb.org/t/p/w185/6avCTgRgMmuwfNmxOVLHIRygHP2.jpg",
+   "rt": 83,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    37,
+    35,
+    18
+   ],
+   "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 审阅）"
+  },
+  {
+   "zh": "奉真主之名，黑暗降临",
+   "orig": "Bismillah, c'est les ténèbres",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Lundi Matin"
+   ],
+   "db": "39087807",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/39087807/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "why": "Lundi Matin 三部 ciné-tracts 之一；另两部豆瓣、TMDB 都查不到"
+  }
+ ],
+ "editor_picks": [
+  {
+   "t": "Buenas noches, España",
+   "y": null,
+   "set": {
+    "db": "6753780"
+   }
+  },
+  {
+   "t": "Chromaticité I",
+   "y": null,
+   "set": {
+    "db": "30447660"
+   }
+  },
+  {
+   "t": "Come wishes be horses",
+   "y": null,
+   "set": {
+    "db": "33956708"
+   }
+  },
+  {
+   "t": "Complet 6 pieces",
+   "y": null,
+   "set": {
+    "db": "36571211"
+   }
+  },
+  {
+   "t": "Demain",
+   "y": null,
+   "set": {
+    "db": "tm171462"
+   }
+  },
+  {
+   "t": "Dieu sait quoi",
+   "y": null,
+   "set": {
+    "db": "2043850"
+   }
+  },
+  {
+   "t": "Dis-moi oui, dis-moi non",
+   "y": null,
+   "set": {
+    "db": "5115305"
+   }
+  },
+  {
+   "t": "En Passant",
+   "y": null,
+   "set": {
+    "db": "tm825898"
+   }
+  },
+  {
+   "t": "FKA twigs: Live at the Adidas Arena, Paris",
+   "y": null,
+   "set": {
+    "db": "tm1773023"
+   }
+  },
+  {
+   "t": "Hexagone",
+   "y": null,
+   "set": {
+    "db": "35419761"
+   }
+  },
+  {
+   "t": "Les Anges de Port-Bou",
+   "y": null,
+   "set": {
+    "db": "35748457"
+   }
+  },
+  {
+   "t": "Loft story",
+   "y": null,
+   "set": {
+    "db": "tmtv5650"
+   }
+  },
+  {
+   "t": "Memory Palace",
+   "y": null,
+   "set": {
+    "db": "tm1753316"
+   }
+  },
+  {
+   "t": "Nationalite：immigre",
+   "y": null,
+   "set": {
+    "db": "25758634"
+   }
+  },
+  {
+   "t": "Normal Planet",
+   "y": null,
+   "set": {
+    "db": "tm1639712"
+   }
+  },
+  {
+   "t": "O somma luce",
+   "y": null,
+   "set": {
+    "db": "tm129488"
+   }
+  },
+  {
+   "t": "Phantom Power",
+   "y": null,
+   "set": {
+    "db": "35474806"
+   }
+  },
+  {
+   "t": "Video 50",
+   "y": null,
+   "set": {
+    "db": "25758632"
+   }
+  },
+  {
+   "t": "coatti",
+   "y": null,
+   "set": {
+    "db": "25758631"
+   }
+  },
+  {
+   "t": "loft story",
+   "y": null,
+   "set": {
+    "db": "tmtv5650"
+   }
+  },
+  {
+   "t": "the dubai in me",
+   "y": null,
+   "set": {
+    "db": "36461144"
+   }
+  },
+  {
+   "t": "trio",
+   "y": null,
+   "set": {
+    "db": "tm392613"
+   }
+  },
+  {
+   "t": "À vous de jouer",
+   "y": null,
+   "set": {
+    "db": "tm1784674"
+   }
+  },
+  {
+   "t": "一炮而红",
+   "y": null,
+   "set": {
+    "db": "3176059"
+   }
+  },
+  {
+   "t": "凶兆前传",
+   "y": null,
+   "set": {
+    "db": "26783008"
+   }
+  },
+  {
+   "t": "吸血鬼 El vampiro",
+   "y": null,
+   "set": {
+    "db": "3685401"
+   }
+  },
+  {
+   "t": "总而言之 第一季",
+   "y": null,
+   "set": {
+    "db": "10440112"
+   }
+  },
+  {
+   "t": "无名者",
+   "y": null,
+   "set": {
+    "db": "tm251037"
+   }
+  },
+  {
+   "t": "死灵魂",
+   "y": null,
+   "set": {
+    "db": "ac-268260"
+   }
+  },
+  {
+   "t": "汽油彩虹",
+   "y": null,
+   "set": {
+    "db": "36493845"
+   }
+  },
+  {
+   "t": "沉梦与爱",
+   "y": null,
+   "set": {
+    "db": "26724120"
+   }
+  },
+  {
+   "t": "漫游肥皂剧",
+   "y": null,
+   "set": {
+    "db": "27089171"
+   }
+  },
+  {
+   "t": "疯爱",
+   "y": null,
+   "set": {
+    "db": "ac-231677"
+   }
+  },
+  {
+   "t": "短暂停留",
+   "y": null,
+   "set": {
+    "db": "tm382410"
+   }
+  },
+  {
+   "t": "第九圈",
+   "y": null,
+   "set": {
+    "db": "3214024"
+   }
+  },
+  {
+   "t": "简如西尔万",
+   "y": null,
+   "set": {
+    "db": "36218661"
+   }
+  },
+  {
+   "t": "自助餐",
+   "y": null,
+   "set": {
+    "db": "1958471"
+   }
+  },
+  {
+   "t": "苦钱",
+   "y": null,
+   "set": {
+    "db": "ac-249545"
+   }
+  },
+  {
+   "t": "表弟",
+   "y": null,
+   "set": {
+    "db": "10519370"
+   }
+  },
+  {
+   "t": "访问卢浮宫",
+   "y": null,
+   "set": {
+    "db": "3411749"
+   }
+  },
+  {
+   "t": "革命…其后",
+   "y": null,
+   "set": {
+    "db": "26306745"
+   }
+  },
+  {
+   "t": "魔鬼深夜秀",
+   "y": null,
+   "set": {
+    "db": "36068379"
+   }
+  },
+  {
+   "t": "24小时 第一季",
+   "y": null,
+   "set": {
+    "db": "1298854"
+   }
+  },
+  {
+   "t": "Oblivion",
+   "y": null,
+   "set": {
+    "db": "tm211714"
+   }
+  },
+  {
+   "t": "在这世界的角落",
+   "y": null,
+   "set": {
+    "db": "11611021"
+   }
+  },
+  {
+   "t": "女性瘾者",
+   "y": null,
+   "set": {
+    "db": "6827727",
+    "dbs": [
+     "6827727",
+     "10792650"
+    ]
+   }
+  },
+  {
+   "t": "宿命吾爱",
+   "y": null,
+   "set": {
+    "db": "26933366"
+   }
+  },
+  {
+   "t": "宿命，吾爱",
+   "y": null,
+   "set": {
+    "db": "26933366"
+   }
+  },
+  {
+   "t": "无处可逃",
+   "y": null,
+   "set": {
+    "db": "1482382"
+   }
+  },
+  {
+   "t": "漩涡",
+   "y": null,
+   "set": {
+    "db": "35404025"
+   }
+  },
+  {
+   "t": "L'Adversaire",
+   "y": null,
+   "set": {
+    "db": "2298820"
+   }
+  },
+  {
+   "t": "奇异的旅行",
+   "y": null,
+   "set": {
+    "db": "4096073"
+   }
+  },
+  {
+   "t": "审判",
+   "y": null,
+   "set": {
+    "db": "1303554"
+   }
+  },
+  {
+   "t": "我是古巴",
+   "y": null,
+   "set": {
+    "db": "1432669"
+   }
+  },
+  {
+   "t": "细细的红线",
+   "y": [
+    1965
+   ],
+   "set": {
+    "db": "4725941"
+   }
+  },
+  {
+   "t": "细细的红线",
+   "y": [
+    1999
+   ],
+   "set": {
+    "db": "1292781"
+   }
+  },
+  {
+   "t": "蓝胡子",
+   "y": null,
+   "set": {
+    "db": "2214128"
+   }
+  },
+  {
+   "t": "RRR",
+   "y": null,
+   "set": {
+    "db": "30214145"
+   }
+  },
+  {
+   "t": "lei/Le cou de Clarisse",
+   "y": null,
+   "set": {
+    "db": "tm362008",
+    "dbs": [
+     "tm362008",
+     "5229127"
+    ]
+   }
+  },
+  {
+   "t": "伙计!",
+   "y": null,
+   "set": {
+    "db": "2002921"
+   }
+  },
+  {
+   "t": "双峰",
+   "y": null,
+   "set": {
+    "db": "26088510"
+   }
+  },
+  {
+   "t": "新万圣节",
+   "y": null,
+   "set": {
+    "db": "1867223"
+   }
+  },
+  {
+   "t": "疯狂的麦克斯",
+   "y": null,
+   "set": {
+    "db": "34996127"
+   }
+  },
+  {
+   "t": "98世界杯之旅",
+   "y": null,
+   "set": {
+    "db": "1998756"
+   }
+  },
+  {
+   "t": "Afriques: Comment ça va",
+   "y": null,
+   "set": {
+    "db": "1760312"
+   }
+  },
+  {
+   "t": "Bonne chance!",
+   "y": null,
+   "set": {
+    "db": "3103540"
+   }
+  },
+  {
+   "t": "L'Amour en France",
+   "y": null,
+   "set": {
+    "db": "35419748"
+   }
+  },
+  {
+   "t": "La vie est immense",
+   "y": null,
+   "set": {
+    "db": "35874508"
+   }
+  },
+  {
+   "t": "Le Jour de mon anniversaire",
+   "y": null,
+   "set": {
+    "db": "35419416"
+   }
+  },
+  {
+   "t": "Le Streghe",
+   "y": null,
+   "set": {
+    "db": "3671367"
+   }
+  },
+  {
+   "t": "Les années lycée: Petites",
+   "y": null,
+   "set": {
+    "db": "5095221"
+   }
+  },
+  {
+   "t": "N'avons-nous pas toujours été bienveillants?",
+   "y": null,
+   "set": {
+    "db": "36414810"
+   }
+  },
+  {
+   "t": "Non-lieu",
+   "y": null,
+   "set": {
+    "db": "35419414"
+   }
+  },
+  {
+   "t": "Offres d'emploi",
+   "y": null,
+   "set": {
+    "db": "37526378"
+   }
+  },
+  {
+   "t": "Red Dead Redemption",
+   "y": null,
+   "set": {
+    "kind": "game",
+    "note": "这是一部电子游戏，不是电影"
+   }
+  },
+  {
+   "t": "Strange Game",
+   "y": null,
+   "set": {
+    "db": "5133360"
+   }
+  },
+  {
+   "t": "义勇特战队/亡命天涯",
+   "y": null,
+   "set": {
+    "db": "1301093",
+    "dbs": [
+     "1301093",
+     "1297229"
+    ]
+   }
+  },
+  {
+   "t": "书简传音",
+   "y": null,
+   "set": {
+    "db": "26751941"
+   }
+  },
+  {
+   "t": "亲爱的间谍",
+   "y": null,
+   "set": {
+    "db": "35251423"
+   }
+  },
+  {
+   "t": "人马的天空",
+   "y": null,
+   "set": {
+    "db": "26349409"
+   }
+  },
+  {
+   "t": "令人毛骨悚然的舞蹈",
+   "y": null,
+   "set": {
+    "db": "34463369"
+   }
+  },
+  {
+   "t": "侠骨慈航",
+   "y": null,
+   "set": {
+    "db": "1296366"
+   }
+  },
+  {
+   "t": "侯孝贤",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "侯孝贤"
+    ]
+   }
+  },
+  {
+   "t": "六幅巨型肖像",
+   "y": null,
+   "set": {
+    "db": "30341215",
+    "dbs": [
+     "30341215",
+     "30341214",
+     "30341216"
+    ]
+   }
+  },
+  {
+   "t": "塞尔日·达内：电影之子",
+   "y": null,
+   "set": {
+    "db": "24838339"
+   }
+  },
+  {
+   "t": "天使",
+   "y": null,
+   "set": {
+    "db": "1861167"
+   }
+  },
+  {
+   "t": "奥利维拉",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "曼努埃尔·德·奥利维拉"
+    ]
+   }
+  },
+  {
+   "t": "女性瘾者1-2",
+   "y": null,
+   "set": {
+    "db": "6827727",
+    "dbs": [
+     "6827727",
+     "10792650"
+    ]
+   }
+  },
+  {
+   "t": "安吉儿",
+   "y": null,
+   "set": {
+    "db": "2237524"
+   }
+  },
+  {
+   "t": "宴会结束了",
+   "y": null,
+   "set": {
+    "db": "3324112"
+   }
+  },
+  {
+   "t": "小巴勒斯坦",
+   "y": null,
+   "set": {
+    "db": "35400644"
+   }
+  },
+  {
+   "t": "小溪的呼唤",
+   "y": null,
+   "set": {
+    "db": "1963089"
+   }
+  },
+  {
+   "t": "布鲁诺里德尔",
+   "y": null,
+   "set": {
+    "db": "34938508"
+   }
+  },
+  {
+   "t": "废土一号",
+   "y": null,
+   "set": {
+    "db": "27173631"
+   }
+  },
+  {
+   "t": "德尼",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "克莱尔·德尼"
+    ]
+   }
+  },
+  {
+   "t": "怒海沉舟",
+   "y": null,
+   "set": {
+    "db": "1305080",
+    "note": "原表写《怒海沉舟》，推测是《怒海沉尸》，待核实"
+   }
+  },
+  {
+   "t": "我们在这片森林",
+   "y": null,
+   "set": {
+    "db": "26580156"
+   }
+  },
+  {
+   "t": "我爱马文",
+   "y": null,
+   "set": {
+    "db": "1297448"
+   }
+  },
+  {
+   "t": "斯特劳布",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "让-马里·斯特劳布",
+     "达尼埃尔·于伊耶"
+    ]
+   }
+  },
+  {
+   "t": "曾经有些日子…",
+   "y": null,
+   "set": {
+    "db": "4236246"
+   }
+  },
+  {
+   "t": "柯南伯格",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "大卫·柯南伯格"
+    ]
+   }
+  },
+  {
+   "t": "王家卫",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "王家卫"
+    ]
+   }
+  },
+  {
+   "t": "玛尔塔",
+   "y": null,
+   "set": {
+    "db": "1308507"
+   }
+  },
+  {
+   "t": "神秘宇宙",
+   "y": null,
+   "set": {
+    "db": "26835884"
+   }
+  },
+  {
+   "t": "索科洛夫",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "亚历山大·索科洛夫"
+    ]
+   }
+  },
+  {
+   "t": "红伶泪",
+   "y": null,
+   "set": {
+    "db": "3157728"
+   }
+  },
+  {
+   "t": "红粉世界",
+   "y": null,
+   "set": {
+    "db": "1298127"
+   }
+  },
+  {
+   "t": "自画像/电影史",
+   "y": null,
+   "set": {
+    "db": "1401589",
+    "dbs": [
+     "1401589",
+     "33451784"
+    ]
+   }
+  },
+  {
+   "t": "蒙泰罗",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "约阿·凯撒·蒙泰罗"
+    ]
+   }
+  },
+  {
+   "t": "让我们追随潘乔维亚",
+   "y": null,
+   "set": {
+    "db": "1919494"
+   }
+  },
+  {
+   "t": "训诫",
+   "y": null,
+   "set": {
+    "db": "27107642"
+   }
+  },
+  {
+   "t": "诗人悲歌",
+   "y": null,
+   "set": {
+    "db": "1861216"
+   }
+  },
+  {
+   "t": "贞洁堡垒",
+   "y": null,
+   "set": {
+    "db": "1305642"
+   }
+  },
+  {
+   "t": "跨越边境的一步",
+   "y": null,
+   "set": {
+    "db": "1457567"
+   }
+  },
+  {
+   "t": "过客",
+   "y": null,
+   "set": {
+    "db": "1297546"
+   }
+  },
+  {
+   "t": "邮寄新娘",
+   "y": null,
+   "set": {
+    "db": "1306039"
+   }
+  },
+  {
+   "t": "铁汉蛮花",
+   "y": null,
+   "set": {
+    "db": "4801774"
+   }
+  },
+  {
+   "t": "阿巴斯",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "阿巴斯·基亚罗斯塔米"
+    ]
+   }
+  },
+  {
+   "t": "黑社会1+2",
+   "y": null,
+   "set": {
+    "db": "1309220",
+    "dbs": [
+     "1309220",
+     "1484760"
+    ]
+   }
+  },
+  {
+   "t": "她",
+   "y": null,
+   "set": {
+    "db": "26022182"
+   }
+  },
+  {
+   "t": "大都会",
+   "y": null,
+   "set": {
+    "db": "3893814"
+   }
+  },
+  {
+   "t": "一千零一夜",
+   "y": null,
+   "set": {
+    "db": "24754783",
+    "dbs": [
+     "24754783",
+     "26415096",
+     "26415097"
+    ]
+   }
+  },
+  {
+   "t": "纪念品1-2",
+   "y": null,
+   "set": {
+    "db": "26710369",
+    "dbs": [
+     "26710369",
+     "26740566"
+    ]
+   }
+  },
+  {
+   "t": "自画像",
+   "y": null,
+   "set": {
+    "db": "1401589"
+   }
+  },
+  {
+   "t": "十诫（1-10）",
+   "y": null,
+   "set": {
+    "db": "1301252"
+   }
+  },
+  {
+   "t": "内陆",
+   "y": null,
+   "set": {
+    "db": "3195512"
+   }
+  },
+  {
+   "t": "自拍",
+   "y": null,
+   "set": {
+    "db": "30432350"
+   }
+  },
+  {
+   "t": "治愈女人的男人",
+   "y": null,
+   "set": {
+    "db": "26738582"
+   }
+  },
+  {
+   "t": "爱恋",
+   "y": null,
+   "set": {
+    "db": "25933898"
+   }
+  },
+  {
+   "t": "消消气 第四季",
+   "y": null,
+   "set": {
+    "db": "2348562"
+   }
+  },
+  {
+   "t": "和凤鸣",
+   "y": null,
+   "set": {
+    "db": "ac-128142"
+   }
+  },
+  {
+   "t": "戈德曼的审判",
+   "y": null,
+   "set": {
+    "db": "35777258"
+   }
+  },
+  {
+   "t": "双峰/小电影盛衰记",
+   "y": null,
+   "set": {
+    "db": "26088510",
+    "dbs": [
+     "26088510",
+     "2141784"
+    ]
+   }
+  },
+  {
+   "t": "Zorn 1-3",
+   "y": null,
+   "set": {
+    "db": "35786114",
+    "dbs": [
+     "35786114",
+     "35786115",
+     "35786116"
+    ]
+   }
+  },
+  {
+   "t": "宽宽与非人类",
+   "y": null,
+   "set": {
+    "db": "26969727"
+   }
+  },
+  {
+   "t": "loft story 2",
+   "y": null,
+   "set": {
+    "db": "tmtv5650"
+   }
+  },
+  {
+   "t": "loft story2",
+   "y": null,
+   "set": {
+    "db": "tmtv5650"
+   }
+  },
+  {
+   "t": "哈特利电影作品",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "霍尔·哈特利"
+    ],
+    "note": "选的是霍尔·哈特利的电影作品"
+   }
+  },
+  {
+   "t": "成濑巳喜男回顾",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "成濑巳喜男"
+    ],
+    "note": "选的是成濑巳喜男回顾展"
+   }
+  },
+  {
+   "t": "罗西里尼回顾",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "罗伯托·罗西里尼"
+    ],
+    "note": "选的是罗西里尼回顾展"
+   }
+  },
+  {
+   "t": "茂瑙回顾",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "F·W·茂瑙"
+    ],
+    "note": "选的是茂瑙回顾展"
+   }
+  },
+  {
+   "t": "法斯宾德的14部电影",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "赖纳·维尔纳·法斯宾德"
+    ],
+    "note": "选的是法斯宾德的 14 部电影（回顾展）"
+   }
+  },
+  {
+   "t": "贝拉塔尔",
+   "y": null,
+   "set": {
+    "kind": "dir",
+    "dirs": [
+     "贝拉·塔尔"
+    ]
+   }
+  },
+  {
+   "t": "Ciné-tracts de Lundi Matin (« Bismillah, c'est les ténèbres », « Éden, Éden, Éden (mélanges 22 v'là) », « Quitter l'époque »)",
+   "y": null,
+   "set": {
+    "db": "39087807",
+    "also": [
+     "Éden, Éden, Éden (mélanges 22 v'là)",
+     "Quitter l'époque"
+    ]
+   }
+  }
+ ]
 }
