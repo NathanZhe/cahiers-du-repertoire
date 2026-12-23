@@ -993,6 +993,11 @@ dialog .grid {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 760px) {
+  *,
+  *::after {
     transform: none !important;
   }
 }

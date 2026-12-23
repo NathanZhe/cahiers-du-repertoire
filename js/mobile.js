@@ -272,7 +272,7 @@
   // Children are equally wide, so the scroll position alone gives every distance and
   // nothing is measured while the finger moves. Browsers that can tie an animation to
   // scrolling do the turning in CSS; there `paint` is not needed at all.
-  const scrub = CSS.supports('animation-timeline: view(inline)') && CSS.supports('animation-range: cover');
+  const scrub = !calm.matches && CSS.supports('animation-timeline: view(inline)') && CSS.supports('animation-range: cover');
   function follow(scroller, items, face, paint, after) {
     let frame = 0, w = 0, last = -1;
     const faces = items.map((el) => $(face, el));
