@@ -15914,6 +15914,25 @@
     "zh": "豆瓣片名「真心的符号 电影版」被切错位置",
     "orig": "同上"
    }
+  },
+  "db:1299112": {
+   "zh": "梦",
+   "set": {
+    "p": [
+     "Toubiana"
+    ],
+    "s5": false,
+    "r": [
+     {
+      "y": 1990,
+      "n": 8,
+      "tie": true
+     }
+    ]
+   },
+   "why": {
+    "p": "Jousse 时期、Allociné 五星、1995 第 4、1990s 第 1 都属于总表第 4019 行《廊桥遗梦》，已拆给它（Nathan 12-23）"
+   }
   }
  },
  "overviews": {
@@ -16176,6 +16195,34 @@
   "tm1414395": {
    "zh": "在阿尔卑斯山北麓，安娜、埃莱娜与苏珊娜轮流看守着一间山间小屋。四季流转，徒步者来了又去。故事如花开花落，最终让每个人都不得不直面自己选择的孤独寂静，与自然本身的诗意。",
    "en": "In the northern Alps, Anne, Hélène and Suzanne take turns looking after a mountain hut. Through the seasons, hikers come and go. Stories bloom and fade, leaving each of them facing the silence of their chosen solitude and the poetry of nature."
+  },
+  "1293929": {
+   "zh": "　　弗朗西斯卡（Meryl Streep 饰）的子女翻看母亲的旧信，揭开了母亲生前不为人知的一段动人感情。1965年的一天，弗朗西斯卡独自在家，最后一个牛仔——摄影记者罗伯特•金凯（Clint Eastwood 饰）把车停在她门口，向她打听曼迪逊桥的所在。她带他来到桥边，完成工作 后他送她一把野菊花表示谢意。她的心中荡漾起难以言喻的滋味。她将一张纸条订在桥头，邀请他共进晚餐。欣然前来的他与她度过了美妙的一晚。此后2天二人整天厮守。 　　但是弗朗西斯卡割舍不下孩子和世俗的幸福，罗伯特最终独自上路。几年后二人在超市门口有过短暂的一瞥，当时弗朗西斯卡强忍奔上前去的冲动，漫天的雨成了他们诀别的泪。 　　1982年3月，她知道了罗伯特的死讯。在生命的最后旅程，她立下遗嘱：要子女们将自己的骨灰撒在曼迪逊桥畔，生前她把所有的时光都留给了家庭，但求死后能永远依偎在爱人的身边。",
+   "en": "Photographer Robert Kincaid wanders into the life of housewife Francesca Johnson for four days in the 1960s."
+  },
+  "10757577": {
+   "zh": "故事发生在1950年代的纽约，两位背景迥异的女性陷入了爱恋的漩涡。二十多岁的年轻女孩特芮丝·贝利维特是曼哈顿百货公司的售货员，渴望着更充实的人生，这时她遇见了卡萝尔——一位被困在无爱婚姻中的迷人女性。两人间即刻迸发的吸引力使初遇时的纯真渐褪，情感纽带日益加深。当卡萝尔挣脱婚姻束缚时，她与特芮丝的亲密关系以及和挚友艾比的密切往来被丈夫察觉，他试图以母亲监护权相要挟。随着卡萝尔离开舒适家园与特芮丝共赴旅途，一场内在的自我发现之旅与她崭新的生命空间悄然重合。[TWC]",
+   "en": "In 1950s New York, a department-store clerk who dreams of a better life falls for an older, married woman.",
+   "cast": [
+    "Cate Blanchett",
+    "Rooney Mara",
+    "Kyle Chandler",
+    "Jake Lacy",
+    "Sarah Paulson",
+    "John Magaro",
+    "Cory Michael Smith",
+    "Kevin Crowley"
+   ],
+   "cast_en": [
+    "Cate Blanchett",
+    "Rooney Mara",
+    "Kyle Chandler",
+    "Jake Lacy",
+    "Sarah Paulson",
+    "John Magaro",
+    "Cory Michael Smith",
+    "Kevin Crowley"
+   ]
   }
  },
  "new_directors": [
@@ -19679,6 +19726,11 @@
    "from": "db:34463430",
    "into": "db:35088871",
    "why": "原 Excel 只有一行「真心的符号 电影版」，链接误指剧集版；Nathan 12-21 确认只留电影版"
+  },
+  {
+   "from": "db:5381786",
+   "into": "db:10757577",
+   "why": "同上：5381786（艾姆许维勒 1970 短片）只来自错误的 relink，不是手册片单里的片；时期/十佳/五星/编辑选片并给海恩斯《卡罗尔》"
   }
  ],
  "add_films": [
@@ -22378,6 +22430,86 @@
     18
    ],
    "why": "编辑个人十佳选片，网站原先没有这部片（2026-12-21 第二轮）"
+  },
+  {
+   "zh": "廊桥遗梦",
+   "orig": "The Bridges of Madison County",
+   "en": "",
+   "year": 1995,
+   "d": [],
+   "dirs": [
+    "克林特·伊斯特伍德"
+   ],
+   "dn": [],
+   "db": "1293929",
+   "lb": "the-bridges-of-madison-county",
+   "link": "https://movie.douban.com/subject/1293929/",
+   "p": [
+    "Jousse/de Baecque/Tesson"
+   ],
+   "t": true,
+   "s4": false,
+   "s5": true,
+   "img": "https://image.tmdb.org/t/p/w185/aCBrhOQjhG397GLkEZ49zReQEKX.jpg",
+   "rt": 135,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    18,
+    10749
+   ],
+   "imdb": "tt0112579",
+   "tm": 688,
+   "r": [
+    {
+     "y": 1995,
+     "n": 4
+    },
+    {
+     "y": "1990s",
+     "n": 1,
+     "tie": true
+    }
+   ],
+   "why": "总表第 4019 行「廊桥遗梦」的原名/年份/导演被错抄成黑泽明《梦》，之前按导演把它 relink 到了《梦》（1299112）。Nathan 12-23 指出 1995 年度十佳第 4 是《廊桥遗梦》。时期、年度十佳、五星标记都按第 4019 行"
+  },
+  {
+   "zh": "卡罗尔",
+   "orig": "Carol",
+   "en": "Carol",
+   "year": 2015,
+   "d": [],
+   "dirs": [
+    "托德·海因斯"
+   ],
+   "dn": [],
+   "db": "10757577",
+   "lb": "carol-2015",
+   "link": "https://movie.douban.com/subject/10757577/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "img": "https://image.tmdb.org/t/p/w185/cJeled7EyPdur6TnCA5GYg0UVna.jpg",
+   "rt": 118,
+   "c": [
+    "GB",
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    10749,
+    18
+   ],
+   "imdb": "tt2402927",
+   "tm": 258480,
+   "why": "总表「卡罗尔」行（豆瓣 10757577，Wikidata Q15963780 也对应海恩斯《卡罗尔》2015）原名/年份/导演被错抄成艾德·艾姆许维勒 1970 年同名短片，之前按导演 relink 到 5381786。时期（Delorme）、2016 年度十佳第 9、五星都属于海恩斯这部；标记由 merge_films 从 5381786 并入"
   }
  ],
  "editor_picks": [
@@ -24085,6 +24217,98 @@
    "set": {
     "note": "这一条是编辑的说明文字，不是影片"
    }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1995,
+   "n": 1,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1995,
+   "n": 1,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": 1995,
+   "n": 2,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1995,
+   "n": 4,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": "1990s",
+   "n": 2,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Clélia Cohen",
+   "y": "1990s",
+   "n": 3,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": "1990s",
+   "n": 7,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": "1990s",
+   "n": 8,
+   "set": {
+    "db": "1293929"
+   }
+  },
+  {
+   "e": "Olivier Joyard",
+   "y": "1990s",
+   "n": 8,
+   "set": {
+    "db": "1293929"
+   }
+  }
+ ],
+ "top10_set": [
+  {
+   "y": "1995",
+   "n": 4,
+   "from": "1299112",
+   "into": "1293929"
+  },
+  {
+   "y": "1990s",
+   "n": 1,
+   "from": "1299112",
+   "into": "1293929"
+  },
+  {
+   "y": "2016",
+   "n": 9,
+   "from": "5381786",
+   "into": "10757577"
   }
  ]
 }
