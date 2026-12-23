@@ -197,6 +197,12 @@ for te in FX.get('top10_edit', []):
         rs = [r for r in f.get('r', []) if not (r['y'] == ry and r['n'] == n_)]
         if rs: f['r'] = rs
         else: f.pop('r', None)
+        if f['t'] and not any(isinstance(r['y'], int) and r['n'] <= 10 for r in f.get('r', [])): f['t'] = False; log('十佳榜单', f['zh'], '年度十佳', True, False)
+        # A tie left with one film is no longer a tie.
+        left = [x for x in lst if x['n'] == n_]
+        if len(left) == 1 and left[0].pop('tie', None):
+            for r in t10film[left[0]['db']].get('r', []):
+                if r['y'] == ry and r['n'] == n_: r.pop('tie', None)
         continue
     if not at:
         e_ = {'n': n_, 'db': k_, **({'tie': True} if te.get('tie') else {})}
