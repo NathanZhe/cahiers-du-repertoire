@@ -50,7 +50,7 @@ for nf in FX.get('add_films', []):
     rec = {k: v for k, v in nf.items() if k not in ('dirs', 'why')}
     rec['d'] = [byname[n] for n in nf.get('dirs', [])]
     if key(rec) in have: continue
-    F.append(rec); have.add(key(rec)); log('新增影片（仅编辑个人十佳）', rec['zh'], rec['db'], None, f"{rec['orig']}，{rec['year']}")
+    F.append(rec); have.add(key(rec)); log('新增影片（仅编辑个人十佳）' if rec.get('x') else '新增影片', rec['zh'], rec['db'], None, f"{rec['orig']}，{rec['year']}")
 
 # 1. films
 bykey = {key(f): f for f in F}
@@ -153,8 +153,11 @@ fkeys = {share_key(f) for f in F}
 for op in FX.get('editor_picks', []):
     hit = 0
     for e, picks in EDS['picks'].items():
+        if op.get('e') and e != op['e']: continue
         for p in picks:
-            if p.get('t') != op['t'] or (op.get('y') and p['y'] not in op['y']): continue
+            if 'e' in op:   # a linked pick, matched by editor / year / rank
+                if str(p['y']) != str(op['y']) or p['n'] != op['n']: continue
+            elif p.get('t') != op['t'] or (op.get('y') and p['y'] not in op['y']): continue
             hit += 1
             s_ = dict(op['set'])
             if 'dirs' in s_: s_['di'] = [names_ix[n] for n in s_.pop('dirs')]
@@ -167,8 +170,14 @@ for op in FX.get('editor_picks', []):
             for k_, v in s_.items():
                 if p.get(k_) != v: log('编辑选片', f"{e} {p['y']} 第 {p['n']}", k_, p.get(k_), v); p[k_] = v
     if not hit and not any(p.get('db') == op['set'].get('db') for ps in EDS['picks'].values() for p in ps):
-        print('!! editor pick not found', op['t'])
+        print('!! editor pick not found', op.get('t') or op)
 json.dump(EDS, open('data/editors.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
+# 3e. top10_set: an entry of the annual / decade list pointed at the wrong film ({y, n, from, into}).
+for ts in FX.get('top10_set', []):
+    for e_ in T10.get(ts['y'], []):
+        if e_['n'] == ts['n'] and e_['db'] == ts['from']:
+            log('年度十佳', f"{ts['y']} 第 {ts['n']} 名", 'db', ts['from'], ts['into']); e_['db'] = ts['into']
 
 # 4. ties
 for y, n in FX.get('ties', []):
@@ -203,6 +212,14 @@ OV = {}
 for p in glob.glob('data/overviews/*.json'): OV[os.path.basename(p)[:2]] = json.load(open(p))
 shard = lambda db: db[-2:].rjust(2, '0')
 bydb = {f['db']: f for f in F if f['db']}
+# reverse records whose pick now points at another film are dropped
+valid = {(db, e, str(p['y']), p['n']) for e, picks in EDS['picks'].items() for p in picks for db in (p.get('dbs') or ([p['db']] if 'db' in p else []))}
+for m in OV.values():
+    for db, ent in m.items():
+        if ent.get('ed'):
+            keep_ = [x for x in ent['ed'] if (db, x['e'], str(x['y']), x['n']) in valid]
+            if len(keep_) < len(ent['ed']):
+                log('编辑榜反向记录（删除过时）', bydb.get(db, {}).get('zh', db), '', len(ent['ed']), len(keep_)); ent['ed'] = keep_
 for e, picks in EDS['picks'].items():
     for p in picks:
         for db in (p.get('dbs') or ([p['db']] if 'db' in p else [])):
