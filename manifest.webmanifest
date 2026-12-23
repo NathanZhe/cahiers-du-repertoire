@@ -1,0 +1,14 @@
+{
+  "name": "手册名录 · Cahiers du Répertoire",
+  "short_name": "手册名录",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffd420",
+  "theme_color": "#ffd420",
+  "icons": [
+    { "src": "assets/touch.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

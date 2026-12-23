@@ -4142,5 +4142,5 @@ html[data-theme="dark"] .director-grid .brow .avatar.ini {
 
 /* The phone shell (js/mobile.js, css/mobile.css) never shows on wider screens. */
 @media (min-width: 760px) {
-  :is(#m-nav, .m-tools, #m-annual, #m-find, #m-decades, #m-lists-bar, .m-more, #m-dock, .m-deck) { display: none !important; }
+  :is([id^='m-'], [class^='m-']) { display: none !important; }
 }

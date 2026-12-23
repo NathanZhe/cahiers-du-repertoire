@@ -11,6 +11,8 @@
     );
   let ix = null,
     lastRun = false;
+  // The phone shell (mobile.js) animates screens as they change. Wider layouts leave these empty.
+  const shell = window.CDR = { leave() {}, enter() {}, page() {}, going: '' };
 
   const tr = (zh, en) => (L.lang === 'en' ? en : zh);
   async function readJSON(path) {
@@ -478,6 +480,7 @@
         updateList(list.id,{keys});
       }
       bindOrder(wall,move);
+      wall.reorder=move;
       wall.onclick=e=>{
         const action=e.target.dataset.move;
         if (!action) return;
@@ -553,7 +556,7 @@
       <button data-empty ${recent.length?'':'disabled'}>${tr('清空','Clear history')}</button></div></div>
       <p class="muted">${paused?tr('已暂停记录。','History paused. '):''}${tr('仅保存在本机，最多 100 条。','Up to 100 entries on this device.')}</p>` +
       (groups.map((g,i)=>g.length?`<h3>${dates[i]}</h3><div class="visits">${g.join('')}</div>`:'').join('') ||
-        tr('暂无浏览记录','No history yet'));
+        `<div class="no-visits">${tr('暂无浏览记录','No history yet')}</div>`);
   }
   $('#tab-watch').addEventListener('click',e=>{
     const b = e.target.closest('button');
@@ -709,6 +712,7 @@
     personalTabs();
     watchTools.hidden = !ids.length;
     $('[data-reset-watch]').hidden = !ids.length;
+    $('[data-reset-watch]').classList.toggle('idle', !Object.values(w).some(Boolean));
     if (rebuild && ids.length) makeWatchTools(ids);
     const q = M.norm(w.query||'');
     const pool = ids.filter(i=>{
@@ -738,9 +742,10 @@
       listLink('bm','f',tr('浏览中好评电影 →','Browse films →'));
   }
   function detail(html) {
+    $('#detail').append($('#copy-detail')); // park it before the body is replaced
+    if ($('#detail').open) shell.leave(true);
     $('#detail').removeAttribute('aria-labelledby');
     $('#detail').classList.remove('film-view');
-    $('#detail').append($('#copy-detail')); // park it before the body is replaced
     $('#detail-body').innerHTML = html;
     $('#detail-body .copy-slot')?.replaceWith($('#copy-detail'));
     if (!$('#detail').open) {
@@ -750,6 +755,10 @@
       $('#detail').focus({ preventScroll: true });
     }
     $('#detail').scrollTop = 0;
+    shell.enter();
+  }
+  function closeSheet() {
+    if (!shell.leave(false)) dialog.close();
   }
   // Only these three local covers have a fixed crop. The archive's featured
   // order is independent of the visitor's cover preference.
@@ -803,15 +812,87 @@
       .map(filmRow)
       .join('');
   }
+  // ---- what the phone shell asks for ----
+  // Go to a page as it was left: same filters, same number of rows, same scroll position.
+  async function visit(href, pos) {
+    if (dialog.open) closeSheet();
+    pushPage(href);
+    await restoreView(undefined, pos);
+    if (pos) window.scrollTo({top:pos.y, behavior:'instant'});
+  }
+  function back() {
+    if (current.record) history.back();
+    else closeSheet();
+  }
+  // The film after this one in the list it was opened from.
+  function stepFilm(open) {
+    const list = sequences.get(current.id), fi = +$('.sheet-actions [data-save]')?.dataset.save;
+    const next = list?.[list.indexOf(fi) + 1];
+    if (next == null || !list.includes(fi) || !filmKey(ix.data.films[next])) return null;
+    const f = ix.data.films[next];
+    if (open) {
+      // Like the arrow keys: stay on this entry, so going back returns to the list.
+      const url = new URL(location.href);
+      url.searchParams.set('film', filmKey(f));
+      history.replaceState(current, '', url);
+      remember('film', filmKey(f));
+      shell.going = 'next';
+      openRecord('film', next, true);
+      shell.going = '';
+    }
+    return { fi:next, title:movieName(f), line:[shortCredits(directorCredits(f), undefined, creditName), f.year].filter(Boolean).join(' · '), src:f.img && posterURL(f) };
+  }
+  // Start loading a film's synopsis before its page opens.
+  function warm(fi) {
+    const f = ix.data.films[fi];
+    if (f?.ov) overviewFile(f);
+    cachedFile('data/names.json').then(n => { filmNames ||= n; });
+  }
+  // One module of the endless home page. kind: still, director, year or theme.
+  let feedStills = [];
+  const some = (list, n) => { const pool = [...list], out = []; while (out.length < n && pool.length) out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); return out; };
+  async function feedItem(kind) {
+    const F = ix.data.films, D = ix.data.directors;
+    if (kind === 'still') {
+      const {base, stills} = await cachedFile('data/stills.json');
+      const focus = await cachedFile('assets/still-focus.json');
+      if (!feedStills.length) feedStills = some(stills, stills.length);
+      for (let row; (row = feedStills.pop());) {
+        const fi = dbIndex.get(String(row[0]));
+        if (fi == null || fi === shownCover?.fi) continue;
+        const f = F[fi], best = (f.r || []).filter(annualRank).sort((a,b) => a.n - b.n)[0];
+        return { fi, src:base + 'w780' + row[1], focus:focus[row[1]] ?? 50, title:movieName(f),
+          line:[shortCredits(directorCredits(f), undefined, creditName), f.year].filter(Boolean).join(' · '),
+          why:best ? rankParts(best).join('') : f.s5 ? t('tagS5') : f.s4 ? t('tagS4') : '' };
+      }
+      return null;
+    }
+    if (kind === 'director') {
+      const [i] = some(D.flatMap((d,i) => (d.img || d.ti) && d.n >= 5 ? [i] : []), 1);
+      const ids = ix.filmsOf[i].filter(fi => selected(F[fi]) && F[fi].img);
+      return { i, face:avatar(D[i], false, 200), title:L.dname(D[i])[0], line:tr('手册入选 ' + D[i].n + ' 部', D[i].n + ' films'), html:some(ids, 8).sort((a,b) => F[b].year - F[a].year).map(directorTile).join('') };
+    }
+    if (kind === 'year') return shelfTop('any');
+    const names = filmNames || {}, [seedFilm] = some(selectedFilms.filter(f => f.img && f.year && f.g?.length && f.c?.length), 1);
+    const from = Math.floor(seedFilm.year/10)*10, country = seedFilm.c[0], genre = seedFilm.g[0];
+    const near = (test) => F.flatMap((f,i) => selected(f) && f.img && f.year >= from && f.year < from+10 && test(f) ? [i] : []);
+    const land = near(f => f.c?.[0] === country);
+    const byLand = land.length >= 6, ids = byLand ? land : near(f => f.g?.includes(genre));
+    if (ids.length < 6) return null;
+    const what = byLand ? names.countries?.[country] : names.genres?.[genre];
+    return { href:'?bm=f&' + (byLand ? 'production=' + encodeURIComponent(country) : 'genre=' + genre) + '&be=' + from + '&lang=' + L.lang,
+      title:tr(from + ' 年代' + ' · ' + (what?.[0] || ''), (what?.[1] || '') + ', ' + from + 's'), line:t('bfCountF', ids.length), html:some(ids, 6).map(filmRow).join('') };
+  }
   // The phone home page (mobile.js) shows the newest annual list as a shelf.
-  async function shelfTop() {
+  async function shelfTop(want) {
     const lists = await cachedFile('data/top10.json');
-    const year = Object.keys(lists).filter(y => !y.endsWith('s')).sort().at(-1);
+    const years = Object.keys(lists).filter(y => !y.endsWith('s')).sort();
+    const year = want === 'any' ? some(years.slice(0, -1), 1)[0] : lists[want] ? want : years.at(-1);
     const rows = lists[year].filter(x => x.n <= 10 && !x.pt).map(x => [x, dbIndex.get(String(x.db))]).filter(([,fi]) => fi != null);
     return { year, films: rows.map(([x,fi]) => {
       const f = ix.data.films[fi];
       return { rank: String(x.n), film: fi, src: f.img && posterURL(f), title: movieName(f),
-        note: [shortCredits(directorCredits(f), undefined, creditName)], pin: saveButton(fi) };
+        note: [shortCredits(directorCredits(f), undefined, creditName), f.year, x.tie && tr('并列', 'tie')], pin: saveButton(fi) };
     }) };
   }
   function translateCover() {
@@ -1036,7 +1117,7 @@
   // Keep the original list order while paging, even after removing a saved film.
   const sequences = new Map();
   function sequenceFor(button) {
-    const list = button.closest('#bf-list,#watch-grid,.film-wall,.grid,.more-films,.ranked,.comparison-grid,.fav-previews,.collection-films,#results,#viewed,.programme,.votes');
+    const list = button.closest('#bf-list,#watch-grid,.m-track,.m-grid,.film-wall,.grid,.more-films,.ranked,.comparison-grid,.fav-previews,.collection-films,#results,#viewed,.programme,.votes');
     if (!list) return [];
     if (list.id==='bf-list') return matches.slice();
     return [...new Set([...list.querySelectorAll('[data-film]')]
@@ -1189,24 +1270,38 @@
   function closeRecord() {
     if (!dialog.open) return;
     if (current.record) history.go(-current.record);
-    else dialog.close();
+    else closeSheet();
   }
-  window.addEventListener('popstate', async () => {
+  // Turning a phone swaps its layout: draw what is on screen again for the new one.
+  shell.redraw = async () => {
+    if (!ix) return;
+    if ($('#tab-lists.active')) renderLists();
+    if ($('#tab-browse.active')) browse();
+    if ($('#tab-watch.active')) watch();
+    const record = dialog.open && readRecord();
+    if (!record) return;
+    shell.going = 'still';
+    await openRecord(...record, true);
+    shell.going = '';
+  };
+  window.addEventListener('popstate', async e => {
     if (!ix) return;
     snapshot();
+    shell.going = e.hasUAVisualTransition ? 'still' : 'history';   // still: the browser already moved the page itself
     const oldBase = current.base || current.id;
     current = history.state || {id:entryId()};
     const entry = current;
     const pos = positions.get(entry.id) || entry.pos;
     const record = readRecord();
     if (oldBase !== (entry.base || entry.id)) {
-      if (dialog.open) dialog.close();
+      if (dialog.open) closeSheet();
       await restoreView(record, pos);
       if (entry !== current) return;
     }
     if (record) await openRecord(...record, true);
-    else if (dialog.open) dialog.close();
+    else if (dialog.open) closeSheet();
     if (entry === current) restorePosition(pos);
+    shell.going = '';
   });
   dialog.oncancel = e => {
     e.preventDefault();
@@ -1320,7 +1415,7 @@
         <div class="film-wall">${picks.map(directorTile).join('')}</div></section>` : ''}
       <div class="topic-links">${topicLink('pair',tr('与另一位导演对比','Compare directors'),{left:d.name})}</div>
       <details class="profile20" id="network20"><summary>${tr('编辑与导演','Editors and director')}</summary><div>${t('loading')}</div></details>
-      ${shareTools(name,tr('中好评影片 '+d.n+' 部 · 年度十佳 '+d.top10+' 次',d.n+' films · Annual Top 10 ×'+d.top10),d.q||d.name)}
+      ${shareTools(name,tr('中好评影片 '+d.n+' 部 · 年度十佳 '+d.top10+' 次',d.n+(d.n===1?' film':' films')+' · Annual Top 10 ×'+d.top10),d.q||d.name)}
       <div class="film-links">${credit()}</div>
     </article>`);
     dialog.classList.add('film-view');
@@ -1489,6 +1584,7 @@
     }
     if (name === 'watch' && ix) watch();
     window.scrollTo(0, 0);
+    shell.page(name);
     document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === (name === 'lists' ? 'browse' : name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + name));
     festivalTitle = '';
@@ -1530,7 +1626,7 @@
   function dirLine(i) {
     const d = ix.data.directors[i],
       [a, b] = L.dname(d);
-    return `<div class="dir-line">${t('director')}<button class="author" data-director="${i}">${esc(a)} ↗</button>${b ? ` <span class="alt">${esc(b)}</span>` : ''}${badge(d)} <span class="muted">${esc(t('dirLine', d.n, L.country(d.country)))}</span></div>`;
+    return `<div class="dir-line">${t('director')}<button class="author" data-director="${i}">${esc(a)}\u2060<span class="go-arrow">\u00a0↗</span></button>${b ? ` <span class="alt">${esc(b)}</span>` : ''}${badge(d)} <span class="muted">${esc(t('dirLine', d.n, L.country(d.country)))}</span></div>`;
   }
   function avatar(d, link, size = 120) {
     const ini = esc(
@@ -1565,7 +1661,7 @@
     ];
     const films = ix.filmsOf[i].filter(fi => selected(ix.data.films[fi]));
     const av = avatar(d, true);
-    return `<div class="card"><div class="dhead">${av}<div><h3><button class="author" data-director="${i}">${esc(a)} ↗</button>${badge(d)}${star(i)}</h3>
+    return `<div class="card"><div class="dhead">${av}<div><h3><button class="author" data-director="${i}">${esc(a)}\u2060<span class="go-arrow">\u00a0↗</span></button>${badge(d)}${star(i)}</h3>
       ${alt.length ? `<div class="alt">${esc(alt.join(' / '))}</div>` : ''}</div></div>
       <div class="stats"><span>${esc(L.country(d.country))} · ${esc(L.continent(d.continent))}</span><span>${t('films', d.n)}</span>
         ${d.recent ? `<span>${t('recent', d.recent)}</span>` : ''}${d.top10 ? `<span>${t('top10', d.top10)}</span>` : ''}
@@ -1847,7 +1943,7 @@
 
   async function openFilm(fi) {
     const f = ix.data.films[fi];
-    detail(filmBody(fi, {}, {}));
+    detail(filmBody(fi, {}, filmNames || {}));
     const initial = $('.film-sheet');
     setupDiscovery(initial, fi);
     dialog.classList.add('film-view');
@@ -1858,7 +1954,7 @@
       overviewFile(f),
       f.c || f.lg || f.g ? cachedFile('data/names.json') : {}
     ]);
-    if (dialog.open && initial.isConnected) {
+    if (dialog.open && $('#detail-body').contains(initial)) {
       const loaded = document.createElement('template');
       loaded.innerHTML = filmBody(fi, shard[f.db] || {}, names);
       $('#detail').append($('#copy-detail'));
@@ -2500,7 +2596,7 @@
     const followed = new Set(films.flatMap(f=>f.d || []).filter(i=>favorites.has(i))).size;
     const note = followed ? `<span class="fest-favorites">★ ${tr('其中 '+followed+' 位是你收藏的导演',followed+' of your favorite directors')}</span>` : '';
     const contents = `<div class="fest-stills">${images}</div><span class="fest-badge">${badge}</span>
-      <div><${tag}>${name}</${tag}><p>${festivalDates(meta)} · ${esc(tr(meta.city,meta.city_en))}</p>${note}
+      <div><${tag}>${name}</${tag}><p>${festivalDates(meta)} · <span class="place-name">${esc(tr(meta.city,meta.city_en))}</span></p>${note}
       ${detail ? `<a href="${esc(meta.site)}" target="_blank" rel="noopener">${tr('电影节官网','Festival website')} ↗</a>` :
         `<strong>${meta.films}${tr(' 部影片',' films')}　${meta.listed}${tr(' 位手册导演',meta.listed === 1 ? ' indexed director' : ' indexed directors')} →</strong>`}</div>`;
     return detail ? `<div class="fest-banner">${contents}</div>` :
@@ -2571,7 +2667,7 @@
     const note = tr(meta.note,meta.note_en);
     root.innerHTML = `${listLink('tab','fest',tr('← 全部电影节','← All festivals'))}
       ${festivalBanner(meta,fest.films,true)}
-      <p class="muted">${note ? esc(note)+' · ' : ''}${fest.url ? `<a href="${esc(fest.url)}">${tr('片单来源','Programme source')} ↗</a>` : ''} ${esc(fest.updated)}</p>
+      <p class="muted">${note ? esc(note)+' · ' : ''}${fest.url ? `<a href="${esc(fest.url)}">${tr('片单来源','Programme source')} ↗</a>` : ''} <span style="white-space:nowrap">${esc(fest.updated)}</span></p>
       ${festMetrics(fest,hit)}
       <div class="tool-grid" id="festival-tools"></div>
       <div class="explore-row"><div id="fest-scope" class="switches"></div><button id="fold-fest" class="inline-link"></button></div>
@@ -2739,7 +2835,9 @@
     document.title=root.querySelector('h1').textContent+' · '+t('title');
     for (const selectedLink of root.querySelectorAll('.topic-navigation [aria-current], .winner-decades [aria-current]')) {
       const strip = selectedLink.parentElement;
-      strip.scrollLeft = Math.max(0, selectedLink.offsetLeft - 12);
+      strip.scrollLeft = matchMedia('(max-width: 759px)').matches
+        ? selectedLink.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft - (strip.clientWidth - selectedLink.offsetWidth) / 2
+        : Math.max(0, selectedLink.offsetLeft - 12);
     }
     const select=root.querySelector('.topic-select select');
     const lead=root.querySelector('.topic-lead');
@@ -2875,7 +2973,7 @@
   }
   function festivalHistory(i,multiple) {
     const d=ix.data.directors[i], last=works(i).sort((a,b)=>b.year-a.year)[0];
-    return `<div class="fest-history">${multiple?directorLink(i):''} ${badge(d)} ${tr('入选 '+d.n+' 部 · 十佳 '+d.top10+' 次',d.n+' films · Top 10 ×'+d.top10)}
+    return `<div class="fest-history">${multiple?directorLink(i):''} ${badge(d)} ${tr('入选 '+d.n+' 部 · 十佳 '+d.top10+' 次',d.n+(d.n===1?' film':' films')+' · Top 10 ×'+d.top10)}
       ${last?`<br>${tr('最近作品','Latest film')} · ${filmButton(recordIds.get(filmKey(last)))} ${esc(last.year)}`:''}</div>`;
   }
   function dataStatus(years,editors,fest) {
@@ -3094,7 +3192,9 @@
         ${credits ? '<small>' + credits + '</small>' : ''}${pickNote(item)}</div></li>`;
     }
     const title = movieName(f);
-    const subtitle = [f.orig !== title && f.orig, f.year].filter(Boolean).join(' · ');
+    // A right-to-left title would otherwise swap places with the year.
+    const orig = /[\u0590-\u08ff]/.test(f.orig) ? '\u2067' + f.orig + '\u2069' : f.orig;
+    const subtitle = [f.orig !== title && orig, f.year].filter(Boolean).join(' · ');
     const directors = filmCredits(f);
     return `<li${item.gi > 0 ? ' class="joint"' : ''}>${number}
       <button class="list-art" data-film="${fi}" aria-label="${esc(title)}"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span></button>
@@ -3143,7 +3243,7 @@
   }
   function wireRuler(bar,value,commit,preview) {
     const buttons = [...bar.children];
-    let drag, timer, manual=false, active, suppressClick=false;
+    let drag, timer, manual=false, active, suppressClick=false, touching=false;
     const enabled = ()=>buttons.filter(b=>!b.disabled && !b.hidden);
     const center = b=>b.offsetLeft + b.offsetWidth/2 - bar.clientWidth/2;
     function mark(y,align=true) {
@@ -3159,7 +3259,7 @@
       return enabled().reduce((best,b)=>!best || Math.abs(center(b)-bar.scrollLeft)<Math.abs(center(best)-bar.scrollLeft)?b:best,null);
     }
     function settle() {
-      if (!bar.isConnected || drag || !manual) return;
+      if (!bar.isConnected || drag || touching || !manual) return;
       manual=false;
       const b=nearest();
       if (b && b!==active) commit(b.dataset.year);
@@ -3172,6 +3272,9 @@
       clearTimeout(timer);
       timer=setTimeout(settle,160);
     };
+    // Resting a finger on the ruler is not a choice yet.
+    bar.ontouchstart=()=>{touching=true;};
+    bar.ontouchend=bar.ontouchcancel=()=>{touching=false; clearTimeout(timer); timer=setTimeout(settle,160);};
     bar.onwheel=e=>{if (Math.abs(e.deltaX)>Math.abs(e.deltaY)) manual=true;};
     fadeEdges(bar);
     bar.onpointerdown=e=>{
@@ -3824,6 +3927,24 @@
   function yearsOf(i) {
     return ix.filmsOf[i].filter(fi => selected(ix.data.films[fi])).map((f) => ix.data.films[f].year).filter(Boolean);
   }
+  function directorRow(i) {
+    const d = ix.data.directors[i],
+      [a, b] = L.dname(d);
+    return `<div class="director-row"><button aria-haspopup="dialog" class="brow" data-director="${i}">${avatar(d, false, directorView==="grid" ? 320 : 120)}<div><span class="nm">${esc(a)}</span>${b ? `<span class="alt">${esc(b)}</span>` : ''}${badge(d)}</div><div class="meta"><span class="wide-only">${esc(L.country(d.country))} · </span>${esc(t('dirLine', d.n, ''))}<span class="wide-only"><br>${esc(d.span || '')}</span></div></button>${star(i)}</div>`;
+  }
+  // Load the next 60 in place: what is already on screen stays put.
+  function wireMore(list, draw, label) {
+    const more = $('#bf-more');
+    if (!more) return;
+    more.onclick = () => {
+      const from = bState.shown;
+      bState.shown += 60;
+      more.insertAdjacentHTML('beforebegin', list.slice(from, bState.shown).map(draw).join(''));
+      const left = list.length - bState.shown;
+      if (left > 0) more.textContent = t(label, Math.min(60, left));
+      else more.remove();
+    };
+  }
   function browse() {
     if (!bState.ready) browseControls();
     updateTitle();
@@ -3874,22 +3995,11 @@
     $('#bf-count').textContent = t('bfCount', list.length);
     const shown = list.slice(0, bState.shown);
     $('#bf-list').innerHTML =
-      shown
-        .map((i) => {
-          const d = D[i],
-            [a, b] = L.dname(d);
-          return `<div class="director-row"><button aria-haspopup="dialog" class="brow" data-director="${i}">${avatar(d, false, directorView==="grid" ? 320 : 120)}<div><span class="nm">${esc(a)}</span>${b ? `<span class="alt">${esc(b)}</span>` : ''}${badge(d)}</div><div class="meta"><span class="wide-only">${esc(L.country(d.country))} · </span>${esc(t('dirLine', d.n, ''))}<span class="wide-only"><br>${esc(d.span || '')}</span></div></button>${star(i)}</div>`;
-        })
-        .join('') +
+      shown.map(directorRow).join('') +
       (list.length > shown.length
         ? `<button id="bf-more" class="ghost">${esc(t('bfMore', Math.min(60, list.length - shown.length)))}</button>`
         : '');
-    const more = $('#bf-more');
-    if (more)
-      more.onclick = () => {
-        bState.shown += 60;
-        browse();
-      };
+    wireMore(list, directorRow, 'bfMore');
     setURL({
       bm: 'd', from:null,to:null,
       ...Object.fromEntries(filmKeys.map(k => [k, null])),
@@ -4012,12 +4122,7 @@
         ? `<button id="bf-more" class="ghost">${esc(t('bfMoreF', Math.min(60, list.length - shown.length)))}</button>`
         : '');
 
-    const more = $('#bf-more');
-    if (more)
-      more.onclick = () => {
-        bState.shown += 60;
-        browse();
-      };
+    wireMore(list, listView ? compactFilm : filmRow, 'bfMoreF');
     setURL({
       bm: 'f', from:interval?.[0],to:interval?.[1],
       ...values,
@@ -4104,7 +4209,7 @@
       return renderLists();
     }
     else pushPage(href);
-    if (dialog.open) dialog.close();
+    if (dialog.open) closeSheet();
     restoreView();
   }
   function indexClick(e) {
@@ -4457,6 +4562,7 @@
   Promise.all([readJSON('data/site.json'), cachedFile('data/names.json')])
     .then(([data, names]) => {
       filmNames = names;
+      for (const d of data.directors) if (d.span) d.span = d.span.replace(/^(\d{4})[–-]\1$/, '$1');   // one film: one year
       ix = M.buildIndex(data);
       // Picks name films by Douban id, tm<TMDB id>, or ac-<Allociné id> for films without either.
       dbIndex = new Map(data.films.flatMap((f,i) => f.db ? [[String(f.db),i]] : filmKey(f) ? [[filmKey(f),i]] : []));
@@ -4486,7 +4592,7 @@
       countOptions();
       setupCover();
       applyStatic();
-      window.CDR = { shelfTop };
+      Object.assign(shell, { shelfTop, feedItem, visit, back, stepFilm, warm, mark: () => ({ href:location.href, pos:snapshot() }), entry: () => current.id, depth: () => current.record || 0 });
       const record = readRecord();
       const restored = !!current.record;
       if (record) setURL({ film: null, director: null });
@@ -4496,9 +4602,13 @@
       const ready = restoreView(record, pos);
       document.documentElement.classList.remove('opening-view');
       return Promise.resolve(ready).then(async () => {
-        if (entry !== current) return;
+        shell.ready = entry !== current;
+        if (shell.ready) return;
+        shell.going = 'still';
         if (record) await openRecord(...record, restored);
         if (current === entry) restorePosition(pos);
+        shell.going = '';
+        shell.ready = true;
       });
     })
     .catch((e) => {
