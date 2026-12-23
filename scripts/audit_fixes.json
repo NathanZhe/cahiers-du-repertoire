@@ -17237,6 +17237,10 @@
    "zh": "医生阿兰·邦巴尔的黑白纪录片。1952 年，他独自驾橡皮艇横渡大西洋，几乎不带补给，以证明海难者可以靠海洋活下来。",
    "en": "A black-and-white documentary by the physician Alain Bombard, who crossed the Atlantic alone in an inflatable boat in 1952, almost without provisions, to show that castaways can live off the sea."
   },
+  "cx0006": {
+   "zh": "诺瓦胡塔钢铁城 1949 年建在克拉科夫近旁，曾被当作共产主义美好未来的象征。柏林墙倒塌后，它成了一座博物馆般的城市：游客乘着旧式巴士穿过灰粉色的大道，观看当年的宣传片，参观列宁高炉，体验“现实社会主义”的怀旧情调。",
+   "en": "Nowa Huta, the steel town built near Krakow in 1949, was meant to embody the bright future of Communism. After the fall of the Berlin Wall it became a kind of museum: Western tourists ride period buses along its avenues, watch old propaganda films and tour the Lenin blast furnaces."
+  },
   "cx0007": {
    "zh": "法国网络周刊《星期一早晨》（lundimatin）2026 年 10 月发布的“电影传单”（ciné-tract），片长 12 分 09 秒。",
    "en": "A ciné-tract published by the French online weekly lundimatin in October 2026. 12 min 9 s."
@@ -24910,9 +24914,11 @@
    "s4": false,
    "s5": false,
    "x": 1,
+   "img": "https://cdn.cloudflare.steamstatic.com/steam/apps/2668510/library_600x900.jpg",
    "c": [
     "US"
    ],
+   "imc": "Steam",
    "kd": "game",
    "plat": "PS3 · Xbox 360",
    "own": 1,
@@ -24936,9 +24942,11 @@
    "s4": false,
    "s5": false,
    "x": 1,
+   "img": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyg.jpg",
    "c": [
     "JP"
    ],
+   "imc": "IGDB",
    "kd": "game",
    "plat": "PlayStation 2",
    "own": 1,
@@ -24988,9 +24996,11 @@
    "s4": false,
    "s5": false,
    "x": 1,
+   "img": "https://image.tmdb.org/t/p/w185/gTpCFcIGkAI57CIXAlUeBKoh1w.jpg",
    "c": [
     "US"
    ],
+   "imc": "TMDB",
    "kd": "perf",
    "own": 1,
    "why": "编辑选片查证（2026-12-23）",
@@ -25045,14 +25055,21 @@
    "s4": false,
    "s5": false,
    "x": 1,
+   "img": "https://archives.cinemadureel.org/wp-content/uploads/2022/12/Rouge-Nowa-Huta-grande-1-1-800x491.jpg",
    "rt": 53,
    "c": [
     "FR"
+   ],
+   "lg": [
+    "en",
+    "pl"
    ],
    "g": [
     99
    ],
    "own": 1,
+   "imc": "Cinéma du réel",
+   "wide": 1,
    "why": "编辑选片查证（2026-12-23）"
   },
   {
@@ -25073,10 +25090,13 @@
    "s4": false,
    "s5": false,
    "x": 1,
+   "img": "https://lundi.am/IMG/logo/eden_eden-resp320.jpg",
    "rt": 12,
    "c": [
     "FR"
    ],
+   "imc": "lundimatin",
+   "wide": 1,
    "own": 1,
    "why": "编辑选片查证（2026-12-23）"
   },

@@ -1717,13 +1717,13 @@
     return `<article class="film-sheet">
       <div class="crumb">${esc(t('title'))} · ${t(f.x ? 'editorsPicks' : 'bmFilm')} &gt; ${esc(title)}</div>
       <div class="film-lead">
-        ${f.img ? `<button class="art enlarge" data-zoom="${fi}" aria-label="${tr('放大海报','Enlarge poster')}"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</button>` : ''}
+        ${f.img ? `<button class="art enlarge${f.wide ? ' wide' : ''}" data-zoom="${fi}" aria-label="${tr('放大海报','Enlarge poster')}"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</button>` : ''}
         <div><div class="title-line"><h2 id="film-name">${esc(title)}</h2><span class="sheet-actions"><span class="copy-slot"></span>${listIcon(fi)}${saveButton(fi)}</span></div>
         ${titles.length ? '<div class="original">' + titles.join(' · ') + '</div>' : ''}
         ${credits ? `<p class="byline">${byline(f)}${credits}</p>` : ''}
         ${meta ? '<p>' + meta + '</p>' : ''}
         ${tags.length ? '<div class="film-tags">' + tags.map(x => '<span>' + x + '</span>').join('') + '</div>' : ''}
-        ${synopsis ? `<div class="synopsis"><small>${tr('简介','Synopsis')}</small>${synopsis.split(/\n+/).map(x => '<p>' + esc(x) + '</p>').join('')}<small>${f.own ? tr('说明由本站整理','Note by this site') : tr('简介来自 TMDB','Synopsis from TMDB')}</small></div>` : ''}
+        ${synopsis ? `<div class="synopsis"><small>${tr('简介','Synopsis')}</small>${synopsis.split(/\n+/).map(x => '<p>' + esc(x) + '</p>').join('')}<small>${f.own ? tr('说明由本站整理','Note by this site') : tr('简介来自 TMDB','Synopsis from TMDB')}${f.imc ? tr(' · 图片来自 ',' · Image from ') + esc(f.imc) : ''}</small></div>` : ''}
         ${cast?.length ? '<p>' + tr('主演　','Cast · ') + esc(cast.join(tr('、', ', '))) + '</p>' : ''}
         </div>
       </div>

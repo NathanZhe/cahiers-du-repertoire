@@ -4138,3 +4138,4 @@ html[data-theme="dark"] .director-grid .brow .avatar.ini {
 :is(.list-title, .pick-name) + .kind-tag, .unlinked .kind-tag { margin-inline-start: 8px; }
 .pick-name { font: bold 18px/1.35 var(--serif); }
 .unlinked .pick-name + small { margin-top: 6px; }
+.enlarge.wide { aspect-ratio: 16/10; }   /* the only image is a film still */
