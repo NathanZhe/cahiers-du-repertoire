@@ -725,3 +725,13 @@ body:not(.cover) #tab-search:not(.multi) .query:focus-within { outline: 0; borde
 #my-lists:not(.arranging) .list-entry .compact-film { padding-block: 13px; }
 @media (prefers-reduced-motion: reduce) { .m-card > span { transform: scale(.94) !important; } }
 #tab-lists h1 { margin-top: 22px; }
+/* Only a slow connection ever gets to see the word "loading". */
+:is(#list-content, #fest-body, #tab-stats):not(:has(*)) { padding-top: 26svh; text-align: center; font-size: 15px; color: var(--muted); animation: m-fade .3s .35s both; }
+/* Modules out of sight cost nothing while the page is moving. */
+.m-part { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+.m-part .m-glow { inset-block: -56px 30px; }
+/* Small words, finger-sized targets. */
+.feature20 > a:first-child, #m-reset .reset, #my-lists > [data-back], .fest-banner div > a, .feature20 .topic-lead a { position: relative; }
+.feature20 > a:first-child::after, #m-reset .reset::after, #my-lists > [data-back]::after, .fest-banner div > a::after { content: ''; position: absolute; inset: -13px -10px; }
+.ranked .list-by .author { position: relative; }
+.ranked .list-by .author::after { content: ''; position: absolute; inset: -3px -10px -9px; }

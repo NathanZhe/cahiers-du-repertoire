@@ -843,6 +843,13 @@
     return { fi:next, title:movieName(f), line:[shortCredits(directorCredits(f), undefined, creditName), f.year].filter(Boolean).join(' · '), src:f.img && posterURL(f) };
   }
   // Start loading a film's synopsis before its page opens.
+  // On a phone every place opens at once: its list is fetched before anyone taps.
+  async function prime() {
+    if (navigator.connection?.saveData) return;
+    for (const f of ['data/top10.json', 'data/stats.json', 'data/editors.json', 'data/festivals/index.json']) await cachedFile(f);
+    const festivals = await cachedFile('data/festivals/index.json');
+    if (festivals.length) for (const m of festivals) await cachedFile('data/festivals/' + m.file);
+  }
   function warm(fi) {
     const f = ix.data.films[fi];
     if (f?.ov) overviewFile(f);
@@ -4602,6 +4609,7 @@
       const ready = restoreView(record, pos);
       document.documentElement.classList.remove('opening-view');
       return Promise.resolve(ready).then(async () => {
+        if (phoneScreen.matches) setTimeout(prime, 700);
         shell.ready = entry !== current;
         if (shell.ready) return;
         shell.going = 'still';

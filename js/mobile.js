@@ -475,6 +475,13 @@
 
   /* ---------- film and director pages ---------- */
   const dialog = $('#detail');
+  // A whole row opens its film or director, not only the words in it.
+  $('main').addEventListener('click', (e) => {
+    if (!phone.matches || e.target.closest('button, a, summary, input, select, label')) return;
+    const row = e.target.closest('.ranked li, .director-row, .visit, .compact-film, .result-film');
+    if (row && !getSelection().toString()) $('[data-film], [data-director]', row)?.click();
+  });
+
   // One of my lists: its actions sit behind the dots, and the tools for ordering
   // come out only while arranging.
   const mine = $('#my-lists');
