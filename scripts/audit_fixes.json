@@ -16223,6 +16223,54 @@
     "Cory Michael Smith",
     "Kevin Crowley"
    ]
+  },
+  "4807924": {
+   "zh": "孤僻的约翰儿时许了一个愿，希望他的玩具泰迪熊可以活过来，成为他真正的朋友。奇迹发生了，泰迪有了生命，并和约翰一起生活了二十多年。如今老大不小的约翰无所事事，整天和泰迪一起抽烟喝酒吸大麻，过着醉生梦死的生活。直到他遇上美丽的劳丽，决心要改变自己。可是，泰迪却并不喜欢约翰的新女友劳丽，总是处处给劳丽找麻烦，甚至破坏约翰和劳丽的感情。面对陪伴多年的老友，和刚刚俘获的女友，约翰要如何处理两者之间的关系？他是不是能找到一个平衡点呢？",
+   "en": "John Bennett, a man whose childhood wish of bringing his teddy bear to life came true, now must decide between keeping the relationship with the bear or his girlfriend, Lori.",
+   "cast": [
+    "Mark Wahlberg",
+    "Mila Kunis",
+    "Seth MacFarlane",
+    "Joel McHale",
+    "Giovanni Ribisi",
+    "Patrick Warburton",
+    "Matt Walsh",
+    "Jessica Barth"
+   ],
+   "cast_en": [
+    "Mark Wahlberg",
+    "Mila Kunis",
+    "Seth MacFarlane",
+    "Joel McHale",
+    "Giovanni Ribisi",
+    "Patrick Warburton",
+    "Matt Walsh",
+    "Jessica Barth"
+   ]
+  },
+  "2129039": {
+   "zh": "小男孩卡尔从小怀揣着对冒险的向往，并因共同的梦想结识了活泼的艾莉。两人相伴一生，一直希望有朝一日能够前往南美洲的“仙境瀑布”探险，然而直到艾莉去世，这个愿望也始终未能实现。年老后的卡尔决定完成两人曾经的约定，他将成千上万只气球系在自己的房子上，连同整座房屋一起飞向天空。没想到，自称“荒野开拓者”的男孩小罗意外成为这趟旅程的不速之客。一老一少由此共同踏上前往仙境瀑布的冒险，并在途中遇见不会飞的大鸟凯文、会说话的狗狗逗逗，以及卡尔少年时代一直崇拜的传奇探险家查尔斯·蒙兹……",
+   "en": "Carl Fredricksen spent his entire life dreaming of exploring the globe and experiencing life to its fullest. But at age 78, life seems to have passed him by, until a twist of fate (and a persistent 8-year old Wilderness Explorer named Russell) gives him a new lease on life.",
+   "cast": [
+    "Ed Asner",
+    "Christopher Plummer",
+    "Jordan Nagai",
+    "Bob Peterson",
+    "Delroy Lindo",
+    "Jerome Ranft",
+    "John Ratzenberger",
+    "David Kaye"
+   ],
+   "cast_en": [
+    "Ed Asner",
+    "Christopher Plummer",
+    "Jordan Nagai",
+    "Bob Peterson",
+    "Delroy Lindo",
+    "Jerome Ranft",
+    "John Ratzenberger",
+    "David Kaye"
+   ]
   }
  },
  "new_directors": [
@@ -16447,6 +16495,28 @@
    "q": "Q115244772",
    "why": "IMDb/TMDB 联合导演（关系分析）；国籍来自 Wikidata",
    "tp": 545567
+  },
+  {
+   "name": "塞斯·麦克法兰",
+   "en": "Seth MacFarlane",
+   "native": "Seth MacFarlane",
+   "country": "美国",
+   "continent": "北美洲",
+   "q": "Q188492",
+   "tp": 52139,
+   "ti": "/8oQJqM51Z0Qtdb7sE6ZfX1peNCB.jpg",
+   "why": "《泰迪熊》Ted（2012，豆瓣 4807924）导演；总表该行导演误填德·帕尔玛，Nathan 12-23：年份对得上就以片名为准"
+  },
+  {
+   "name": "鲍勃·彼德森",
+   "en": "Bob Peterson",
+   "native": "Bob Peterson",
+   "country": "美国",
+   "continent": "北美洲",
+   "q": "Q740682",
+   "tp": 10,
+   "ti": "/dJe3nTCIToebjj1WHFHP7LmZKyk.jpg",
+   "why": "《飞屋环游记》联合导演（片头署名 Co-Director）"
   }
  ],
  "directors": {
@@ -19731,6 +19801,11 @@
    "from": "db:5381786",
    "into": "db:10757577",
    "why": "同上：5381786（艾姆许维勒 1970 短片）只来自错误的 relink，不是手册片单里的片；时期/十佳/五星/编辑选片并给海恩斯《卡罗尔》"
+  },
+  {
+   "from": "db:3872077",
+   "into": "db:2129039",
+   "why": "3872077《圣诞节后的星期二》只来自错误 relink；该行标记和 Malausa 2009 第 8 的编辑选片都属于《飞屋环游记》"
   }
  ],
  "add_films": [
@@ -22510,6 +22585,75 @@
    "imdb": "tt2402927",
    "tm": 258480,
    "why": "总表「卡罗尔」行（豆瓣 10757577，Wikidata Q15963780 也对应海恩斯《卡罗尔》2015）原名/年份/导演被错抄成艾德·艾姆许维勒 1970 年同名短片，之前按导演 relink 到 5381786。时期（Delorme）、2016 年度十佳第 9、五星都属于海恩斯这部；标记由 merge_films 从 5381786 并入"
+  },
+  {
+   "zh": "泰迪熊",
+   "orig": "Ted",
+   "en": "Ted",
+   "year": 2012,
+   "d": [],
+   "dirs": [
+    "塞斯·麦克法兰"
+   ],
+   "dn": [],
+   "db": "4807924",
+   "lb": "ted",
+   "link": "https://movie.douban.com/subject/4807924/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "img": "https://image.tmdb.org/t/p/w185/1QVZXQQHCEIj8lyUhdBYd2qOYtq.jpg",
+   "rt": 107,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    35,
+    14
+   ],
+   "imdb": "tt1637725",
+   "tm": 72105,
+   "why": "总表第 1933 行「泰迪熊 Ted 2012」豆瓣 4807924（Wikidata Q641760 = Ted），导演误填德·帕尔玛，之前被 relink 到《激情》。Nathan 12-23：片名和年份对得上，错的是导演。该行只有原 Excel 标记（年度十佳标记不在手册 2012 榜单里）"
+  },
+  {
+   "zh": "飞屋环游记",
+   "orig": "Up",
+   "en": "Up",
+   "year": 2009,
+   "d": [],
+   "dirs": [
+    "彼特·道格特",
+    "鲍勃·彼德森"
+   ],
+   "dn": [],
+   "db": "2129039",
+   "lb": "up",
+   "link": "https://movie.douban.com/subject/2129039/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "img": "https://image.tmdb.org/t/p/w185/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg",
+   "rt": 96,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    16,
+    35,
+    10751,
+    12
+   ],
+   "imdb": "tt1049413",
+   "tm": 14160,
+   "why": "总表第 2307 行「飞屋环游记 Up 2009」豆瓣 2129039（Wikidata Q174811 = Up），导演误填拉杜·蒙泰安，之前被 relink 到《圣诞节后的星期二》(2010)。Nathan 12-23：年份对得上，以片名为准。Delorme 时期、五星由 merge_films 从 3872077 并入"
   }
  ],
  "editor_picks": [
