@@ -949,13 +949,16 @@
   async function fill() {
     if (filling || !CDR.feedItem || !document.body.classList.contains('cover')) return;
     filling = true;
+    let added = 0;
     try {
       while (document.body.classList.contains('cover') && tail.getBoundingClientRect().top < innerHeight * 2.6) {
         const kind = rota[turn++ % rota.length], m = await CDR.feedItem(kind);
-        if (m) feed.append(part(kind, m));
+        if (m) { feed.append(part(kind, m)); added++; }
         else if (turn > 400) break;
       }
     } finally { filling = false; }
+    // New modules settle to their real height a moment later, so look once more.
+    if (added) watchFeed();
   }
   let feeding;
   function watchFeed() {
