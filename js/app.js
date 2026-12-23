@@ -730,8 +730,8 @@
     $('#watch-grid').innerHTML = pool.map(filmRow).join('');
     const storage = memory ? tr('仅本次会话有效','Session only') : tr('保存在当前浏览器','Saved in this browser');
     $('#watch-note').textContent = ids.length ? (pool.length===ids.length ? t('bfCountF',ids.length) : pool.length+' / '+t('bfCountF',ids.length)) + ' · ' + storage :
-      memory ? tr('按海报上的 ＋ 把想看的电影放在这里，列表仅本次会话有效。','Use + on a poster to add a film. This list lasts only for this session.') :
-        tr('按海报上的 ＋ 把想看的电影放在这里，列表只保存在当前浏览器。','Use + on a poster to add a film. Your watchlist is saved only in this browser.');
+      (matchMedia('(max-width: 759px)').matches ? tr('长按任意海报，或在影片页点「想看」，电影就会放在这里。','Hold any poster, or tap Watchlist on a film page, to keep it here.') : tr('按海报上的 ＋ 把想看的电影放在这里。','Use + on a poster to add a film.')) +
+        (memory ? tr('列表仅本次会话有效。',' This list lasts only for this session.') : tr('列表只保存在当前浏览器。',' Your watchlist is saved only in this browser.'));
     if (excluded) $('#watch-note').textContent += tr(' · 导出不含仅入选编辑个人十佳的影片',' · Editors’ picks only are excluded from export');
     $('#watch-links').innerHTML = ids.length ? (pool.length ? '' : t('emptySearch')) :
       listLink('top10',2025,tr('去看看 2025 年度十佳 →','Explore the 2025 Top 10 →')) +
@@ -773,7 +773,9 @@
     '5y1mTTYPVvaPeKIVqy3DymE6osv'
   ];
   const imageId = f => (f.img || '').split('/').pop().split('.')[0];
-  const posterURL = f => featuredPosters.includes(imageId(f)) ? 'assets/covers/' + imageId(f) + '.webp' : f.img;
+  const phoneScreen = matchMedia('(max-width: 759px)');   // three posters a row on a 3x screen need the larger size
+  const posterURL = f => featuredPosters.includes(imageId(f)) ? 'assets/covers/' + imageId(f) + '.webp' :
+    phoneScreen.matches ? f.img?.replace('/w185/', '/w342/') : f.img;
   const coverSelect = $('#cover-choice');
   const fixedCovers = new Map();
   let curated = [], selection = [];
@@ -800,6 +802,17 @@
     $('#shelfGrid').innerHTML = selection
       .map(filmRow)
       .join('');
+  }
+  // The phone home page (mobile.js) shows the newest annual list as a shelf.
+  async function shelfTop() {
+    const lists = await cachedFile('data/top10.json');
+    const year = Object.keys(lists).filter(y => !y.endsWith('s')).sort().at(-1);
+    const rows = lists[year].filter(x => x.n <= 10 && !x.pt).map(x => [x, dbIndex.get(String(x.db))]).filter(([,fi]) => fi != null);
+    return { year, films: rows.map(([x,fi]) => {
+      const f = ix.data.films[fi];
+      return { rank: String(x.n), film: fi, src: f.img && posterURL(f), title: movieName(f),
+        note: [shortCredits(directorCredits(f), undefined, creditName)], pin: saveButton(fi) };
+    }) };
   }
   function translateCover() {
     coverSelect.replaceChildren(new Option(t('dailyStill'),'daily'));
@@ -3865,7 +3878,7 @@
         .map((i) => {
           const d = D[i],
             [a, b] = L.dname(d);
-          return `<div class="director-row"><button aria-haspopup="dialog" class="brow" data-director="${i}">${avatar(d, false, directorView==="grid" ? 320 : 120)}<div><span class="nm">${esc(a)}</span>${b ? `<span class="alt">${esc(b)}</span>` : ''}${badge(d)}</div><div class="meta">${esc(L.country(d.country))} · ${esc(t('dirLine', d.n, ''))}<br>${esc(d.span || '')}</div></button>${star(i)}</div>`;
+          return `<div class="director-row"><button aria-haspopup="dialog" class="brow" data-director="${i}">${avatar(d, false, directorView==="grid" ? 320 : 120)}<div><span class="nm">${esc(a)}</span>${b ? `<span class="alt">${esc(b)}</span>` : ''}${badge(d)}</div><div class="meta"><span class="wide-only">${esc(L.country(d.country))} · </span>${esc(t('dirLine', d.n, ''))}<span class="wide-only"><br>${esc(d.span || '')}</span></div></button>${star(i)}</div>`;
         })
         .join('') +
       (list.length > shown.length
@@ -4026,7 +4039,7 @@
       $('#filters').classList.toggle(cls, !!open);
       $(id).setAttribute('aria-expanded', String(!!open));
     }
-    for (const el of document.querySelectorAll('#filters input, #filters select')) el.value = '';
+    for (const el of document.querySelectorAll('#bf-text, #filters select')) el.value = '';
     browseControls();
     const a=Number(u.get('from')), b=Number(u.get('to'));
     interval=Number.isInteger(a)&&Number.isInteger(b)&&a>=1000&&b>=a&&b<=9999?[a,b]:null;
@@ -4473,6 +4486,7 @@
       countOptions();
       setupCover();
       applyStatic();
+      window.CDR = { shelfTop };
       const record = readRecord();
       const restored = !!current.record;
       if (record) setURL({ film: null, director: null });
