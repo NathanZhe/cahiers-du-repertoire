@@ -99,8 +99,13 @@
   // Preserve the original film indices for search, detail links and the watchlist.
   const selected = f => !f.x;
   let selectedFilms = [];
+  // Works that are not films (kd): TV series, TV programmes, video games, live performances.
+  const workKinds = () => ({tv:tr('剧集','TV series'), show:tr('电视节目','TV programme'), game:tr('电子游戏','Video game'), perf:tr('现场演出','Live performance')});
+  const workKind = f => workKinds()[f.kd] || '';
+  const kindBadge = f => f.kd ? '<span class="kind-tag">' + esc(workKind(f)) + '</span>' : '';
+  const byline = f => f.kd === 'game' ? tr('开发：','Developed by ') : f.kd === 'perf' ? tr('表演：','Performed by ') : f.kd === 'show' ? tr('主创：','Created by ') : t('byline');
   function pickBadge(f) {
-    return f.x ? '<span class="pick-only">' + t('onlyPick') + '</span>' : '';
+    return kindBadge(f) + (f.x ? '<span class="pick-only">' + t('onlyPick') + '</span>' : '');
   }
   // Local preferences and personal lists never change the shared catalogue.
   const stored = (key, fallback) => {
@@ -1135,7 +1140,9 @@
     const id = f.link?.match(/allocine\.fr\/film\/fichefilm_gen_cfilm=(\d+)\.html/)?.[1];
     return id ? 'ac-' + id : null;
   }
-  const sourceName = f => f.link?.includes('allocine.fr/') ? 'Allociné' : tr('豆瓣', 'Douban');
+  const sources = {'allocine.fr':'Allociné', 'themoviedb.org':'TMDB', 'wikipedia.org':'Wikipedia', 'vimeo.com':'Vimeo', 'lundi.am':'lundimatin',
+    'unifrance.org':'Unifrance', 'cinemadureel.org':'Cinéma du réel', 'rockstargames.com':'Rockstar Games'};
+  const sourceName = f => Object.entries(sources).find(([host]) => f.link?.split('/')[2]?.endsWith(host))?.[1] || tr('豆瓣', 'Douban');
   function openRecord(kind, index, fromHistory = false) {
     const film = kind === 'film';
     const key = film ? filmKey(ix.data.films[index]) : ix.data.directors[index].name;
@@ -1628,8 +1635,10 @@
   function shortCredits(names, separator = tr('、', ', '), render = String) {
     return names.slice(0,3).map(render).join(separator) + creditSuffix(names.length);
   }
+  // Credited names that have no page of their own.
+  const plainCredits = f => (L.lang === 'en' && f.dn_en || f.dn).map(displayName).filter(x => x && x !== '—');
   function directorCredits(f) {
-    return [...f.d, ...f.dn.map(displayName).filter(x => x && x !== '—')];
+    return [...f.d, ...plainCredits(f)];
   }
   function creditName(x) {
     return typeof x === 'number' ? L.dname(ix.data.directors[x])[0] : x;
@@ -1658,7 +1667,7 @@
   }
   function inclusion(f,info) {
     const reasons = [];
-    if (f.x) reasons.push(tr('本片入选编辑个人十佳，未计入本站中好评电影总表。','An individual editor’s pick, excluded from the main film index.'));
+    if (f.x) reasons.push(tr((f.kd ? '这' + (f.kd === 'game' ? '部游戏' : f.kd === 'perf' ? '场演出' : f.kd === 'show' ? '档节目' : '部剧集') : '本片') + '入选编辑个人十佳，未计入本站中好评电影总表。','An individual editor’s pick, excluded from the main film index.'));
     for (const r of f.r || []) {
       const [title,place] = rankParts(r);
       reasons.push(tr('编辑部榜单 · ','Editorial list · ')+listLink('top10',r.y,title+place));
@@ -1671,7 +1680,7 @@
       reasons.push(tr('个人榜单收录 · ','Individual lists · ')+names+
         (editors.length>3 ? tr(' 等 '+editors.length+' 位编辑',' and '+(editors.length-3)+' more') : ''));
     }
-    return reasons.length ? `<details class="inclusion"><summary>ⓘ ${tr('为什么被收录','Why this film is listed')}</summary>
+    return reasons.length ? `<details class="inclusion"><summary>ⓘ ${tr('为什么被收录',f.kd ? 'Why this is listed' : 'Why this film is listed')}</summary>
       <ul>${reasons.map(r=>'<li>'+r+'</li>').join('')}</ul></details>` : '';
   }
   function filmBody(fi, info, names) {
@@ -1683,10 +1692,10 @@
       const label = names[group]?.[code]?.[tr(0,1)];
       return label && filmFilter(key,code,label);
     }).filter(Boolean).join(' / ');
-    const meta = [f.rt && filmFilter('runtime',runtimeKey(f.rt),f.rt + tr(' 分钟',' min')),
+    const meta = [f.plat && esc(f.plat), f.rt && filmFilter('runtime',runtimeKey(f.rt),f.rt + tr(' 分钟',' min')),
       mapped('countries',f.c,'production'), mapped('languages',f.lg,'language'), mapped('genres',f.g,'genre')].filter(Boolean).join(' · ');
     const annual = (f.r || []).filter(annualRank);
-    const tags = [f.x && t('onlyPick'), ...annual.map(({y})=>listLink('top10',y,annual.length > 1 ? listName(y) : t('tagTop10'))),
+    const tags = [f.kd && esc(workKind(f)), f.x && t('onlyPick'), ...annual.map(({y})=>listLink('top10',y,annual.length > 1 ? listName(y) : t('tagTop10'))),
       f.s5 && filmFilter('bg','s5',t('tagS5')), f.s4 && filmFilter('bg','s4',t('tagS4')),
       ...f.p.map(x => filmFilter('period',x,x.replaceAll('/', ' / ') + eraTag(x)))].filter(Boolean);
     const synopsis = synopsisText(info);
@@ -1698,10 +1707,10 @@
       record(tr('编辑个人十佳','Editors’ Top 10 lists'), info.ed?.map(rankLine).join(''),
         tr('来自《手册编辑十佳》','Individual editors’ selections'));
     const directors = f.d.map(i => filmDirector(i, fi)).join('') +
-      f.dn.map(displayName).filter(x => x && x !== '—').map(x => '<p>' + esc(x) + '</p>').join('');
+      plainCredits(f).map(x => '<p>' + esc(x) + '</p>').join('');
     const links = [
       [sourceName(f), f.link],
-      ['Letterboxd', f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : f.imdb ? 'https://letterboxd.com/imdb/' + f.imdb + '/' : f.tm ? 'https://letterboxd.com/tmdb/' + f.tm + '/' : null],
+      ['Letterboxd', ['game','perf'].includes(f.kd) ? null : f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : f.imdb ? 'https://letterboxd.com/imdb/' + f.imdb + '/' : f.tm ? 'https://letterboxd.com/tmdb/' + f.tm + '/' : null],
       ['IMDb', f.imdb && 'https://www.imdb.com/title/' + f.imdb + '/']
     ].filter(([,url]) => url && /^https?:/.test(url))
       .map(([name,url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${name} ↗</a>`).join('');
@@ -1711,16 +1720,16 @@
         ${f.img ? `<button class="art enlarge" data-zoom="${fi}" aria-label="${tr('放大海报','Enlarge poster')}"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</button>` : ''}
         <div><div class="title-line"><h2 id="film-name">${esc(title)}</h2><span class="sheet-actions"><span class="copy-slot"></span>${listIcon(fi)}${saveButton(fi)}</span></div>
         ${titles.length ? '<div class="original">' + titles.join(' · ') + '</div>' : ''}
-        ${credits ? `<p class="byline">${t('byline')}${credits}</p>` : ''}
+        ${credits ? `<p class="byline">${byline(f)}${credits}</p>` : ''}
         ${meta ? '<p>' + meta + '</p>' : ''}
         ${tags.length ? '<div class="film-tags">' + tags.map(x => '<span>' + x + '</span>').join('') + '</div>' : ''}
-        ${synopsis ? `<div class="synopsis"><small>${tr('简介','Synopsis')}</small>${synopsis.split(/\n+/).map(x => '<p>' + esc(x) + '</p>').join('')}<small>${tr('简介来自 TMDB','Synopsis from TMDB')}</small></div>` : ''}
+        ${synopsis ? `<div class="synopsis"><small>${tr('简介','Synopsis')}</small>${synopsis.split(/\n+/).map(x => '<p>' + esc(x) + '</p>').join('')}<small>${f.own ? tr('说明由本站整理','Note by this site') : tr('简介来自 TMDB','Synopsis from TMDB')}</small></div>` : ''}
         ${cast?.length ? '<p>' + tr('主演　','Cast · ') + esc(cast.join(tr('、', ', '))) + '</p>' : ''}
         </div>
       </div>
       ${records || f.x || f.s4 || f.s5 ? `<section class="record-block"><h3>${tr('手册里的记录','Cahiers records')}</h3>
         ${inclusion(f,info)}${records ? '<div class="records">'+records+'</div>':''}</section>` : ''}
-      ${directors ? `<section><h3>${tr('导演','Directed by')}</h3>${directors}</section>` : ''}
+      ${directors ? `<section><h3>${f.kd === 'game' ? tr('开发','Developed by') : f.kd === 'perf' ? tr('表演','Performed by') : f.kd === 'show' ? tr('主创','Created by') : tr('导演','Directed by')}</h3>${directors}</section>` : ''}
       ${annual.map(({y})=>sameYear(fi,y)).join('')}
       ${shareTools(title,[f.year,shortCredits(directorCredits(f),undefined,creditName),annualOf(f).slice(0,1).map(r=>rankParts(r).join('')).join('')].filter(Boolean).join(' · '),filmKey(f)||f.imdb||title)}
       <div class="film-links">${links}${credit()}</div>
@@ -1863,11 +1872,11 @@
     const f = ix.data.films[fi], title = movieName(f);
     const titles = [...new Set([f.orig, f.en, f.year].filter(x => x && x !== title))];
     const annual = f.r?.find(annualRank) || f.r?.find(entry => /^\d{4}$/.test(entry.y));
-    const tags = [f.x && t('onlyPick'), annual ? rankParts(annual).join('') : f.t && t('tagTop10'),
+    const tags = [workKind(f), f.x && t('onlyPick'), annual ? rankParts(annual).join('') : f.t && t('tagTop10'),
       f.s5 ? t('tagS5') : f.s4 && t('tagS4'),
       ...f.p.map(x => x.replaceAll('/', ' / ') + eraTag(x))].filter(Boolean);
     const directors = shortCredits(directorCredits(f), '', x =>
-      typeof x === 'number' ? resultDirector(x) : '<div>' + t('director') + esc(x) + '</div>');
+      typeof x === 'number' ? resultDirector(x) : '<div>' + byline(f) + esc(x) + '</div>');
     return `<article class="card result-film">
       <div class="result-poster"><span class="art"><i aria-hidden="true">${esc(title)}</i>${poster(f)}</span>${saveButton(fi)}</div>
       <div class="result-heading"><h2>${esc(title)}</h2>
@@ -1877,7 +1886,7 @@
       ${f.ov && f.db ? '<p class="preview-text" hidden></p>' : ''}
       ${directors ? '<div class="result-credits">' + directors + '</div>' : ''}
       <div class="result-actions">
-        <button data-film="${fi}">${tr('影片详情', 'Film details')} →</button>
+        <button data-film="${fi}">${f.kd && f.kd !== 'tv' ? tr('查看词条', 'Details') : tr('影片详情', 'Film details')} →</button>
         ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${sourceName(f)} ↗</a>` : ''}
         ${saveButton(fi, true)}
       </div>
@@ -3040,9 +3049,10 @@
   let dbIndex, listRequest = 0;
   const byRank = (a,b) => (a.n === 'sp' ? Infinity : a.n) - (b.n === 'sp' ? Infinity : b.n);
   function pickNote(item) {
+    if (item.gi > 0) return '';   // one note per pick, under its first film
     const also = item.also?.length ? tr('同一条还选了：', 'Also in this pick: ') + item.also.map(esc).join(tr('；', '; ')) : '';
-    return [item.gi === 0 && item.t ? tr('这一条选了 ' + item.gn + ' 部：', 'One pick, ' + item.gn + ' films: ') + esc(item.t) : '',
-      also, item.note ? esc(item.note) : ''].filter(Boolean).map(x => '<small class="pick-note">' + x + '</small>').join('');
+    return [item.gi === 0 && item.t ? tr('这一条选了 ' + item.gn + ' 部：', 'One pick, ' + item.gn + ' titles: ') + esc(item.t) : '',
+      also, item.note ? esc(tr(item.note, item.note_en || item.note)) : ''].filter(Boolean).map(x => '<small class="pick-note">' + x + '</small>').join('');
   }
   function listRow(item) {
     const fi = dbIndex.get(String(item.db));
@@ -3053,13 +3063,21 @@
     if (item.kind === 'dir') {
       // The editor picked a director (or a retrospective), not a film called by that name.
       const ids = (item.di || []).filter(i => ix.data.directors[i]);
+      const name = tr(item.pn, item.pn_en) || item.t;
+      const what = {works:tr('选的是这位导演的作品，没有指明哪一部','The director’s work, no single film named'),
+        tvwork:tr('选的是电视作品','Television work'), focus:tr('选的是导演专题','A programme devoted to the director')}[item.tg];
+      if (!ids.length) return `<li class="unlinked pick-dir">${number}<span class="pick-faces">${avatar({name,ti:item.pi}, false, 112)}</span>
+        <div><b class="pick-name">${esc(name)}</b><span class="kind-tag">${item.tg === 'tvwork' ? tr('电视作品','Television') : tr('导演','Director')}</span>
+        <small>${what}</small>${pickNote({...item, note:item.tg === 'focus' ? item.note : ''})}</div></li>`;
       return `<li class="unlinked pick-dir">${number}<span class="pick-faces">${ids.map(i => avatar(ix.data.directors[i], false, 112)).join('')}</span>
         <div>${ids.length ? ids.map(directorLink).join(tr('、', ', ')) : esc(item.t)}
         <small>${tr('选的是导演，不是某一部影片', 'A director, not a single film')}</small>${pickNote(item)}</div></li>`;
     }
     if (!f) {
-      const credits = item.kind === 'game' ? '' : pickDirectors(item);
-      return `<li class="unlinked">${number}<div>${esc(item.t)}
+      const credits = pickDirectors(item);
+      if (item.tg === 'blank') return `<li class="unlinked">${number}<div class="muted">${tr('原表此处空缺','Left blank in the source')}</div></li>`;
+      const tag = {ads:tr('广告片','Commercials'), mv:tr('音乐录像','Music videos')}[item.tg];
+      return `<li class="unlinked">${number}<div><b class="pick-name">${esc(item.t)}</b>${tag ? '<span class="kind-tag">' + tag + '</span>' : ''}
         ${credits ? '<small>' + credits + '</small>' : ''}${pickNote(item)}</div></li>`;
     }
     const title = movieName(f);
@@ -4177,7 +4195,7 @@
           return `<div data-k="${k}" id="suggestion-${k}" role="option" aria-selected="false"><span>${esc(a)}</span>${b ? `<span class="s">${esc(b)}</span>` : ''}<span class="k">${esc(t('sugDir'))} · ${esc(L.tier(d.tier))}</span></div>`;
         }
         const f = F[r.i];
-        return `<div data-k="${k}" id="suggestion-${k}" role="option" aria-selected="false"><span>${esc(L.ftitle(f))}${pickBadge(f)}</span><span class="s">${esc([f.year,shortCredits(directorCredits(f),undefined,creditName)].filter(Boolean).join(' · '))}</span><span class="k">${esc(t('sugFilm'))}</span></div>`;
+        return `<div data-k="${k}" id="suggestion-${k}" role="option" aria-selected="false"><span>${esc(L.ftitle(f))}${f.x ? '<span class="pick-only">' + t('onlyPick') + '</span>' : ''}</span><span class="s">${esc([f.year,shortCredits(directorCredits(f),undefined,creditName)].filter(Boolean).join(' · '))}</span><span class="k">${esc(workKind(f) || t('sugFilm'))}</span></div>`;
       })
       .join('');
     highlight20(box,text.trim());

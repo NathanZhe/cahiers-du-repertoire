@@ -95,6 +95,7 @@ for mg in FX.get('merge_films', []):
     for e, picks in EDS['picks'].items():
         for p in picks:
             if p.get('db') == old: p['db'] = new
+            if 'dbs' in p: p['dbs'] = [new if x == old else x for x in p['dbs']]
     for fp in glob.glob('data/festivals/*.json'):
         if fp.endswith('index.json'): continue
         fe = json.load(open(fp)); ch = False
@@ -145,9 +146,12 @@ if len(used) < len(D):
         if ch: json.dump(fe, open(fp, 'w'), ensure_ascii=False, indent=1)
 
 # 3d. editor picks (data/editors.json), matched by the original text t (and year y when given):
-#     db = the film (key: Douban id / tm<TMDB id> / ac-<Allociné id>); dbs = every film when one pick names several;
-#     kind 'dir' = the editor picked a director (di = director indexes); kind 'game' = not a film; note = shown under the pick;
-#     also = titles in the same pick that have no film entry.
+#     or by editor / year / rank (e, y, n), plus t (original text) or was (the film it points to now) when a rank holds several picks.
+#     db = the film (key: Douban id / tm<TMDB id> / tmtv<TMDB id> / cx<nnnn> / ac-<Allociné id>); dbs = every film when one pick names several;
+#     kind 'dir' = the editor picked a director's work: di = director indexes, or pn / pn_en / pi (name, TMDB portrait) when not in the list;
+#     tg = what the pick is ('works', 'tvwork', 'focus', 'ads', 'mv', 'blank'); note / note_en = shown under the pick;
+#     also = titles in the same pick that have no film entry. db null = unlink.
+PICK_KEYS = ('t', 'd', 'di', 'kind', 'note', 'note_en', 'also', 'dbs', 'pn', 'pn_en', 'pi', 'tg')
 names_ix = {d['name']: i for i, d in enumerate(D)}
 fkeys = {share_key(f) for f in F}
 for op in FX.get('editor_picks', []):
@@ -157,16 +161,19 @@ for op in FX.get('editor_picks', []):
         for p in picks:
             if 'e' in op:   # a linked pick, matched by editor / year / rank
                 if str(p['y']) != str(op['y']) or p['n'] != op['n']: continue
+                if 'was' in op and p.get('db') not in (op['was'], op['set'].get('db')): continue
+                if 't' in op and p.get('t') != op['t']: continue
             elif p.get('t') != op['t'] or (op.get('y') and p['y'] not in op['y']): continue
             hit += 1
             s_ = dict(op['set'])
             if 'dirs' in s_: s_['di'] = [names_ix[n] for n in s_.pop('dirs')]
             for k_ in [k_ for k_ in s_ if k_ in ('db', 'dbs')]:
                 for x in (s_[k_] if k_ == 'dbs' else [s_[k_]]):
-                    if x not in fkeys: print('!! pick film not found', op['t'], x)
-            if 'db' in s_:
-                for k_ in ('d', 'di', 'kind'): p.pop(k_, None)
-                if 'dbs' not in s_ and 'also' not in s_: p.pop('t', None)
+                    if x and x not in fkeys: print('!! pick film not found', op, x)
+            if 'db' in s_:      # the op states the whole pick: nothing left over from an earlier version
+                for k_ in PICK_KEYS:
+                    if k_ not in s_ and not (k_ == 't' and ('dbs' in s_ or 'also' in s_)): p.pop(k_, None)
+                if s_['db'] is None: s_.pop('db'); p.pop('db', None)
             for k_, v in s_.items():
                 if p.get(k_) != v: log('编辑选片', f"{e} {p['y']} 第 {p['n']}", k_, p.get(k_), v); p[k_] = v
     if not hit and not any(p.get('db') == op['set'].get('db') for ps in EDS['picks'].values() for p in ps):
@@ -178,6 +185,29 @@ for ts in FX.get('top10_set', []):
     for e_ in T10.get(ts['y'], []):
         if e_['n'] == ts['n'] and e_['db'] == ts['from']:
             log('年度十佳', f"{ts['y']} 第 {ts['n']} 名", 'db', ts['from'], ts['into']); e_['db'] = ts['into']
+
+# 3f. top10_edit: add / remove an entry of an annual or decade list ({y, n, add | remove, tie, part}) and the film's own rank (r).
+#     part = the entry is another part of the film at the same rank (gi / gn keep them together; the film's pt = 1 is not counted twice).
+t10film = {f['db']: f for f in F if f['db']}
+for te in FX.get('top10_edit', []):
+    lst, y_, n_ = T10[te['y']], te['y'], te['n']; ry = int(y_) if y_.isdigit() else y_
+    k_ = te.get('add') or te['remove']; f = t10film[k_]; at = [e_ for e_ in lst if e_['n'] == n_ and e_['db'] == k_]
+    if 'remove' in te:
+        for e_ in at: lst.remove(e_); log('十佳榜单', f"{y_} 第 {n_} 名", '移除', f['zh'], None)
+        rs = [r for r in f.get('r', []) if not (r['y'] == ry and r['n'] == n_)]
+        if rs: f['r'] = rs
+        else: f.pop('r', None)
+        continue
+    if not at:
+        e_ = {'n': n_, 'db': k_, **({'tie': True} if te.get('tie') else {})}
+        lst.insert(sum(1 for x in lst if x['n'] <= n_), e_); log('十佳榜单', f"{y_} 第 {n_} 名", '加入', None, f['zh'])
+    if te.get('part'):
+        group = [x for x in lst if x['n'] == n_]
+        for gi, x in enumerate(group): x['gi'], x['gn'] = gi, len(group)
+        if y_.isdigit(): f['pt'] = 1
+    if not any(r['y'] == ry and r['n'] == n_ for r in f.get('r', [])):
+        f['r'] = sorted(f.get('r', []) + [{'y': ry, 'n': n_, **({'tie': True} if te.get('tie') else {})}], key=lambda r: (not isinstance(r['y'], int), str(r['y'])))
+    if y_.isdigit() and n_ <= 10 and not f['t']: f['t'] = True
 
 # 4. ties
 for y, n in FX.get('ties', []):
@@ -198,7 +228,7 @@ for f in F:
 for i, d in enumerate(D):
     fs = by[i]; ys = sorted(f['year'] for f in fs if f['year'])
     rec = sorted([f for f in fs if f['year']], key=lambda f: -f['year'])[:3]
-    new = {'n': len(fs), 'top10': sum(bool(f['t']) for f in fs), 's4': sum(bool(f['s4']) for f in fs), 's5': sum(bool(f['s5']) for f in fs),
+    new = {'n': len(fs), 'top10': sum(bool(f['t']) and not f.get('pt') for f in fs), 's4': sum(bool(f['s4']) for f in fs), 's5': sum(bool(f['s5']) for f in fs),
            'recent': sum(1 for y in ys if y >= 2016), 'last': ys[-1] if ys else None, 'span': f'{ys[0]}–{ys[-1]}' if ys else '',
            'tier': '核心' if len(fs) >= 5 else '常客' if len(fs) >= 2 else '入选1部',
            'rep': '；'.join(f"{x['zh']}（{x['orig']}，{x['year']}）" if x['orig'] != x['zh'] else f"{x['zh']}（{x['year']}）" for x in rec)}

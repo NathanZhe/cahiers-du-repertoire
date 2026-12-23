@@ -169,6 +169,7 @@
     const q = v => { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     const rows = [['LetterboxdURI', 'imdbID', 'tmdbID', 'Title', 'Year', 'Directors']];
     for (const f of films) {
+      if (f.kd === 'game' || f.kd === 'perf') continue;   // not on Letterboxd
       const ds = (f.d || []).map(i => ix.data.directors[i]).map(d => d.en || d.native || d.name).concat(f.dn || []);
       rows.push([f.lb ? 'https://letterboxd.com/film/' + f.lb + '/' : '', f.imdb || '', f.tm || '', f.en || f.orig || f.zh, f.year || '', ds.join(', ')]);
     }

@@ -162,11 +162,13 @@
    "zh": "我的漂亮朋友",
    "set": {
     "imdb": "tt11759790",
-    "img": "https://image.tmdb.org/t/p/w185/2SWq4neLS5azpSfD2NalID10jnx.jpg"
+    "img": "https://image.tmdb.org/t/p/w185/2SWq4neLS5azpSfD2NalID10jnx.jpg",
+    "kd": "tv"
    },
    "why": {
     "imdb": "TMDB tv/125581 搜索命中，导演一致",
-    "img": "TMDB tv/125581 主海报"
+    "img": "TMDB tv/125581 主海报",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:36117939": {
@@ -379,10 +381,12 @@
   "db:30128212": {
    "zh": "美好时光",
    "set": {
-    "imdb": "tt0366569"
+    "imdb": "tt0366569",
+    "year": 1981
    },
    "why": {
-    "imdb": "TMDB movie/469976 搜索命中，导演一致"
+    "imdb": "TMDB movie/469976 搜索命中，导演一致",
+    "year": "TMDB 469976：1981 年，与 Bonitzer 1981 年选片一致"
    }
   },
   "db:3221369": {
@@ -5333,10 +5337,12 @@
   "db:30442447": {
    "zh": "鬼庄园",
    "set": {
-    "lb": "the-haunting-of-bly-manor"
+    "lb": "the-haunting-of-bly-manor",
+    "kd": "tv"
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:35159725": {
@@ -5886,10 +5892,12 @@
   "db:26969727": {
    "zh": "宽宽和非人类",
    "set": {
-    "lb": "coincoin-and-the-extra-humans"
+    "lb": "coincoin-and-the-extra-humans",
+    "kd": "tv"
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:30282202": {
@@ -6790,10 +6798,12 @@
   "db:25166744": {
    "zh": "小宽宽",
    "set": {
-    "lb": "lil-quinquin"
+    "lb": "lil-quinquin",
+    "kd": "tv"
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:26373619": {
@@ -10351,10 +10361,19 @@
   "db:1301252": {
    "zh": "十诫",
    "set": {
-    "lb": "decalogue-iii"
+    "lb": null,
+    "en": "The Decalogue",
+    "imdb": "tt0092337",
+    "rt": null,
+    "img": "https://image.tmdb.org/t/p/w185/v390wlQKSVpnuGuM3ynruH6PX7x.jpg",
+    "kd": "tv"
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "条目是十集整体，之前挂的是第三集",
+    "en": "条目是十集整体，之前挂的是第三集",
+    "imdb": "条目是十集整体，之前挂的是第三集",
+    "rt": "条目是十集整体，之前挂的是第三集",
+    "img": "条目是十集整体，之前挂的是第三集"
    }
   },
   "db:1401134": {
@@ -11577,10 +11596,12 @@
   "db:1427866": {
    "zh": "林间小屋",
    "set": {
-    "lb": "the-house-in-the-woods-1971"
+    "lb": "the-house-in-the-woods-1971",
+    "kd": "tv"
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:5374111": {
@@ -14433,10 +14454,14 @@
   "db:5110339": {
    "zh": "在乡下",
    "set": {
-    "lb": "out-in-the-country"
+    "lb": "out-in-the-country",
+    "dn_en": [
+     "Manuel Poirier"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:4724890": {
@@ -14509,10 +14534,14 @@
   "db:4810698": {
    "zh": "X计划",
    "set": {
-    "lb": "project-x-2012"
+    "lb": "project-x-2012",
+    "dn_en": [
+     "Nima Nourizadeh"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1293264": {
@@ -14603,10 +14632,14 @@
   "db:1301093": {
    "zh": "义勇特战队",
    "set": {
-    "lb": "highway-patrolman"
+    "lb": "highway-patrolman",
+    "dn_en": [
+     "Alex Cox"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:3094909": {
@@ -14630,10 +14663,14 @@
   "db:10440138": {
    "zh": "侏罗纪世界",
    "set": {
-    "lb": "jurassic-world"
+    "lb": "jurassic-world",
+    "dn_en": [
+     "Colin Trevorrow"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1305348": {
@@ -14648,10 +14685,12 @@
   "db:3542727": {
    "zh": "六乘二/传播面面观",
    "set": {
-    "lb": "six-fois-deux-sur-et-sous-la-communication-1976"
+    "lb": "six-fois-deux-sur-et-sous-la-communication-1976",
+    "kd": "tv"
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:2221029": {
@@ -14688,10 +14727,14 @@
   "db:3610047": {
    "zh": "变形金刚3",
    "set": {
-    "lb": "transformers-dark-of-the-moon"
+    "lb": "transformers-dark-of-the-moon",
+    "dn_en": [
+     "Michael Bay"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:35280566": {
@@ -14773,10 +14816,14 @@
   "db:3196139": {
    "zh": "女孩与帽盒",
    "set": {
-    "lb": "the-girl-with-the-hat-box"
+    "lb": "the-girl-with-the-hat-box",
+    "dn_en": [
+     "Boris Barnet"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1790556": {
@@ -14881,10 +14928,14 @@
   "db:4117025": {
    "zh": "当我往前走之时偶尔会瞥到一缕美丽之景",
    "set": {
-    "lb": "as-i-was-moving-ahead-occasionally-i-saw"
+    "lb": "as-i-was-moving-ahead-occasionally-i-saw",
+    "dn_en": [
+     "Jonas Mekas"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1294782": {
@@ -14935,10 +14986,14 @@
   "db:1299575": {
    "zh": "我的心里只有你没有他",
    "set": {
-    "lb": "french-twist"
+    "lb": "french-twist",
+    "dn_en": [
+     "Josiane Balasko"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1305840": {
@@ -15034,10 +15089,14 @@
   "db:26648249": {
    "zh": "月光男孩",
    "set": {
-    "lb": "moonlight-2016"
+    "lb": "moonlight-2016",
+    "dn_en": [
+     "Barry Jenkins"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1303071": {
@@ -15160,10 +15219,14 @@
   "db:1463934": {
    "zh": "瑞典爱情故事",
    "set": {
-    "lb": "a-swedish-love-story"
+    "lb": "a-swedish-love-story",
+    "dn_en": [
+     "Roy Andersson"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1301681": {
@@ -15187,10 +15250,14 @@
   "db:3268171": {
    "zh": "电梯里的恶魔",
    "set": {
-    "lb": "devil"
+    "lb": "devil",
+    "dn_en": [
+     "John Erick Dowdle"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1303077": {
@@ -15277,10 +15344,14 @@
   "db:1293077": {
    "zh": "苏菲的抉择",
    "set": {
-    "lb": "sophies-choice"
+    "lb": "sophies-choice",
+    "dn_en": [
+     "Alan J. Pakula"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:1301539": {
@@ -15358,10 +15429,14 @@
   "db:1291870": {
    "zh": "雨人",
    "set": {
-    "lb": "rain-man"
+    "lb": "rain-man",
+    "dn_en": [
+     "Barry Levinson"
+    ]
    },
    "why": {
-    "lb": "Wikidata P6127"
+    "lb": "Wikidata P6127",
+    "dn_en": "TMDB 导演英文名"
    }
   },
   "db:tm1319196": {
@@ -15469,11 +15544,13 @@
    "zh": "平面",
    "set": {
     "zh": "平面 第一季",
-    "orig": "Platane Season 1"
+    "orig": "Platane Season 1",
+    "kd": "tv"
    },
    "why": {
     "zh": "审计：片名切分/误填",
-    "orig": "审计：片名切分/误填"
+    "orig": "审计：片名切分/误填",
+    "kd": "剧集标签（TMDB tv 条目）"
    }
   },
   "db:26914034": {
@@ -15933,6 +16010,408 @@
    "why": {
     "p": "Jousse 时期、Allociné 五星、1995 第 4、1990s 第 1 都属于总表第 4019 行《廊桥遗梦》，已拆给它（Nathan 12-23）"
    }
+  },
+  "db:1861167": {
+   "zh": "天使",
+   "set": {
+    "year": 1982,
+    "tm": 107391,
+    "imdb": "tt0083559",
+    "img": "https://image.tmdb.org/t/p/w185/gtRYTODf0nxEZNC0FZNThlc4J3l.jpg",
+    "rt": 66,
+    "c": [
+     "FR"
+    ],
+    "g": [
+     16,
+     14
+    ]
+   },
+   "why": {
+    "year": "TMDB 107391：1982-05-25，与 Philippon 1982 年选片一致",
+    "tm": "TMDB 107391，导演与年份一致",
+    "imdb": "TMDB 107391，导演与年份一致",
+    "img": "TMDB 107391，导演与年份一致",
+    "rt": "TMDB 107391，导演与年份一致",
+    "c": "TMDB 107391，导演与年份一致",
+    "g": "TMDB 107391，导演与年份一致"
+   }
+  },
+  "db:4995728": {
+   "zh": "红影",
+   "set": {
+    "year": 1981
+   },
+   "why": {
+    "year": "TMDB 与 IMDb tt0082844：1981 年"
+   }
+  },
+  "db:3324112": {
+   "zh": "宴会结束了",
+   "set": {
+    "year": 1960,
+    "tm": 269119,
+    "imdb": "tt0053824",
+    "img": "https://image.tmdb.org/t/p/w185/5k23o0N78WVs0aIVEfMSxKSVEX.jpg",
+    "rt": 84,
+    "c": [
+     "AR"
+    ],
+    "g": [
+     18
+    ],
+    "lg": [
+     "es"
+    ]
+   },
+   "why": {
+    "year": "TMDB 269119：1960-06-23，导演一致",
+    "tm": "TMDB 269119，导演与年份一致",
+    "imdb": "TMDB 269119，导演与年份一致",
+    "img": "TMDB 269119，导演与年份一致",
+    "rt": "TMDB 269119，导演与年份一致",
+    "c": "TMDB 269119，导演与年份一致",
+    "g": "TMDB 269119，导演与年份一致",
+    "lg": "TMDB 269119，导演与年份一致"
+   }
+  },
+  "db:1963106": {
+   "zh": "迷人的捷斯纳河",
+   "set": {
+    "year": 1964
+   },
+   "why": {
+    "year": "TMDB：1964 年；手册 1965 年十佳扩展名次一致"
+   }
+  },
+  "db:36352371": {
+   "zh": "同乐者 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:36066726": {
+   "zh": "彩排 第二季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:34873331": {
+   "zh": "传奇办公室 第五季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:30181465": {
+   "zh": "消消气 第十季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:26088510": {
+   "zh": "双峰 第三季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1298854": {
+   "zh": "24小时 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:23011215": {
+   "zh": "超感猎杀 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:23774557": {
+   "zh": "守望尘世 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:7064203": {
+   "zh": "路易不容易 第三季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:4256328": {
+   "zh": "绝命毒师 第三季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:4023396": {
+   "zh": "路易不容易 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:3807886": {
+   "zh": "广告狂人 第三季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:2149047": {
+   "zh": "广告狂人 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:2348562": {
+   "zh": "消消气 第四季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1337286": {
+   "zh": "绝望主妇 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1401377": {
+   "zh": "双面女间谍 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1304397": {
+   "zh": "欲望都市 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1418477": {
+   "zh": "监狱风云 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1295012": {
+   "zh": "医院风云 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:2039681": {
+   "zh": "纽约重案组 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1295526": {
+   "zh": "双峰 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:35762387": {
+   "zh": "哥本哈根牛仔",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1441053": {
+   "zh": "妄想代理人",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:1417233": {
+   "zh": "玲音",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:5113438": {
+   "zh": "正在播出",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:10440112": {
+   "zh": "总而言之 第一季",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:30376925": {
+   "zh": "反美阴谋",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:35303841": {
+   "zh": "弗兰·勒博维茨：假装我们在城市",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:tmtv105": {
+   "zh": "欲望都市",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:tmtv257519": {
+   "zh": "诱饵",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:tmtv203857": {
+   "zh": "头号外交官",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:tmtv218557": {
+   "zh": "波托贝罗",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:37445674": {
+   "zh": "女孩埃蒂",
+   "set": {
+    "kd": "tv"
+   },
+   "why": {
+    "kd": "剧集标签（TMDB tv 条目）"
+   }
+  },
+  "db:5118682": {
+   "zh": "Cinq colonnes à la une",
+   "set": {
+    "kd": "show"
+   },
+   "why": {
+    "kd": "电视节目标签"
+   }
+  },
+  "db:tmtv5650": {
+   "zh": "Loft Story",
+   "set": {
+    "kd": "show"
+   },
+   "why": {
+    "kd": "电视节目标签"
+   }
+  },
+  "db:3550197": {
+   "zh": "残疾",
+   "set": {
+    "dn": [],
+    "add_dirs": [
+     "Stephen Dwoskin"
+    ]
+   },
+   "why": {
+    "dn_en": "TMDB 导演英文名",
+    "dn": "与名录中的 Stephen Dwoskin 是同一人（TMDB 1106586）",
+    "add_dirs": "与名录中的 Stephen Dwoskin 是同一人（TMDB 1106586）"
+   }
   }
  },
  "overviews": {
@@ -16271,6 +16750,510 @@
     "John Ratzenberger",
     "David Kaye"
    ]
+  },
+  "5178093": {
+   "zh": "一部电影童话，对《美女与野兽》的私人诠释：两个女人惊恐地遇见化身为男人的“他者”，他卑微而骇人；她们只能旁观、接受，或参与他的毁灭。所有人都困在各自的孤独里，惧怕着必须面对的威胁。",
+   "en": "The Sun and the Moon, a film fairy tale, is about two women’s terrifying encounter with ‘Otherness’ in the form of a man, abject and monstrous, and for them to either to witness, accept or partake in his annihilation. All are caught in their own isolation and are fearful of the menace that has to be met. The film, as a personal interpretation of Beauty and the Beast, enciphers concerns, beliefs and desires in seductive images that are themselves a form of camouflage, making it possible to utter harsh truths.",
+   "cast": [
+    "Beatrice Cordua",
+    "Helga Wretman",
+    "Stephen Dwoskin"
+   ],
+   "cast_en": [
+    "Beatrice Cordua",
+    "Helga Wretman",
+    "Stephen Dwoskin"
+   ]
+  },
+  "38214145": {
+   "zh": "美淑发现好友珍英一直瞒着她与自己的情人来往，痛苦由此而来。本片是 2009 年全州国际电影节“三人三色”计划中洪常秀执导的一部。",
+   "en": "Hong Sang-soo's Lost in the Mountains depicts Mi-sook's suffering when she discovers her friend Jin-young has been secretly sleeping with her lover.",
+   "cast": [
+    "郑裕美",
+    "李善均",
+    "文成根",
+    "殷熙耕"
+   ],
+   "cast_en": [
+    "Jung Yu-mi",
+    "Lee Sun-kyun",
+    "Moon Sung-keun",
+    "Eun Hee-kyung"
+   ]
+  },
+  "3176523": {
+   "zh": "一位韩国艺术片导演先是受邀担任电影节评委，随后又到电影学院客座讲课。",
+   "en": "A South Korean art house film director is first invited to serve on the panel of a film festival, then to guest lecture at a film school.",
+   "cast": [
+    "金泰佑",
+    "严智苑",
+    "高贤廷",
+    "孔炯轸",
+    "郑裕美"
+   ],
+   "cast_en": [
+    "Kim Tae-woo",
+    "Uhm Ji-won",
+    "Go Hyun-jung",
+    "Gong Hyung-jin",
+    "Jung Yu-mi"
+   ]
+  },
+  "34931808": {
+   "zh": "45 岁的黛尔菲娜美丽优雅，生活优渥，与忠诚的丈夫和十几岁的女儿一起生活。经由一位密友，她结识了据说是大企业家的卡米尔。",
+   "en": "Delfina is a beautiful woman of 45 years who enjoys a good economic spend and shares her life with her faithful husband and her teenage daughter. Through an intimate friend, Delfina meets Kamil, a supposed high-ranking businessman.",
+   "cast": [
+    "Natacha Méndez",
+    "Rodolfo Ávalos",
+    "Paula Napolitano",
+    "Aldana Carretino",
+    "Myrian Agüero"
+   ],
+   "cast_en": [
+    "Natacha Méndez",
+    "Rodolfo Ávalos",
+    "Paula Napolitano",
+    "Aldana Carretino",
+    "Myrian Agüero"
+   ]
+  },
+  "33444860": {
+   "zh": "阵亡不久的美军士兵从坟墓里归来，白宫一位春风得意的演讲撰稿人由此面对职业生涯最大的公关噩梦。本片是剧集《恐怖大师》第一季中由乔·丹特执导的一集。",
+   "en": "A hotshot White House speech writer deals with the publicity nightmare of his life when recently deceased soldiers return from beyond the grave.",
+   "cast": [
+    "Thea Gill",
+    "Jon Tenney",
+    "Terry David Mulligan",
+    "Beverley Breuer",
+    "Robert Picardo"
+   ],
+   "cast_en": [
+    "Thea Gill",
+    "Jon Tenney",
+    "Terry David Mulligan",
+    "Beverley Breuer",
+    "Robert Picardo"
+   ]
+  },
+  "27617276": {
+   "zh": "夜空中的星星。影片从电影诞生之初直到今天的历代影片里，摘出黑暗中的点点星光；按计划，这个项目会逐年续编下去。",
+   "en": "The stars in the night's sky. Pinpricks of light against the darkness excerpted from films beginning at cinema's dawn and continuing to this present day in a project that is planned to be expanded yearly."
+  },
+  "35802912": {
+   "zh": "雷吉被混账主人道格遗弃在城市街头，却坚信主人绝不会故意丢下自己。直到它遇上满嘴脏话、热爱自由的流浪狗“虫子”，才终于明白自己一直身处一段有毒的关系，也看清了道格的真面目。",
+   "en": "When Reggie is abandoned on the mean city streets by his lowlife owner, Doug, Reggie is certain that his beloved owner would never leave him on purpose. But once Reggie falls in with Bug, a fast-talking, foul-mouthed stray who loves his freedom and believes that owners are for suckers, Reggie finally realizes he was in a toxic relationship and begins to see Doug for the heartless sleazeball that he is.",
+   "cast": [
+    "威尔·法瑞尔",
+    "杰米·福克斯",
+    "艾拉·菲舍尔",
+    "兰道尔·朴",
+    "威尔·福特"
+   ],
+   "cast_en": [
+    "Will Ferrell",
+    "Jamie Foxx",
+    "Isla Fisher",
+    "Randall Park",
+    "Will Forte"
+   ]
+  },
+  "1307204": {
+   "zh": "新黑色风格的单元剧，背景是二战结束之后、肯尼迪当选总统之前的洛杉矶。剧集虽以彩色拍摄，基调、视觉和故事都仿照 20 世纪四五十年代的好莱坞黑色电影。",
+   "en": "A neo-noir anthology television series, set in somber Los Angeles right after World War II and before the election of American President John F. Kennedy. The episodes, although filmed in color, mimicked what had been done by Hollywood filmmakers during the film noir era of the 1940s and 1950s in terms of tone, look, and story content."
+  },
+  "1308595": {
+   "zh": "幕府介错人拜一刀遭柳生一族陷害，被诬对幕府不忠。他带着年幼的儿子大五郎踏上“冥府魔道”，以刺客为业，独自与柳生一族为敌。",
+   "en": "Official Shogunate executioner Ogami Itto has been framed for disloyalty to the Shogunate by the Yagyu clan, against whom he now is waging a one-man war, along with his infant son, Daigoro.",
+   "cast": [
+    "若山富三郎",
+    "渡边文雄",
+    "真山知子",
+    "露口茂",
+    "内田朝雄"
+   ],
+   "cast_en": [
+    "Tomisaburō Wakayama",
+    "Fumio Watanabe",
+    "Tomoko Mayama",
+    "Shigeru Tsuyuguchi",
+    "Asao Uchida"
+   ]
+  },
+  "1307278": {
+   "zh": "拜一刀受雇除掉企图把藩中制蓝秘法卖给幕府的叛徒，途中不断遭到柳生一族麾下女忍者的袭击。",
+   "en": "Ogami Itto battles a group of female ninja in the employ of the Yagyu clan and must eliminate a traitor who plans to sell his clan's secrets to the Shogunate.",
+   "cast": [
+    "若山富三郎",
+    "松尾嘉代",
+    "大木实",
+    "小林昭二",
+    "岸田森"
+   ],
+   "cast_en": [
+    "Tomisaburō Wakayama",
+    "Kayo Matsuo",
+    "Minoru Ōki",
+    "Akiji Kobayashi",
+    "Shin Kishida"
+   ]
+  },
+  "1308028": {
+   "zh": "为救下一名被卖入妓院的女子，拜一刀甘愿代她承受黑道的拷打；对方的首领折服于他，转而委托他刺杀一名作恶的藩臣。",
+   "en": "Ogami Itto volunteers to be tortured by Yakuza in order to save a prostitute and is hired by their leader to kill an evil chamberlain.",
+   "cast": [
+    "若山富三郎",
+    "加藤刚",
+    "滨木绵子",
+    "山形勋",
+    "水岛道太郎"
+   ],
+   "cast_en": [
+    "Tomisaburō Wakayama",
+    "Gō Katō",
+    "Yūko Hama",
+    "Isao Yamagata",
+    "Michitarō Mizushima"
+   ]
+  },
+  "1308152": {
+   "zh": "五名武士先后向拜一刀挑战，每人身上带着五分之一的酬金和五分之一的情报；集齐之后，他才能知道自己要完成的任务。",
+   "en": "Ogami Itto is challenged by a quintet of warriors, each armed with one fifth of Ogami's assassin fee and one fifth of the information he needs to complete his assignment.",
+   "cast": [
+    "若山富三郎",
+    "安田道代",
+    "富川晶宏",
+    "山城新伍",
+    "佐藤友美"
+   ],
+   "cast_en": [
+    "Tomisaburō Wakayama",
+    "Michiyo Yasuda",
+    "Akihiro Tomikawa",
+    "Shingo Yamashiro",
+    "Tomomi Satō"
+   ]
+  },
+  "1844202": {
+   "zh": "20 世纪 20 年代初，俄国内战刚刚结束，红军战士尼基塔回到家乡，与恋人柳芭重逢；昔日帝国的创伤，仍留在两人身上。",
+   "en": "Set in the early 1920s after the end of the Russian Civil War, Red Army soldier Nikita returns to his hometown to see his partner Lyuba, both of whom are scarred by the trauma of the Russian Empire of yesteryear.",
+   "cast": [
+    "Tatyana Goryacheva",
+    "Andrey Gradov",
+    "Vladimir Degtyarev",
+    "Lyudmila Yakovleva",
+    "Nikolay Kochegarov"
+   ],
+   "cast_en": [
+    "Tatyana Goryacheva",
+    "Andrey Gradov",
+    "Vladimir Degtyarev",
+    "Lyudmila Yakovleva",
+    "Nikolay Kochegarov"
+   ]
+  },
+  "1291824": {
+   "zh": "改编自 1993 年的真实事件。美军游骑兵与三角洲部队在摩加迪沙抓捕索马里军阀的两名副手时，黑鹰直升机被击落，地面上的美军陷入激战，伤亡惨重。",
+   "en": "When U.S. Rangers and an elite Delta Force team attempt to kidnap two underlings of a Somali warlord, their Black Hawk helicopters are shot down, and the Americans suffer heavy casualties, facing intense fighting from the militia on the ground.",
+   "cast": [
+    "乔什·哈奈特",
+    "伊万·麦克格雷格",
+    "汤姆·塞兹摩尔",
+    "艾瑞克·巴纳",
+    "威廉·菲德内尔"
+   ],
+   "cast_en": [
+    "Josh Hartnett",
+    "Ewan McGregor",
+    "Tom Sizemore",
+    "Eric Bana",
+    "William Fichtner"
+   ]
+  },
+  "26313798": {
+   "zh": "西蒂从印度尼西亚的贫困村庄来到新加坡做家佣。影片记录了她四年间的生活：擦洗、做饭，照看孩子、病人和老人，工钱都寄回家乡。",
+   "en": "In conjunction with the 2nd anniversary of the Day Offcampaign, UNIFEM Film Series is proud to present No Day Off (2006) by Eric Khoo, a 45-minute short film chronicling four years in the life of Siti, a domestic worker in Singapore.\r Each year, thousands of women like Siti uproot themselves from their homes and families in impoverished villages in Java and Sumatra. They head for Singapore where they live the life of a foreign domestic worker, scrubbing, cooking and looking after children, the sick and the elderly. Their wages go towards making life more comfortable and less bleak for their own families back home."
+  },
+  "3000078": {
+   "zh": "以卢克和娜塔莉为首的一群纽约街舞舞者，与纽约大学新生“麋鹿”联手，同世界顶尖的嘻哈舞者展开一场改变人生的对决。",
+   "en": "A tight-knit group of New York City street dancers, including Luke and Natalie, team up with NYU freshman Moose, and find themselves pitted against the world's best hip-hop dancers in a high-stakes showdown that will change their lives forever.",
+   "cast": [
+    "莎妮·文森",
+    "瑞克·马拉贝",
+    "亚当·塞瓦尼",
+    "艾莉森·斯通纳"
+   ],
+   "cast_en": [
+    "Sharni Vinson",
+    "Rick Malambri",
+    "Adam Sevani",
+    "Alyson Stoner"
+   ]
+  },
+  "3747362": {
+   "zh": "27 岁的阿利克斯在寻找唯一一件她做不到的事：爱。",
+   "en": "Alix is a woman of 27 looking for the only thing she is incapable of: love.",
+   "cast": [
+    "Alix Derouin",
+    "Frédéric Bonpart",
+    "Hélène Boons",
+    "Laurent Talon",
+    "Chantal Teisseyre"
+   ],
+   "cast_en": [
+    "Alix Derouin",
+    "Frédéric Bonpart",
+    "Hélène Boons",
+    "Laurent Talon",
+    "Chantal Teisseyre"
+   ]
+  },
+  "5132722": {
+   "zh": "舞台剧《复活节彩蛋》的导演获得莫里哀奖，他却把这个奖当成恶意的玩笑，认定有人合谋与他作对，于是决定重写剧本，把它改成莫里哀的《太太学堂的批评》。",
+   "en": "The stage director of the play L’œuf de Pâquesis given the importante Molière award. Taking this reward for a bad joke, he thinks that a conspiracy mounts against him and decides to rewrite the play, transforming it into Molière’s La critique de l’École des femmes.",
+   "cast": [
+    "Jean Lefebvre",
+    "Lydia Feld",
+    "Yves Afonso",
+    "Jacques François",
+    "Mike Marshall"
+   ],
+   "cast_en": [
+    "Jean Lefebvre",
+    "Lydia Feld",
+    "Yves Afonso",
+    "Jacques François",
+    "Mike Marshall"
+   ]
+  },
+  "1294520": {
+   "zh": "尼古拉是郊区一户富裕人家的长子。母亲是坐着直升机谈生意的女商人，父亲则终日关在房间里，与爱犬和电动小火车为伴。尼古拉瞒着父母，在巴黎的咖啡馆擦窗、洗碗，还爱上了另一家咖啡馆老板的女儿。一天夜里，他把几个喝醉的流浪汉带进家中的酒窖，父亲竟与其中一人十分投缘。",
+   "en": "Nicholas is the eldest son of a wealthy suburban family, whose businesswoman mother makes deals from a helicopter and has an affair with her business partner. His cheerful, alcoholic father, on the other hand, is reduced to a prisoner in his room with his devoted dog and electric train set. Unbeknownst to his parents, Nicholas works as a window cleaner and dish washer in a Parisian cafe. He is also in love with the daughter of another cafe's owner, who, however, has an abusive boyfriend. One night, Nicholas sneaks a few drunken drifters into his family wine cellar and his father unexpectedly takes a liking to the stranger.",
+   "cast": [
+    "Nico Tarielashvili",
+    "Lily Lavina",
+    "Philippe Bas",
+    "Stéphanie Hainque",
+    "Mirabelle Kirkland"
+   ],
+   "cast_en": [
+    "Nico Tarielashvili",
+    "Lily Lavina",
+    "Philippe Bas",
+    "Stéphanie Hainque",
+    "Mirabelle Kirkland"
+   ]
+  },
+  "6057762": {
+   "zh": "影片围绕一个想法展开：早期电影与先锋电影之间，存在着某种联系。",
+   "en": "A film woven around the idea that between early cinema and avant-garde film exists a connection."
+  },
+  "30271221": {
+   "zh": "歌声出众的演员梅纳赫姆·朗二十岁离开以色列的极端正统犹太教社区贝内贝拉克；在那里，他多年遭到虔诚长者的性侵。三十多岁时他重返故地，与其他有相同经历的年轻人交谈，一个加害的循环由此浮现。",
+   "en": "Menahem Lang, an actor with an extraordinary singing voice, returns to Bnei Brak, the city in Israel where he grew up and a center of ultra-orthodox Judaism. Now in his 30s, Lang left the city at 20, following years of rape and sexual abuse by elder, devout family men in the community. Yet, Lang was far from being an isolated case: his conversations with other abused young men document a cycle of sexual predators and tormented lives.",
+   "cast": [
+    "Menachem Lang"
+   ],
+   "cast_en": [
+    "Menachem Lang"
+   ]
+  },
+  "1293589": {
+   "zh": "巴黎警探芒让追查贩毒的突尼斯兄弟，逮捕了其中的西蒙和他的女友诺丽娅。诺丽娅经律师获释后，偷走了兄弟们的两百万法郎，她和律师都身陷险境；而她周旋在律师与芒让之间，让这个喜怒无常的警察动了情。",
+   "en": "Mangin, a police inspector in Paris, leans hard on informants to get evidence on three Tunisian brothers who traffic in drugs. He arrests one, Simon, and his girl-friend Noria. Simon's brothers go to their lawyer. He springs Noria, who promptly steals 2 million francs that belong to the Tunisians. They suspect her of the theft; her life as well as the lawyer's is in danger. Meanwhile, Noria is playing with both the lawyer and Mangin's affections. Mangin is mercurial anyway: intimidating and bloodying suspects, falling for a police commission trainee before flipping for Noria, wearing his emotions on his sleeve. Can he save the lawyer and Noria, and can he convince her to love?",
+   "cast": [
+    "热拉尔·德帕迪约",
+    "苏菲·玛索",
+    "里夏尔·安科尼纳",
+    "帕斯卡尔·罗卡尔",
+    "桑德里娜·博内尔"
+   ],
+   "cast_en": [
+    "Gérard Depardieu",
+    "Sophie Marceau",
+    "Richard Anconina",
+    "Pascale Rocard",
+    "Sandrine Bonnaire"
+   ]
+  },
+  "1870250": {
+   "zh": "贾樟柯跟随画家刘小东来到三峡库区的奉节，这座城市即将被江水淹没，拆迁工人成了刘小东的模特；随后两人前往曼谷，他画下当地的性工作者。本片与《三峡好人》同期拍摄。",
+   "en": "Jia Zhangke travels with painter Liu Xiaodong from China to Thailand as they as they meet everyday workers in the throes of social turmoil. Liu Xiaodong is well-known for his monumental canvases, particularly those inspired by China's Three Gorges Dam project. Jia Zhangke visits Liu on the banks of Fengjie, a city about to be swallowed up by the Yangtze River. The area is in the process of being \"de-constructed\" by armies of shirtless male workers who form the subject of Liu's paintings. Liu and Jia next travel to Bangkok, where Liu paints Thai sex workers languishing in brothels. The two sets of paintings are united in their subjects' shared sense of malaise in the face of the dehumanizing labor afforded them.",
+   "cast": [
+    "刘小东",
+    "韩三明"
+   ],
+   "cast_en": [
+    "Liu Xiaodong",
+    "Han Sanming"
+   ]
+  },
+  "1299857": {
+   "zh": "十几岁的儿子和父亲过完暑假归来，变得疏远；独自抚养他的母亲，对这种变化不知所措。",
+   "en": "A single mother is confused by the changes in her teenage son, who has become distant since spending summer vacation with his father.",
+   "cast": [
+    "季娜伊达·沙尔科",
+    "奥列格·弗拉基米尔斯基",
+    "尤里·卡尤罗夫"
+   ],
+   "cast_en": [
+    "Zinaida Sharko",
+    "Oleg Vladimirsky",
+    "Yuriy Kayurov"
+   ]
+  },
+  "1470744": {
+   "zh": "阿尔及利亚战争期间，外籍军团逃兵托马斯救下被武装分子扣押的多米尼克，杀死看守，自己也受了伤。多米尼克给他钱逃往法国，他却被军团和复仇者两面夹击。",
+   "en": "In this drama that alludes to the Algerian War with France of the 1960s, Thomas is a deserter from the French Foreign Legion who is on the run from authorities. He helps damsel in distress Dominique, who has been taken hostage by a group of terrorists. Thomas is wounded but manages to escape after killing the guard who inflicted the injury. Dominique gives Thomas money to escape to France after he secures her freedom, but he is caught between the Foreign Legion and the terrorists seeking revenge.",
+   "cast": [
+    "阿兰·德龙",
+    "莱娅·马萨利",
+    "乔治·热雷",
+    "莫里斯·加瑞尔",
+    "罗贝尔·卡斯泰尔"
+   ],
+   "cast_en": [
+    "Alain Delon",
+    "Lea Massari",
+    "Georges Géret",
+    "Maurice Garrel",
+    "Robert Castel"
+   ]
+  },
+  "3584498": {
+   "zh": "普罗旺斯的小村庄，开学第一天，一个男孩因为打赌把书包扔进河里；为了找回书包，他经历了一场惊险的历险。",
+   "en": "In a small village in Provence, on the first day of school, a young boy throws his bag into the river on a bet, and the retrieval of it leads to a thrilling adventure.",
+   "cast": [
+    "Marius Sumian"
+   ],
+   "cast_en": [
+    "Marius Sumian"
+   ]
+  },
+  "25799898": {
+   "zh": "影片取材于一部剧情片的短暂片段：一个男人透过钥匙孔窥视跳舞的女人。弗鲁豪夫让一条胶片的齿孔像移动的筛子一样掠过画面，将它“重新曝光”，观众只能看见零星的局部，偷窥的主题由此在我们自己的观看中重演。",
+   "en": "Exposed uses short scene from a feature film – a man observes a dancing woman through a keyhole – as the raw material. Solely fragments of this tableau are visible to the viewer, and Fruhauf \"re-exposes\" the scene by passing the perforations of a strip of film in front of the projector so that they resemble a moving sieve. While the moving stencil allows us to see no more than portions of the scene, the narration's \"peeping tom\" motif is repeated in our own perception. Sight can no longer be taken for granted and therefore increases in fascination. Fruhauf also breaks up the intended movement of the found footage on the temporal level. The apparent irregularity of the fields of light scanning over the strip of film is juxtaposed with a metronomically precise rhythm which segments the scene. Successive shots often vary to no more than a minimal degree. Similar to a record album with a crack, the progression shifts in minute but regular ways."
+  },
+  "5157865": {
+   "zh": "西伯利亚北部冻原涅涅茨人的日常生活。导演之一拉普绥就出身这个民族。影片借涅涅茨人的宇宙观展开，描绘从出生到死亡的生命弧线。",
+   "en": "Nedarma (Travelling) is one of several documentary features co-directed by Anastasia Lapsui and Markku Lehmuskallio that portray the daily lives of the Nenets, Lapsui’s tribe based in the northern tundra of Siberia. The film invokes Nenets cosmology as a way of leading into a filmic structure that portrays the arc of life from birth to death.",
+   "cast": [
+    "Nekochako Lapsui",
+    "Parasi Puiko",
+    "Mihail Nerkagi",
+    "Tatjana Nganoi",
+    "Lena Japtii"
+   ],
+   "cast_en": [
+    "Nekochako Lapsui",
+    "Parasi Puiko",
+    "Mihail Nerkagi",
+    "Tatjana Nganoi",
+    "Lena Japtii"
+   ]
+  },
+  "24815586": {
+   "zh": "关于影评人、导演让-克洛德·比耶特的纪录片。",
+   "en": "Documentary about the the film critic and filmmaker Jean-Claude Biette.",
+   "cast": [
+    "弗朗索瓦丝·勒布伦",
+    "帕斯卡尔·塞尔沃",
+    "马修·阿马立克",
+    "德尼·拉旺",
+    "保罗·韦基亚利"
+   ],
+   "cast_en": [
+    "Françoise Lebrun",
+    "Pascal Cervo",
+    "Mathieu Amalric",
+    "Denis Lavant",
+    "Paul Vecchiali"
+   ]
+  },
+  "5121845": {
+   "zh": "法国 Antenne 2 电视台的电影杂志节目，1982 年开播，1991 年停播，由安妮·安德勒、米歇尔·布茹和克洛德·旺蒂拉创办。",
+   "en": "A film magazine programme on the French channel Antenne 2, created by Anne Andreu, Michel Boujut and Claude Ventura and broadcast from 1982 to 1991."
+  },
+  "tm468358": {
+   "zh": "变化的，和留下的。",
+   "en": "That which changes and that which remains."
+  },
+  "tm468359": {
+   "zh": "一只老鼠讲述一个占屋家庭的故事。",
+   "en": "Story of a squatter family told by a rat.",
+   "cast": [
+    "Pierre Brody",
+    "Françoise Grimaldi",
+    "Joseph Morder",
+    "Louis Skorecki",
+    "Therese Giraud"
+   ],
+   "cast_en": [
+    "Pierre Brody",
+    "Françoise Grimaldi",
+    "Joseph Morder",
+    "Louis Skorecki",
+    "Therese Giraud"
+   ]
+  },
+  "tm817273": {
+   "zh": "路易·卢米埃尔的影片问世一百年后，六十名 10 到 18 岁的孩子在巴黎、勒阿弗尔、图卢兹和里昂第一次按下摄影机的开关。每人只有一分钟，用彩色有声超八摄影机，拍下自己选定的地点和时刻。",
+   "en": "One hundred years after Louis Lumière, sixty producers aged ten to eighteen pressed for the first time on the switch of a camera, in Paris, Le Havre, Toulouse, and Lyon. They each had one minute with a sound and colour super-eight camera to film the place and the moment of their choice."
+  },
+  "tm766438": {
+   "zh": "艺术家与一名囚犯互传视频信息，构成一幅来自监狱高墙之内的、出人意料的亲密肖像。",
+   "en": "An exchange of video messages between an artist and an inmate, a surprising and intimate portrait from behind prison walls."
+  },
+  "tm262132": {
+   "zh": "让-克洛德·卢梭相信影像自身的力量。严格的构图近于一种纯粹的状态，又在观看中不断变化，观众要自己在其中找到位置和视角。影片汇集了他近几年到过的地方。",
+   "en": "Jean-Claude Rousseau is a filmmaker who believes in the natural power of images. The rigid compositions create something like a pure state, which constantly changes during the period of its viewing – like an empty and simultaneously detail-packed field. During this period the viewer is challenged to find and occupy his own position, to find his perspective in a similar way the filmmaker has found his in several places. Festival combines places the artist has visited during the last few years. Jean-Claude Rousseau’s films not only make beautiful discoveries, they are beautiful discoveries.",
+   "cast": [
+    "Jean-Claude Rousseau"
+   ],
+   "cast_en": [
+    "Jean-Claude Rousseau"
+   ]
+  },
+  "tm521770": {
+   "zh": "影片重演了摄影师保罗·富斯科拍下的一段旅程：1968 年 6 月 8 日，一列火车载着罗伯特·肯尼迪的遗体从纽约开往华盛顿。镜头取死者的视角，沿途穿过乡村与城市；前来致意的人们站在铁轨旁凝望，像陷入静止的恍惚。",
+   "en": "A film which reenacts images taken by Paul Fusco of the train voyage that transported Robert Kennedy’s corpse from New York to Washington D.C. on June 8, 1968. The film takes the point of view of the dead, a tracking shot moves through rural and urban American landscapes. People who have come to pay their respects line the tracks, staring as if in an immobile trance."
+  },
+  "cx0001": {
+   "zh": "1911 年，美国西部的拓荒时代行将终结。政府探员以家人相要挟，前帮派成员约翰·马斯顿只得重新上路，追捕昔日的同伙。这是一部开放世界的西部题材电子游戏，2010 年 5 月 18 日发行。",
+   "en": "1911, the closing days of the American frontier. Government agents take his family hostage, and former outlaw John Marston sets out to hunt down the men he once rode with. An open-world Western video game, released on May 18, 2010."
+  },
+  "cx0002": {
+   "zh": "詹姆斯·桑德兰收到亡妻玛丽寄来的信，说她在寂静岭等他。他走进这座被浓雾笼罩的小镇，迎面而来的是自己心底的怪物。这是一部心理恐怖电子游戏，由坪山将志执导，2001 年 9 月发行，同年 11 月在欧洲上市。",
+   "en": "James Sunderland receives a letter from his dead wife Mary, saying she is waiting for him in Silent Hill. He enters the fog-bound town and meets the monsters of his own mind. A psychological horror video game directed by Masashi Tsuboyama, released in September 2001 and in Europe that November."
+  },
+  "cx0003": {
+   "zh": "皮埃尔·雷昂与本杰明·埃斯德拉佛的现场演出，作者称之为“没有胶片、但有音乐的电影”，2010 年 11 月 12 日在巴黎蓬皮杜中心上演。",
+   "en": "A live piece by Pierre Léon and Benjamin Esdraffo, described by its makers as a film without film stock but with music, performed at the Centre Pompidou, Paris, on November 12, 2010."
+  },
+  "cx0004": {
+   "zh": "贾斯汀·比伯在 2026 年 4 月科切拉音乐节压轴演出的收尾曲，吉他手 Mk.gee 同台。",
+   "en": "The song that closed Justin Bieber’s headline set at Coachella in April 2026, performed with guitarist Mk.gee."
+  },
+  "cx0005": {
+   "zh": "医生阿兰·邦巴尔的黑白纪录片。1952 年，他独自驾橡皮艇横渡大西洋，几乎不带补给，以证明海难者可以靠海洋活下来。",
+   "en": "A black-and-white documentary by the physician Alain Bombard, who crossed the Atlantic alone in an inflatable boat in 1952, almost without provisions, to show that castaways can live off the sea."
+  },
+  "cx0007": {
+   "zh": "法国网络周刊《星期一早晨》（lundimatin）2026 年 10 月发布的“电影传单”（ciné-tract），片长 12 分 09 秒。",
+   "en": "A ciné-tract published by the French online weekly lundimatin in October 2026. 12 min 9 s."
+  },
+  "cx0008": {
+   "zh": "法国网络周刊《星期一早晨》（lundimatin）2026 年 10 月 14 日发布的“电影传单”（ciné-tract），片长 3 分 35 秒，剪辑 Ut Talpa，音乐 JSX Pompeii。",
+   "en": "A ciné-tract published by the French online weekly lundimatin on October 14, 2026. 3 min 35 s. Edited by Ut Talpa, music by JSX Pompeii."
+  },
+  "cx0009": {
+   "zh": "奥利维耶·德鲁索的影片，入选 2002 年马赛国际纪录片电影节竞赛单元。",
+   "en": "A film by Olivier Derousseau, in competition at FIDMarseille 2002."
+  },
+  "1861167": {
+   "en": "The climbing of an immense staircase made up of the most varied stairs. Symbolic scenes occur on different levels where characters seem to be prisoners of their deeds and of their own folly. The steep staircase leads little by little towards the zones of great light where human beings and nonhuman beings meet."
+  },
+  "3324112": {
+   "en": "This routine drama set in Argentina during the 1930s draws parallels between a family patriarch and a political despot who stoops to any corrupt means to increase his power and wealth. The parallels are easy to make because the man is the same in both cases. The grandfather in the family has a rigid, tight-fisted control over his grandchildren, who eventually begin to rebel against his authoritarian and ironically puritanical behavior. At first, there is no real awareness of his opposite, criminal behavior outside the home. But as one of the grandsons begins to mature in his political savvy, the grandfather comes under well-deserved fire at last."
   }
  },
  "new_directors": [
@@ -22654,6 +23637,1499 @@
    "imdb": "tt1049413",
    "tm": 14160,
    "why": "总表第 2307 行「飞屋环游记 Up 2009」豆瓣 2129039（Wikidata Q174811 = Up），导演误填拉杜·蒙泰安，之前被 relink 到《圣诞节后的星期二》(2010)。Nathan 12-23：年份对得上，以片名为准。Delorme 时期、五星由 merge_films 从 3872077 并入"
+  },
+  {
+   "zh": "太阳和月亮",
+   "orig": "The Sun and the Moon",
+   "en": "",
+   "year": 2007,
+   "d": [],
+   "dirs": [
+    "Stephen Dwoskin"
+   ],
+   "dn": [],
+   "db": "5178093",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/5178093/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1332036",
+   "tm": 354021,
+   "img": "https://image.tmdb.org/t/p/w185/6AbTJnZ3l7rYgJm3xX2dutlCgTN.jpg",
+   "rt": 60,
+   "c": [
+    "GB"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    27,
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "叠叠山中",
+   "orig": "첩첩산중",
+   "en": "Lost in the Mountains",
+   "year": 2009,
+   "d": [],
+   "dirs": [
+    "洪常秀"
+   ],
+   "dn": [],
+   "db": "38214145",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/38214145/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1487946",
+   "tm": 222463,
+   "img": "https://image.tmdb.org/t/p/w185/zOkm8li0ya9QMS7rPPTjhzaidAA.jpg",
+   "rt": 31,
+   "c": [
+    "KR"
+   ],
+   "lg": [
+    "ko"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "懂得又如何",
+   "orig": "잘 알지도 못하면서",
+   "en": "Like You Know It All",
+   "year": 2009,
+   "d": [],
+   "dirs": [
+    "洪常秀"
+   ],
+   "dn": [],
+   "db": "3176523",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/3176523/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1275891",
+   "tm": 86262,
+   "img": "https://image.tmdb.org/t/p/w185/ecoi3UcyDOPjz5HdlxAFBwVIc21.jpg",
+   "rt": 128,
+   "c": [
+    "KR"
+   ],
+   "lg": [
+    "ko"
+   ],
+   "g": [
+    18,
+    35
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Fat Cat",
+   "orig": "Fat Cat",
+   "en": "",
+   "year": 2012,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Nicolas Deschuyteneer",
+    "Patricia Gélise"
+   ],
+   "db": "26337171",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/26337171/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt2375003",
+   "tm": 947045,
+   "img": "https://image.tmdb.org/t/p/w185/ymzFuO3VIbWObWHJN0NyRH7YFuh.jpg",
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "快乐与殉难",
+   "orig": "Placer y martirio",
+   "en": "Pleasure and Martyrdom",
+   "year": 2015,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "José Celestino Campusano"
+   ],
+   "db": "34931808",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/34931808/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt4580024",
+   "tm": 448160,
+   "img": "https://image.tmdb.org/t/p/w185/az5Zgzu972xkYZS5pJtZCsxmWdL.jpg",
+   "rt": 101,
+   "c": [
+    "AR"
+   ],
+   "lg": [
+    "es"
+   ],
+   "g": [
+    10749,
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "回家",
+   "orig": "Homecoming",
+   "en": "",
+   "year": 2005,
+   "d": [],
+   "dirs": [
+    "乔·丹特"
+   ],
+   "dn": [],
+   "db": "33444860",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/33444860/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0643105",
+   "tm": 296241,
+   "img": "https://image.tmdb.org/t/p/w185/qIHe5OwL2gQAw9YqisOGNeJF7uZ.jpg",
+   "rt": 58,
+   "c": [
+    "CA",
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    53,
+    27,
+    10770
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "星",
+   "orig": "★",
+   "en": "",
+   "year": 2017,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "约翰·卢尔夫"
+   ],
+   "db": "27617276",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/27617276/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt8719100",
+   "tm": 482997,
+   "img": "https://image.tmdb.org/t/p/w185/xlX6tuXNWy5OX5dFyPuW09UAcwW.jpg",
+   "rt": 98,
+   "c": [
+    "AT"
+   ],
+   "why": "编辑选片查证（2026-12-23）",
+   "dn_en": [
+    "Johann Lurf"
+   ]
+  },
+  {
+   "zh": "复仇狗联盟",
+   "orig": "Strays",
+   "en": "",
+   "year": 2023,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "乔什·戈林鲍姆"
+   ],
+   "db": "35802912",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/35802912/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt15153532",
+   "tm": 912908,
+   "img": "https://image.tmdb.org/t/p/w185/n1hqbSCtyBAxaXEl1Dj3ipXJAJG.jpg",
+   "rt": 93,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    35,
+    12
+   ],
+   "why": "编辑选片查证（2026-12-23）",
+   "dn_en": [
+    "Josh Greenbaum"
+   ]
+  },
+  {
+   "zh": "堕落天使 第一季",
+   "orig": "Fallen Angels Season 1",
+   "en": "Fallen Angels",
+   "year": 1993,
+   "d": [],
+   "dirs": [
+    "史蒂文·索德伯格",
+    "阿方索·卡隆"
+   ],
+   "dn": [
+    "菲尔·乔安诺",
+    "汤姆·汉克斯",
+    "汤姆·克鲁斯",
+    "乔纳森·卡普兰"
+   ],
+   "db": "1307204",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1307204/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0105994",
+   "img": "https://image.tmdb.org/t/p/w185/vK8psnymzXol7hNim2I6PYfGEXo.jpg",
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    80,
+    18,
+    9648
+   ],
+   "tv": 1,
+   "kd": "tv",
+   "why": "编辑选片查证（2026-12-23）",
+   "dn_en": [
+    "Phil Joanou",
+    "Tom Hanks",
+    "Tom Cruise",
+    "Jonathan Kaplan"
+   ]
+  },
+  {
+   "zh": "带子雄狼：出租孩子与武艺",
+   "orig": "子連れ狼 子を貸し腕貸しつかまつる",
+   "en": "Lone Wolf and Cub: Sword of Vengeance",
+   "year": 1972,
+   "d": [],
+   "dirs": [
+    "三隅研次"
+   ],
+   "dn": [],
+   "db": "1308595",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1308595/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0068815",
+   "tm": 41471,
+   "img": "https://image.tmdb.org/t/p/w185/uxJJIzw3lDM0RbFQMQsTTRyFO2D.jpg",
+   "rt": 84,
+   "c": [
+    "JP"
+   ],
+   "lg": [
+    "ja"
+   ],
+   "g": [
+    18,
+    28,
+    12,
+    53
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "带子雄狼：三涂河的乳母车",
+   "orig": "子連れ狼 三途の川の乳母車",
+   "en": "Lone Wolf and Cub: Baby Cart at the River Styx",
+   "year": 1972,
+   "d": [],
+   "dirs": [
+    "三隅研次"
+   ],
+   "dn": [],
+   "db": "1307278",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1307278/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0068816",
+   "tm": 17810,
+   "img": "https://image.tmdb.org/t/p/w185/47PwbebnjjTcGM4CzwJfhZXK6bB.jpg",
+   "rt": 81,
+   "c": [
+    "JP"
+   ],
+   "lg": [
+    "ja"
+   ],
+   "g": [
+    28,
+    18,
+    12,
+    53
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "带子雄狼：向乳母车吹去的死亡之风",
+   "orig": "子連れ狼 死に風に向う乳母車",
+   "en": "Lone Wolf and Cub: Baby Cart to Hades",
+   "year": 1972,
+   "d": [],
+   "dirs": [
+    "三隅研次"
+   ],
+   "dn": [],
+   "db": "1308028",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1308028/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0068817",
+   "tm": 41474,
+   "img": "https://image.tmdb.org/t/p/w185/a33RihlBiOhNi4YffwofJxVqIzn.jpg",
+   "rt": 89,
+   "c": [
+    "JP"
+   ],
+   "lg": [
+    "ja"
+   ],
+   "g": [
+    18,
+    28,
+    12,
+    53
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "带子雄狼：冥府魔道",
+   "orig": "子連れ狼 冥府魔道",
+   "en": "Lone Wolf and Cub: Baby Cart in the Land of Demons",
+   "year": 1973,
+   "d": [],
+   "dirs": [
+    "三隅研次"
+   ],
+   "dn": [],
+   "db": "1308152",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1308152/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0143428",
+   "tm": 41482,
+   "img": "https://image.tmdb.org/t/p/w185/9GVtFK1lVfQLHL1uPl2Sqy3Hz3c.jpg",
+   "rt": 89,
+   "c": [
+    "JP"
+   ],
+   "lg": [
+    "ja"
+   ],
+   "g": [
+    28,
+    80,
+    53,
+    12
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "孤独人类之声",
+   "orig": "Одинокий голос человека",
+   "en": "The Lonely Voice of Man",
+   "year": 1987,
+   "d": [],
+   "dirs": [
+    "亚历山大·索科洛夫"
+   ],
+   "dn": [],
+   "db": "1844202",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1844202/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0122591",
+   "tm": 178907,
+   "img": "https://image.tmdb.org/t/p/w185/daUy4ZaI6yM7OQY8IkvScfDx15S.jpg",
+   "rt": 87,
+   "c": [
+    "SU"
+   ],
+   "lg": [
+    "ru"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "黑鹰坠落",
+   "orig": "Black Hawk Down",
+   "en": "",
+   "year": 2001,
+   "d": [],
+   "dirs": [
+    "雷德利·斯科特"
+   ],
+   "dn": [],
+   "db": "1291824",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1291824/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0265086",
+   "tm": 855,
+   "img": "https://image.tmdb.org/t/p/w185/7fU5dSqKRL4XHeEUz62rCKBfYok.jpg",
+   "rt": 145,
+   "c": [
+    "GB",
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    28,
+    10752,
+    36
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "无休",
+   "orig": "No Day Off",
+   "en": "",
+   "year": 2006,
+   "d": [],
+   "dirs": [
+    "邱金海"
+   ],
+   "dn": [],
+   "db": "26313798",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/26313798/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt4167068",
+   "tm": 229176,
+   "rt": 39,
+   "c": [
+    "SG"
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "舞出我人生3",
+   "orig": "Step Up 3D",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "朱浩伟"
+   ],
+   "db": "3000078",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/3000078/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1193631",
+   "tm": 41233,
+   "img": "https://image.tmdb.org/t/p/w185/rPcqa5TZ7S63RNmCuY45ZizFBen.jpg",
+   "rt": 107,
+   "c": [
+    "US"
+   ],
+   "lg": [
+    "en"
+   ],
+   "g": [
+    18,
+    10749
+   ],
+   "why": "编辑选片查证（2026-12-23）",
+   "dn_en": [
+    "Jon M. Chu"
+   ]
+  },
+  {
+   "zh": "我还没死",
+   "orig": "Je ne suis pas morte",
+   "en": "I Did Not Die",
+   "year": 2008,
+   "d": [],
+   "dirs": [
+    "让-夏尔·菲图西"
+   ],
+   "dn": [],
+   "db": "3747362",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/3747362/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1278381",
+   "tm": 309838,
+   "img": "https://image.tmdb.org/t/p/w185/5qqQ8jsVGH91DsFWVYmd4oEGUjL.jpg",
+   "rt": 190,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    35,
+    18,
+    14
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "菲菲·马廷加尔",
+   "orig": "Fifi Martingale",
+   "en": "",
+   "year": 2001,
+   "d": [],
+   "dirs": [
+    "雅克·罗齐耶"
+   ],
+   "dn": [],
+   "db": "5132722",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/5132722/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0293153",
+   "tm": 522612,
+   "img": "https://image.tmdb.org/t/p/w185/eE3EN0e1sLk36TDChPu6roOfuhv.jpg",
+   "rt": 127,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    35
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "我不想回家",
+   "orig": "Adieu, plancher des vaches !",
+   "en": "Farewell, Home Sweet Home",
+   "year": 1999,
+   "d": [],
+   "dirs": [
+    "奥塔·伊奥塞里亚尼"
+   ],
+   "dn": [],
+   "db": "1294520",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1294520/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0205725",
+   "tm": 4962,
+   "img": "https://image.tmdb.org/t/p/w185/uub2oQyuRN32qmuYGmzYovAzYoe.jpg",
+   "rt": 118,
+   "c": [
+    "FR",
+    "IT",
+    "CH"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    18,
+    35,
+    10749
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "未来引力",
+   "orig": "Coming Attractions",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [
+    "彼特·契尔卡斯基"
+   ],
+   "dn": [],
+   "db": "6057762",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/6057762/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1832920",
+   "tm": 217728,
+   "img": "https://image.tmdb.org/t/p/w185/h3TM0n8NB3JKoMIp29tCRieKjIL.jpg",
+   "rt": 25,
+   "c": [
+    "AT"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "M先生",
+   "orig": "M",
+   "en": "",
+   "year": 2018,
+   "d": [],
+   "dirs": [
+    "尤朗德·祖贝尔曼"
+   ],
+   "dn": [],
+   "db": "30271221",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/30271221/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt8828434",
+   "tm": 537531,
+   "img": "https://image.tmdb.org/t/p/w185/8OexJ1dChjxgHtBSsVZmdYhlSqo.jpg",
+   "rt": 105,
+   "c": [
+    "FR",
+    "IL"
+   ],
+   "lg": [
+    "yi"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "警察",
+   "orig": "Police",
+   "en": "",
+   "year": 1985,
+   "d": [],
+   "dirs": [
+    "莫里斯·皮亚拉"
+   ],
+   "dn": [],
+   "db": "1293589",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1293589/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0089821",
+   "tm": 6320,
+   "img": "https://image.tmdb.org/t/p/w185/rMBanDuFv1M3LrJgVlwJqVFEujx.jpg",
+   "rt": 113,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    18,
+    80
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "东",
+   "orig": "东",
+   "en": "Dong",
+   "year": 2006,
+   "d": [],
+   "dirs": [
+    "贾樟柯"
+   ],
+   "dn": [],
+   "db": "1870250",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1870250/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0855784",
+   "tm": 101822,
+   "img": "https://image.tmdb.org/t/p/w185/7p0XKbezDORD93sd2Isn0KrOlXZ.jpg",
+   "rt": 65,
+   "c": [
+    "HK",
+    "CN"
+   ],
+   "lg": [
+    "zh"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "漫长的告别",
+   "orig": "Долгие проводы",
+   "en": "The Long Farewell",
+   "year": 1971,
+   "d": [],
+   "dirs": [
+    "琪拉·穆拉托娃"
+   ],
+   "dn": [],
+   "db": "1299857",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1299857/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0092905",
+   "tm": 148822,
+   "img": "https://image.tmdb.org/t/p/w185/tiyH6ulGfsGDdYs3JVSwDYYPUpd.jpg",
+   "rt": 94,
+   "c": [
+    "SU"
+   ],
+   "lg": [
+    "ru"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "喋血凌霄阁",
+   "orig": "L'Insoumis",
+   "en": "The Unvanquished",
+   "year": 1964,
+   "d": [],
+   "dirs": [
+    "阿兰·卡瓦利埃"
+   ],
+   "dn": [],
+   "db": "1470744",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/1470744/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0058232",
+   "tm": 137859,
+   "img": "https://image.tmdb.org/t/p/w185/ozkODwxrNcsVS1yC1HDIX0hyrGm.jpg",
+   "rt": 115,
+   "c": [
+    "FR",
+    "IT"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "淘气学童",
+   "orig": "Rentrée des classes",
+   "en": "Back to School",
+   "year": 1956,
+   "d": [],
+   "dirs": [
+    "雅克·罗齐耶"
+   ],
+   "dn": [],
+   "db": "3584498",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/3584498/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0292206",
+   "tm": 315936,
+   "img": "https://image.tmdb.org/t/p/w185/2tBeKLvQZsjEaZSV9t2NO3UjbJF.jpg",
+   "rt": 24,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    10751,
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "曝光",
+   "orig": "Exposed",
+   "en": "",
+   "year": 2001,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Siegfried A. Fruhauf"
+   ],
+   "db": "25799898",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/25799898/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0306796",
+   "tm": 285209,
+   "img": "https://image.tmdb.org/t/p/w185/v4TsHP8hboppmpIDgQmPcXZ37W9.jpg",
+   "rt": 9,
+   "c": [
+    "AT"
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Travelling",
+   "orig": "Nedarma",
+   "en": "Travelling",
+   "year": 2008,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "阿纳斯塔西亚·拉普绥",
+    "马尔库·雷姆斯卡利欧"
+   ],
+   "db": "5157865",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/5157865/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1582547",
+   "tm": 798779,
+   "img": "https://image.tmdb.org/t/p/w185/oXVM4v9TCO2JQhE6IblVOMiQAuO.jpg",
+   "rt": 82,
+   "c": [
+    "FI"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）",
+   "dn_en": [
+    "Anastasia Lapsui",
+    "Markku Lehmuskallio"
+   ]
+  },
+  {
+   "zh": "比耶特",
+   "orig": "Biette",
+   "en": "",
+   "year": 2013,
+   "d": [],
+   "dirs": [
+    "皮埃尔·雷昂"
+   ],
+   "dn": [],
+   "db": "24815586",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/24815586/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt1999103",
+   "tm": 202992,
+   "img": "https://image.tmdb.org/t/p/w185/mth8se8c7P8zfFVyDpvRVTEZt20.jpg",
+   "rt": 108,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Ode to a Musician",
+   "orig": "Le Silence du musicien",
+   "en": "Ode to a Musician",
+   "year": 2025,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Stéphanie Régnier"
+   ],
+   "db": "39088006",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/39088006/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "rt": 77,
+   "c": [
+    "FR"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Cinéma cinémas",
+   "orig": "Cinéma cinémas",
+   "en": "",
+   "year": 1982,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Anne Andreu",
+    "Michel Boujut",
+    "Claude Ventura"
+   ],
+   "db": "5121845",
+   "lb": null,
+   "link": "https://movie.douban.com/subject/5121845/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0341718",
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "tv": 1,
+   "kd": "show",
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "La pierre, l'eau",
+   "orig": "La pierre, l'eau",
+   "en": "",
+   "year": 1979,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Pierre Brody"
+   ],
+   "db": "tm468358",
+   "lb": null,
+   "link": "https://www.themoviedb.org/movie/468358",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 468358,
+   "rt": 43,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "L'escalier de la haine",
+   "orig": "L'escalier de la haine",
+   "en": "",
+   "year": 1982,
+   "d": [],
+   "dirs": [
+    "Louis Skorecki"
+   ],
+   "dn": [],
+   "db": "tm468359",
+   "lb": null,
+   "link": "https://www.themoviedb.org/movie/468359",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0266513",
+   "tm": 468359,
+   "rt": 41,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    18
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Jeunes lumières",
+   "orig": "Jeunes lumières",
+   "en": "",
+   "year": 1995,
+   "d": [],
+   "dirs": [],
+   "dn": [],
+   "db": "tm817273",
+   "lb": null,
+   "link": "https://www.themoviedb.org/movie/817273",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 817273,
+   "rt": 60,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Temps mort",
+   "orig": "Temps mort",
+   "en": "",
+   "year": 2009,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Mohamed Bourouissa",
+    "J.C."
+   ],
+   "db": "tm766438",
+   "lb": null,
+   "link": "https://www.themoviedb.org/movie/766438",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 766438,
+   "img": "https://image.tmdb.org/t/p/w185/mzIxE10HIkhMznaOAIXi0cKEvqr.jpg",
+   "rt": 18,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "g": [
+    99
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Festival",
+   "orig": "Festival",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [
+    "Jean-Claude Rousseau"
+   ],
+   "dn": [],
+   "db": "tm262132",
+   "lb": null,
+   "link": "https://www.themoviedb.org/movie/262132",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 262132,
+   "img": "https://image.tmdb.org/t/p/w185/jhGuWZ7feDYycYZbFfoT6Mp6AsX.jpg",
+   "rt": 80,
+   "c": [
+    "FR"
+   ],
+   "lg": [
+    "fr"
+   ],
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "June 8, 1968",
+   "orig": "June 8, 1968",
+   "en": "",
+   "year": 2009,
+   "d": [],
+   "dirs": [
+    "Philippe Parreno"
+   ],
+   "dn": [],
+   "db": "tm521770",
+   "lb": null,
+   "link": "https://www.themoviedb.org/movie/521770",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "tm": 521770,
+   "img": "https://image.tmdb.org/t/p/w185/jsmQGnPOl659gJYMZlPMZEf1OL2.jpg",
+   "rt": 7,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "荒野大镖客：救赎",
+   "orig": "Red Dead Redemption",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Rockstar San Diego"
+   ],
+   "db": "cx0001",
+   "lb": null,
+   "link": "https://en.wikipedia.org/wiki/Red_Dead_Redemption",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "c": [
+    "US"
+   ],
+   "kd": "game",
+   "plat": "PS3 · Xbox 360",
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "寂静岭2",
+   "orig": "Silent Hill 2",
+   "en": "",
+   "year": 2001,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Team Silent（Konami）"
+   ],
+   "db": "cx0002",
+   "lb": null,
+   "link": "https://en.wikipedia.org/wiki/Silent_Hill_2",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "c": [
+    "JP"
+   ],
+   "kd": "game",
+   "plat": "PlayStation 2",
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Notre Brecht",
+   "orig": "Notre Brecht",
+   "en": "",
+   "year": 2010,
+   "d": [],
+   "dirs": [
+    "皮埃尔·雷昂",
+    "本杰明·埃斯德拉佛"
+   ],
+   "dn": [],
+   "db": "cx0003",
+   "lb": null,
+   "link": "https://vimeo.com/17243175",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "c": [
+    "FR"
+   ],
+   "kd": "perf",
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Daisies（科切拉现场）",
+   "orig": "Daisies (live at Coachella)",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "贾斯汀·比伯"
+   ],
+   "db": "cx0004",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "c": [
+    "US"
+   ],
+   "kd": "perf",
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）",
+   "dn_en": [
+    "Justin Bieber"
+   ]
+  },
+  {
+   "zh": "Naufragé volontaire",
+   "orig": "Naufragé volontaire",
+   "en": "",
+   "year": 1954,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Alain Bombard"
+   ],
+   "db": "cx0005",
+   "lb": null,
+   "link": "https://www.unifrance.org/film/57104/naufrage-volontaire",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "rt": 39,
+   "c": [
+    "FR"
+   ],
+   "g": [
+    99
+   ],
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Rouge Nowa Huta",
+   "orig": "Rouge Nowa Huta",
+   "en": "",
+   "year": 2009,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Frédéric Cousseau",
+    "Blandine Huk"
+   ],
+   "db": "cx0006",
+   "lb": null,
+   "link": "https://archives.cinemadureel.org/en/film/rouge-nowa-huta-2/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "rt": 53,
+   "c": [
+    "FR"
+   ],
+   "g": [
+    99
+   ],
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Éden, Éden, Éden (mélanges 22 v’là)",
+   "orig": "Éden, Éden, Éden (mélanges 22 v’là)",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "lundimatin"
+   ],
+   "db": "cx0007",
+   "lb": null,
+   "link": "https://lundi.am/Eden-Eden-Eden",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "rt": 12,
+   "c": [
+    "FR"
+   ],
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Quitter l’époque",
+   "orig": "Quitter l’époque",
+   "en": "",
+   "year": 2026,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "lundimatin"
+   ],
+   "db": "cx0008",
+   "lb": null,
+   "link": "https://lundi.am/",
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "rt": 4,
+   "c": [
+    "FR"
+   ],
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
+  },
+  {
+   "zh": "Bruit de fond, une place sur la terre",
+   "orig": "Bruit de fond, une place sur la terre",
+   "en": "",
+   "year": 2001,
+   "d": [],
+   "dirs": [],
+   "dn": [
+    "Olivier Derousseau"
+   ],
+   "db": "cx0009",
+   "lb": null,
+   "link": null,
+   "p": [],
+   "t": false,
+   "s4": false,
+   "s5": false,
+   "x": 1,
+   "imdb": "tt0807941",
+   "rt": 45,
+   "c": [
+    "FR"
+   ],
+   "own": 1,
+   "why": "编辑选片查证（2026-12-23）"
   }
  ],
  "editor_picks": [
@@ -23026,13 +25502,6 @@
    }
   },
   {
-   "t": "审判",
-   "y": null,
-   "set": {
-    "db": "1303554"
-   }
-  },
-  {
    "t": "我是古巴",
    "y": null,
    "set": {
@@ -23191,8 +25660,7 @@
    "t": "Red Dead Redemption",
    "y": null,
    "set": {
-    "kind": "game",
-    "note": "这是一部电子游戏，不是电影"
+    "db": "cx0001"
    }
   },
   {
@@ -23767,9 +26235,10 @@
    "y": null,
    "set": {
     "db": "39087807",
-    "also": [
-     "Éden, Éden, Éden (mélanges 22 v'là)",
-     "Quitter l'époque"
+    "dbs": [
+     "39087807",
+     "cx0007",
+     "cx0008"
     ]
    }
   },
@@ -24087,8 +26556,9 @@
    "y": null,
    "set": {
     "db": "5914505",
-    "also": [
-     "太阳与月亮"
+    "dbs": [
+     "5914505",
+     "5178093"
     ]
    }
   },
@@ -24096,9 +26566,10 @@
    "t": "叠叠山中/懂得又如何",
    "y": null,
    "set": {
-    "db": "3389596",
-    "also": [
-     "叠叠山中"
+    "db": "38214145",
+    "dbs": [
+     "38214145",
+     "3176523"
     ]
    }
   },
@@ -24121,8 +26592,9 @@
    "y": null,
    "set": {
     "db": "tm76489",
-    "also": [
-     "Fat Cat"
+    "dbs": [
+     "tm76489",
+     "26337171"
     ]
    }
   },
@@ -24130,13 +26602,11 @@
    "t": "快乐殉难/阿罗哈/云中行走",
    "y": null,
    "set": {
-    "db": "tm222936",
+    "db": "34931808",
     "dbs": [
+     "34931808",
      "tm222936",
      "tm285783"
-    ],
-    "also": [
-     "快乐殉难"
     ]
    }
   },
@@ -24303,63 +26773,91 @@
    "t": "\"Daisies\" (live at Coachella)",
    "y": null,
    "set": {
-    "note": "这是一场演唱会表演，不是电影"
+    "db": "cx0004"
    }
   },
   {
    "t": "Cineastas en Foco: Daniela Delgado Viteri (FIC Valdivia)",
    "y": null,
    "set": {
-    "note": "选的是电影节的导演专题"
+    "kind": "dir",
+    "pn": "Daniela Delgado Viteri",
+    "pn_en": "Daniela Delgado Viteri",
+    "tg": "focus",
+    "note": "瓦尔迪维亚国际电影节 2026 年“焦点影人”专题，放映这位导演的 6 部短片",
+    "note_en": "“Cineastas en Foco” at the Valdivia International Film Festival 2026, six short films"
    }
   },
   {
    "t": "Nathaniel Dorsky作品",
    "y": null,
    "set": {
-    "note": "选的是 Nathaniel Dorsky 的作品，不是某一部影片"
+    "kind": "dir",
+    "pn": "Nathaniel Dorsky",
+    "pn_en": "Nathaniel Dorsky",
+    "pi": "/dhJc7fXL8eQovtm6wMQb9cQZY7j.jpg",
+    "tg": "works"
    }
   },
   {
    "t": "带子雄狼系列",
    "y": null,
    "set": {
-    "note": "选的是《带子雄狼》系列（6 部）"
+    "db": "1308595",
+    "dbs": [
+     "1308595",
+     "1307278",
+     "1308028",
+     "1308152"
+    ],
+    "note": "这一条写的是系列，这里列出三隅研次执导的 4 部",
+    "note_en": "The pick names the series; these are the four films directed by Kenji Misumi"
    }
   },
   {
    "t": "lettres de cineastes",
    "y": null,
    "set": {
-    "note": "不是一部影片（导演书信类节目）"
+    "db": "5121845",
+    "note": "选的是节目里的“导演书信”（Lettres de cinéastes）单元",
+    "note_en": "The pick is the programme’s “Lettres de cinéastes” segment"
    }
   },
   {
    "t": "spots publicitaires",
    "y": null,
    "set": {
-    "note": "不是一部影片（广告片）"
+    "tg": "ads",
+    "note": "选的是广告片这一类，没有指明哪一支",
+    "note_en": "Commercials in general; none is named"
    }
   },
   {
    "t": "videos rocks",
    "y": null,
    "set": {
-    "note": "不是一部影片（音乐录像）"
+    "tg": "mv",
+    "note": "选的是摇滚音乐录像这一类，没有指明哪一支",
+    "note_en": "Rock music videos in general; none is named"
    }
   },
   {
    "t": "Averty (TV)",
    "y": null,
    "set": {
-    "note": "选的是 Averty 的电视作品"
+    "kind": "dir",
+    "pn": "让-克里斯托夫·阿韦尔蒂",
+    "pn_en": "Jean-Christophe Averty",
+    "pi": "/3B1u3bpQqjtHIdg1Z310347Fqsi.jpg",
+    "tg": "tvwork"
    }
   },
   {
    "t": "分为美国前五和法国电影前五",
    "y": null,
    "set": {
-    "note": "这一条是编辑的说明文字，不是影片"
+    "note": "原表这一行写的是说明文字，不是片名",
+    "note_en": "The source has a remark here, not a film title"
    }
   },
   {
@@ -24433,6 +26931,3435 @@
    "set": {
     "db": "1293929"
    }
+  },
+  {
+   "e": "Bill Krohn",
+   "y": "2000s",
+   "n": 6,
+   "set": {
+    "db": "33444860"
+   }
+  },
+  {
+   "e": "Joël Magny",
+   "y": 1992,
+   "n": 4,
+   "set": {
+    "db": "2209080"
+   }
+  },
+  {
+   "e": "Clélia Cohen",
+   "y": 1998,
+   "n": 6,
+   "set": {
+    "t": "单格屠龙/蛮山野侠",
+    "db": "1302046",
+    "dbs": [
+     "1302046",
+     "2363796"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Azalbert",
+   "y": 2002,
+   "n": 2,
+   "set": {
+    "db": "3236456",
+    "note": "原表写《入侵》（Emmanuel Bourdieu），但影片 2008 年才上映，年份对不上，待核实",
+    "note_en": "The film came out in 2008, later than this list; to be checked"
+   }
+  },
+  {
+   "e": "Nicolas Azalbert",
+   "y": 2019,
+   "n": 4,
+   "set": {
+    "db": "34482346"
+   }
+  },
+  {
+   "e": "Charlotte Garson",
+   "y": 2020,
+   "n": 10,
+   "set": {
+    "db": "34919114"
+   }
+  },
+  {
+   "e": "Claire Allouche",
+   "y": 2020,
+   "n": 6,
+   "set": {
+    "db": "34919114"
+   }
+  },
+  {
+   "e": "Raphaël Nieuwjaer",
+   "y": 2020,
+   "n": 8,
+   "set": {
+    "db": "34919114"
+   }
+  },
+  {
+   "e": "Antoine Thirion",
+   "y": 2005,
+   "n": 6,
+   "set": {
+    "db": "1423038"
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2018,
+   "n": 7,
+   "set": {
+    "db": "27617276"
+   }
+  },
+  {
+   "e": "Claire Allouche",
+   "y": 2020,
+   "n": 10,
+   "set": {
+    "db": "26775568"
+   }
+  },
+  {
+   "e": "Alice Leroy",
+   "y": 2020,
+   "n": 7,
+   "set": {
+    "db": "26775568"
+   }
+  },
+  {
+   "e": "Eva Markovits",
+   "y": 2023,
+   "n": 10,
+   "set": {
+    "db": "35802912"
+   }
+  },
+  {
+   "e": "Élodie Tamayo",
+   "y": 2025,
+   "n": 10,
+   "set": {
+    "db": "35346268"
+   }
+  },
+  {
+   "e": "Mathilde Grasset",
+   "y": 2025,
+   "n": 10,
+   "set": {
+    "db": "35346268"
+   }
+  },
+  {
+   "e": "Charlotte Garson",
+   "y": 2026,
+   "n": "sp",
+   "t": "重新征服 La reconquista",
+   "set": {
+    "db": "26846914"
+   }
+  },
+  {
+   "e": "Cédric Anger",
+   "y": 1999,
+   "n": 9,
+   "set": {
+    "db": "1307204"
+   }
+  },
+  {
+   "e": "Michel Mourlet",
+   "y": 1959,
+   "n": 6,
+   "set": {
+    "db": "5060569"
+   }
+  },
+  {
+   "e": "Robert Benayoun",
+   "y": 1964,
+   "n": 6,
+   "set": {
+    "db": "1470744"
+   }
+  },
+  {
+   "e": "Cédric Anger",
+   "y": 1996,
+   "n": 9,
+   "set": {
+    "db": "3584498"
+   }
+  },
+  {
+   "e": "Stéphane Delorme",
+   "y": 2001,
+   "n": 2,
+   "set": {
+    "db": "25799898"
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 1999,
+   "n": 2,
+   "set": {
+    "db": "10575618"
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 1999,
+   "n": 6,
+   "set": {
+    "db": "3059916"
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 1999,
+   "n": 9,
+   "set": {
+    "db": "5088320"
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2008,
+   "n": 7,
+   "set": {
+    "db": "5157865"
+   }
+  },
+  {
+   "e": "Nicolas Azalbert",
+   "y": 2002,
+   "n": 3,
+   "set": {
+    "db": "cx0009"
+   }
+  },
+  {
+   "e": "Antoine Thirion",
+   "y": 2010,
+   "n": 6,
+   "set": {
+    "db": "tm262132"
+   }
+  },
+  {
+   "e": "Cyril Neyrat",
+   "y": 2010,
+   "n": 3,
+   "set": {
+    "db": "tm262132"
+   }
+  },
+  {
+   "e": "Cyril Béghin",
+   "y": 2009,
+   "n": 3,
+   "set": {
+    "db": "tm521770"
+   }
+  },
+  {
+   "e": "Philippe Fauvel",
+   "y": 2026,
+   "n": "sp",
+   "t": "Le Silence du musicien",
+   "set": {
+    "db": "39088006"
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2010,
+   "n": 3,
+   "set": {
+    "t": "Notre Brecht&Biette",
+    "db": "cx0003",
+    "dbs": [
+     "cx0003",
+     "24815586"
+    ],
+    "note": "《比耶特》当时放映的是未完成的版本",
+    "note_en": "Biette was shown as a work in progress"
+   }
+  },
+  {
+   "e": "Georges Sadoul",
+   "y": 1964,
+   "n": 6,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "André Martin",
+   "y": 1964,
+   "n": 10,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "René Gilson",
+   "y": 1965,
+   "n": 3,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Stéphane Bouquet",
+   "y": 1998,
+   "n": 8,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Stéphane Delorme",
+   "y": 2000,
+   "n": 4,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Olivier Joyard",
+   "y": 1998,
+   "n": 4,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2002,
+   "n": 8,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2015,
+   "n": 6,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2017,
+   "n": 10,
+   "set": {
+    "note": "网上暂未查到对应的作品，待核实",
+    "note_en": "Not yet identified"
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "tg": "blank"
+   }
+  },
+  {
+   "e": "Vincent Ostria",
+   "y": 1990,
+   "n": 10,
+   "set": {
+    "tg": "blank"
+   }
+  },
+  {
+   "e": "Vincent Ostria",
+   "y": 1992,
+   "n": 10,
+   "set": {
+    "tg": "blank"
+   }
+  },
+  {
+   "e": "Jacques Morice",
+   "y": 1993,
+   "n": 10,
+   "set": {
+    "tg": "blank"
+   }
+  },
+  {
+   "e": "Laurent Roth",
+   "y": 1995,
+   "n": 1,
+   "set": {
+    "tg": "blank"
+   }
+  },
+  {
+   "e": "Jacques Doniol-Valcroze",
+   "y": 1954,
+   "n": 9,
+   "set": {
+    "t": "罗马假日/鲁滨逊漂流记",
+    "db": "1293839",
+    "dbs": [
+     "1293839",
+     "1401596"
+    ]
+   }
+  },
+  {
+   "e": "Pierre Braunberger",
+   "y": 1954,
+   "n": 10,
+   "set": {
+    "t": "愿嫁金龟婿/鲁滨逊漂流记/浪荡儿",
+    "db": "1297415",
+    "dbs": [
+     "1297415",
+     "1401596",
+     "1300779"
+    ]
+   }
+  },
+  {
+   "e": "Jacques Doniol-Valcroze",
+   "y": 1954,
+   "n": 10,
+   "set": {
+    "t": "归来的瓦西里博尔特尼科夫/红与黑",
+    "db": "4227141",
+    "dbs": [
+     "4227141",
+     "1641648"
+    ]
+   }
+  },
+  {
+   "e": "Robert Lachenay",
+   "y": 1954,
+   "n": 10,
+   "set": {
+    "t": "茶花女/蚂蚁雄兵",
+    "db": "5083463",
+    "dbs": [
+     "5083463",
+     "1950396"
+    ]
+   }
+  },
+  {
+   "e": "François Truffaut",
+   "y": 1954,
+   "n": 10,
+   "set": {
+    "t": "情海沧桑/Naufragé volontaire",
+    "db": "3063421",
+    "dbs": [
+     "3063421",
+     "cx0005"
+    ]
+   }
+  },
+  {
+   "e": "Jacques Aumont",
+   "y": 1968,
+   "n": 10,
+   "set": {
+    "t": "女巫/勾魂慑魄",
+    "db": "1764808",
+    "dbs": [
+     "1764808",
+     "1293858"
+    ]
+   }
+  },
+  {
+   "e": "Alain Bergala",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "邮差总按两次铃/柏林夏米索广场/海因里希",
+    "db": "1293855",
+    "dbs": [
+     "1293855",
+     "24747087",
+     "10521326"
+    ]
+   }
+  },
+  {
+   "e": "Pascal Bonitzer",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "美好时光/饥饿的岁月",
+    "db": "30128212",
+    "dbs": [
+     "30128212",
+     "1901901"
+    ]
+   }
+  },
+  {
+   "e": "Serge Le Péron",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "美国旅馆/沉默的怒吼/柏林夏米索广场",
+    "db": "1301663",
+    "dbs": [
+     "1301663",
+     "3381041",
+     "24747087"
+    ]
+   }
+  },
+  {
+   "e": "Jean Narboni",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "红影/大地的年纪/柏林夏米索广场",
+    "db": "4995728",
+    "dbs": [
+     "4995728",
+     "2061897",
+     "24747087"
+    ]
+   }
+  },
+  {
+   "e": "Guy-Patrick Sainderichin",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "美国旅馆/San Clemente/柏林夏米索广场",
+    "db": "1301663",
+    "dbs": [
+     "1301663",
+     "1468823",
+     "24747087"
+    ]
+   }
+  },
+  {
+   "e": "Louis Skorecki",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "罗拉/La pierre, l'eau/Eugénie de Franval",
+    "db": "1294129",
+    "dbs": [
+     "1294129",
+     "tm468358",
+     "25758633"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1981,
+   "n": 10,
+   "set": {
+    "t": "着魔/柏林夏米索广场/沉默的怒吼",
+    "db": "1297203",
+    "dbs": [
+     "1297203",
+     "24747087",
+     "3381041"
+    ]
+   }
+  },
+  {
+   "e": "Alain Bergala",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "De weg naar het zuiden/水手的三枚硬币/秘密的孩子/Outside In",
+    "db": "5050648",
+    "dbs": [
+     "5050648",
+     "1303537",
+     "1447040",
+     "5050791"
+    ]
+   }
+  },
+  {
+   "e": "Serge Daney",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "天云山传奇/月光/水手的三枚硬币",
+    "db": "1291864",
+    "dbs": [
+     "1291864",
+     "1471667",
+     "1303537"
+    ]
+   }
+  },
+  {
+   "e": "Serge Le Péron",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "秘密的孩子/水手的三枚硬币",
+    "db": "1447040",
+    "dbs": [
+     "1447040",
+     "1303537"
+    ]
+   }
+  },
+  {
+   "e": "Alain Philippon",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "天使/水手的三枚硬币",
+    "db": "1861167",
+    "dbs": [
+     "1861167",
+     "1303537"
+    ]
+   }
+  },
+  {
+   "e": "Guy-Patrick Sainderichin",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "熄灯号/金色的梦/胡越的故事",
+    "db": "1301413",
+    "dbs": [
+     "1301413",
+     "1298157",
+     "1471794"
+    ]
+   }
+  },
+  {
+   "e": "Louis Skorecki",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "尤利西斯/Outside in/L'escalier de la haine",
+    "db": "3275121",
+    "dbs": [
+     "3275121",
+     "5050791",
+     "tm468359"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "一个女人的身份证明/天云山传奇/降E调",
+    "db": "1358418",
+    "dbs": [
+     "1358418",
+     "1291864",
+     "3024658"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1982,
+   "n": 10,
+   "set": {
+    "t": "停止不动的时间/水手的三枚硬币/秘密的孩子",
+    "db": "2969014",
+    "dbs": [
+     "2969014",
+     "1303537",
+     "1447040"
+    ]
+   }
+  },
+  {
+   "e": "Alain Bergala",
+   "y": 1983,
+   "n": 10,
+   "set": {
+    "t": "受伤的男人/在白色的城市里/芬妮与亚历山大",
+    "db": "1995153",
+    "dbs": [
+     "1995153",
+     "3023854",
+     "1292784"
+    ]
+   }
+  },
+  {
+   "e": "Michel Chion",
+   "y": 1983,
+   "n": 10,
+   "set": {
+    "t": "楢山节考/马路天使/阿游小姐",
+    "db": "1296703",
+    "dbs": [
+     "1296703",
+     "1307708",
+     "1303601"
+    ]
+   }
+  },
+  {
+   "e": "Guy-Patrick Sainderichin",
+   "y": 1983,
+   "n": 10,
+   "set": {
+    "t": "Les petites guerres/Minuet/自由夜",
+    "db": "11612397",
+    "dbs": [
+     "11612397",
+     "5104914",
+     "1958472"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 1983,
+   "n": 10,
+   "set": {
+    "t": "战场上的快乐圣诞/录影带谋杀案/Kunku",
+    "db": "1303535",
+    "dbs": [
+     "1303535",
+     "1295276",
+     "5137313"
+    ]
+   }
+  },
+  {
+   "e": "Jacques Demy",
+   "y": 1983,
+   "n": 10,
+   "set": {
+    "t": "情杀案中案/西力传",
+    "db": "1300963",
+    "dbs": [
+     "1300963",
+     "1293846"
+    ]
+   }
+  },
+  {
+   "e": "Alain Bergala",
+   "y": 1984,
+   "n": 10,
+   "set": {
+    "t": "海盗/浮云/女神",
+    "db": "4238659",
+    "dbs": [
+     "4238659",
+     "1298870",
+     "2330175"
+    ]
+   }
+  },
+  {
+   "e": "Marc Chevrie",
+   "y": 1984,
+   "n": 10,
+   "set": {
+    "t": "Laisse béton/太空先锋",
+    "db": "34935057",
+    "dbs": [
+     "34935057",
+     "1293371"
+    ]
+   }
+  },
+  {
+   "e": "Olivier Assayas",
+   "y": 1985,
+   "n": 10,
+   "set": {
+    "t": "醋劲小鸡/犯罪元素/与陌生人共舞",
+    "db": "1420119",
+    "dbs": [
+     "1420119",
+     "1298734",
+     "1296604"
+    ]
+   }
+  },
+  {
+   "e": "Alain Philippon",
+   "y": 1987,
+   "n": 10,
+   "set": {
+    "t": "你不是我/李尔王",
+    "db": "3778121",
+    "dbs": [
+     "3778121",
+     "1790786"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Paul Fargier",
+   "y": 1987,
+   "n": 10,
+   "set": {
+    "t": "真事信不信/在撒旦的阳光下",
+    "db": "1307564",
+    "dbs": [
+     "1307564",
+     "1410735"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1987,
+   "n": 10,
+   "set": {
+    "t": "加里里的婚礼/葡萄牙式再见",
+    "db": "1763549",
+    "dbs": [
+     "1763549",
+     "1958482"
+    ]
+   }
+  },
+  {
+   "e": "Frédéric Strauss",
+   "y": 1988,
+   "n": 6,
+   "set": {
+    "t": "王子复仇新记/天堂孤影",
+    "db": "1424801",
+    "dbs": [
+     "1424801",
+     "1401894"
+    ]
+   }
+  },
+  {
+   "e": "Alain Philippon",
+   "y": 1988,
+   "n": 10,
+   "set": {
+    "t": "爵士乐手/Eden miseria",
+    "db": "1294214",
+    "dbs": [
+     "1294214",
+     "5114640"
+    ]
+   }
+  },
+  {
+   "e": "Frédéric Sabouraud",
+   "y": 1988,
+   "n": 10,
+   "set": {
+    "t": "女人韵事/爵士乐手",
+    "db": "1303526",
+    "dbs": [
+     "1303526",
+     "1294214"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1988,
+   "n": 10,
+   "set": {
+    "t": "3张26日的票/谁陷害了兔子罗杰",
+    "db": "1301951",
+    "dbs": [
+     "1301951",
+     "1297317"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1989,
+   "n": 1,
+   "set": {
+    "t": "赤色杀机/黑雨",
+    "db": "1433503",
+    "dbs": [
+     "1433503",
+     "1294867"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1989,
+   "n": 6,
+   "set": {
+    "t": "意外的旅客/为所应为",
+    "db": "1293736",
+    "dbs": [
+     "1293736",
+     "1293958"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1989,
+   "n": 8,
+   "set": {
+    "t": "赤色杀机/创业先锋",
+    "db": "1433503",
+    "dbs": [
+     "1433503",
+     "1296408"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1989,
+   "n": 9,
+   "set": {
+    "t": "我要回家/Domani accadrà",
+    "db": "1417485",
+    "dbs": [
+     "1417485",
+     "6850142"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1989,
+   "n": 10,
+   "set": {
+    "t": "极度空间/电影史",
+    "db": "1295834",
+    "dbs": [
+     "1295834",
+     "33451784"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Ostria",
+   "y": 1989,
+   "n": 10,
+   "set": {
+    "t": "倩女幽魂/棕榈滩的故事/医生的王国",
+    "db": "1297447",
+    "dbs": [
+     "1297447",
+     "1303417",
+     "5091999"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1989,
+   "n": 10,
+   "set": {
+    "t": "我要回家/冬天的孩子",
+    "db": "1417485",
+    "dbs": [
+     "1417485",
+     "3286816"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1989,
+   "n": 10,
+   "set": {
+    "t": "为所应为/雅巴/美国一号公路",
+    "db": "1293958",
+    "dbs": [
+     "1293958",
+     "1958491",
+     "2378099"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1989,
+   "n": 10,
+   "set": {
+    "t": "雅巴/倩女幽魂",
+    "db": "1958491",
+    "dbs": [
+     "1958491",
+     "1297447"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1990,
+   "n": 1,
+   "set": {
+    "t": "战士的荣誉/云遮星",
+    "db": "1460601",
+    "dbs": [
+     "1460601",
+     "1460605"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1990,
+   "n": 10,
+   "set": {
+    "t": "迷幻牛郎/越战创伤",
+    "db": "1292807",
+    "dbs": [
+     "1292807",
+     "1299034"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1990,
+   "n": 10,
+   "set": {
+    "t": "爵士风情/死亡与复活",
+    "db": "1303105",
+    "dbs": [
+     "1303105",
+     "1303518"
+    ]
+   }
+  },
+  {
+   "e": "Frédéric Sabouraud",
+   "y": 1990,
+   "n": 10,
+   "set": {
+    "t": "爵士风情/云遮星",
+    "db": "1303105",
+    "dbs": [
+     "1303105",
+     "1460605"
+    ]
+   }
+  },
+  {
+   "e": "Iannis Katsahnias",
+   "y": 1990,
+   "n": 10,
+   "set": {
+    "t": "生于七月四日/越战创伤",
+    "db": "1292874",
+    "dbs": [
+     "1292874",
+     "1299034"
+    ]
+   }
+  },
+  {
+   "e": "Laurence Giavarini",
+   "y": 1991,
+   "n": 7,
+   "set": {
+    "t": "金色的梦/明妮与莫斯科威兹",
+    "db": "1298157",
+    "dbs": [
+     "1298157",
+     "1297378"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1991,
+   "n": 10,
+   "set": {
+    "t": "惊爆点/终结者2",
+    "db": "1301161",
+    "dbs": [
+     "1301161",
+     "1291844"
+    ]
+   }
+  },
+  {
+   "e": "Joël Magny",
+   "y": 1991,
+   "n": 10,
+   "set": {
+    "t": "八月狂想曲/鹳鸟踟蹰",
+    "db": "1302619",
+    "dbs": [
+     "1302619",
+     "1302789"
+    ]
+   }
+  },
+  {
+   "e": "Camille Taboulay",
+   "y": 1991,
+   "n": 10,
+   "set": {
+    "t": "Un coeur qui bat/致命赌局",
+    "db": "tm162833",
+    "dbs": [
+     "tm162833",
+     "1296168"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1992,
+   "n": 6,
+   "set": {
+    "t": "微笑之屋/野兽之夜",
+    "db": "1303527",
+    "dbs": [
+     "1303527",
+     "1303473"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1992,
+   "n": 7,
+   "set": {
+    "t": "哨兵/情迷高跟鞋",
+    "db": "1293479",
+    "dbs": [
+     "1293479",
+     "1300953"
+    ]
+   }
+  },
+  {
+   "e": "Frédéric Strauss",
+   "y": 1992,
+   "n": 8,
+   "set": {
+    "t": "情迷高跟鞋/北方",
+    "db": "1300953",
+    "dbs": [
+     "1300953",
+     "1296711"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1992,
+   "n": 8,
+   "set": {
+    "t": "不可饶恕/错误行动",
+    "db": "1293566",
+    "dbs": [
+     "1293566",
+     "1305663"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1992,
+   "n": 9,
+   "set": {
+    "t": "首演之夜/Sabine",
+    "db": "1292768",
+    "dbs": [
+     "1292768",
+     "11526425"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1992,
+   "n": 10,
+   "set": {
+    "t": "妄想/阶梯下的恶魔",
+    "db": "1303474",
+    "dbs": [
+     "1303474",
+     "1293431"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1992,
+   "n": 10,
+   "set": {
+    "t": "不可饶恕/不速之客",
+    "db": "1293566",
+    "dbs": [
+     "1293566",
+     "1303582"
+    ]
+   }
+  },
+  {
+   "e": "Laurence Giavarini",
+   "y": 1992,
+   "n": 10,
+   "set": {
+    "t": "微笑之屋/金线/过客",
+    "db": "1303527",
+    "dbs": [
+     "1303527",
+     "2368758",
+     "1478142"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1992,
+   "n": 10,
+   "set": {
+    "t": "和天使一样肮脏/榅桲树阳光",
+    "db": "2065233",
+    "dbs": [
+     "2065233",
+     "1401529"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1993,
+   "n": 6,
+   "set": {
+    "t": "义勇特战队/亡命天涯",
+    "db": "1301093",
+    "dbs": [
+     "1301093",
+     "1297229"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1993,
+   "n": 8,
+   "set": {
+    "t": "午夜猎物/土拨鼠之日",
+    "db": "1297175",
+    "dbs": [
+     "1297175",
+     "1300613"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1993,
+   "n": 9,
+   "set": {
+    "t": "坏中尉/Justinien Trouve",
+    "db": "1293494",
+    "dbs": [
+     "1293494",
+     "3266846"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1993,
+   "n": 10,
+   "set": {
+    "t": "午夜猎物/土拨鼠之日",
+    "db": "1297175",
+    "dbs": [
+     "1297175",
+     "1300613"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1993,
+   "n": 10,
+   "set": {
+    "t": "午夜猎物/土拨鼠之日/幻影英雄",
+    "db": "1297175",
+    "dbs": [
+     "1297175",
+     "1300613",
+     "1300343"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1993,
+   "n": 10,
+   "set": {
+    "t": "无声国度/Grand bonheur",
+    "db": "1428371",
+    "dbs": [
+     "1428371",
+     "5112376"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1993,
+   "n": 10,
+   "set": {
+    "t": "特沃塔和我/午夜喧哗",
+    "db": "1958501",
+    "dbs": [
+     "1958501",
+     "2065234"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1994,
+   "n": 2,
+   "set": {
+    "t": "美国回老家/难以入眠",
+    "db": "1764357",
+    "dbs": [
+     "1764357",
+     "1429124"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1994,
+   "n": 3,
+   "set": {
+    "t": "难以入眠/美国回老家",
+    "db": "1429124",
+    "dbs": [
+     "1429124",
+     "1764357"
+    ]
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": 1994,
+   "n": 3,
+   "set": {
+    "t": "难以入眠/美国回老家",
+    "db": "1429124",
+    "dbs": [
+     "1429124",
+     "1764357"
+    ]
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": 1994,
+   "n": 5,
+   "set": {
+    "t": "圣女贞德/发自内心",
+    "db": "1957964",
+    "dbs": [
+     "1957964",
+     "1765328",
+     "5111685"
+    ]
+   }
+  },
+  {
+   "e": "Frédéric Strauss",
+   "y": 1994,
+   "n": 6,
+   "set": {
+    "t": "基卡/我行我素",
+    "db": "1299457",
+    "dbs": [
+     "1299457",
+     "26694380"
+    ]
+   }
+  },
+  {
+   "e": "Camille Nevers",
+   "y": 1994,
+   "n": 8,
+   "set": {
+    "t": "战地新闻史/悲哀和怜悯",
+    "db": "1766011",
+    "dbs": [
+     "1766011",
+     "1295073"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1994,
+   "n": 9,
+   "set": {
+    "t": "亡命之徒/天生杀人狂",
+    "db": "1293328",
+    "dbs": [
+     "1293328",
+     "1292229"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Bouquet",
+   "y": 1994,
+   "n": 9,
+   "set": {
+    "t": "辛德勒的名单/情枭的黎明",
+    "db": "1295124",
+    "dbs": [
+     "1295124",
+     "1292646"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1994,
+   "n": 10,
+   "set": {
+    "t": "露没有说不/爱情万岁/独立时代",
+    "db": "5111513",
+    "dbs": [
+     "5111513",
+     "1296370",
+     "1304476"
+    ]
+   }
+  },
+  {
+   "e": "Nicolas Saada",
+   "y": 1994,
+   "n": 10,
+   "set": {
+    "t": "橄榄树下的情人/最危险的人",
+    "db": "1303465",
+    "dbs": [
+     "1303465",
+     "5059435"
+    ]
+   }
+  },
+  {
+   "e": "Camille Taboulay",
+   "y": 1994,
+   "n": 10,
+   "set": {
+    "t": "黑天使/告别有情天",
+    "db": "2123422",
+    "dbs": [
+     "2123422",
+     "1293004"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Vatrican",
+   "y": 1994,
+   "n": 10,
+   "set": {
+    "t": "圣诞夜惊魂/橄榄树下的情人",
+    "db": "1297131",
+    "dbs": [
+     "1297131",
+     "1303465"
+    ]
+   }
+  },
+  {
+   "e": "Jacques Morice",
+   "y": 1994,
+   "n": 10,
+   "set": {
+    "t": "生死时速/亡命之徒",
+    "db": "1293167",
+    "dbs": [
+     "1293167",
+     "1293328"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1995,
+   "n": 5,
+   "set": {
+    "t": "猛鬼街7/战栗黑洞",
+    "db": "1297010",
+    "dbs": [
+     "1297010",
+     "1303460"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Marc Lalanne",
+   "y": 1995,
+   "n": 6,
+   "set": {
+    "t": "爱情万岁/重庆森林",
+    "db": "1296370",
+    "dbs": [
+     "1296370",
+     "1291999"
+    ]
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": 1995,
+   "n": 7,
+   "set": {
+    "t": "遭诅咒的村庄/猛鬼街7",
+    "db": "1296696",
+    "dbs": [
+     "1296696",
+     "1297010"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1995,
+   "n": 10,
+   "set": {
+    "t": "生死不离/Jeunes Lumieres",
+    "db": "3527448",
+    "dbs": [
+     "3527448",
+     "tm817273"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1995,
+   "n": 10,
+   "set": {
+    "t": "怒火青春/地下",
+    "db": "1306449",
+    "dbs": [
+     "1306449",
+     "1292206"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Bouquet",
+   "y": 1995,
+   "n": 10,
+   "set": {
+    "t": "État des lieux/生死不离",
+    "db": "5110331",
+    "dbs": [
+     "5110331",
+     "3527448"
+    ]
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": 1995,
+   "n": 10,
+   "set": {
+    "t": "72小时生死线/蓝调牛仔妹",
+    "db": "1300607",
+    "dbs": [
+     "1300607",
+     "1301607"
+    ]
+   }
+  },
+  {
+   "e": "Laurent Roth",
+   "y": 1995,
+   "n": 10,
+   "set": {
+    "t": "请忘记我/怒火青春",
+    "db": "1958509",
+    "dbs": [
+     "1958509",
+     "1306449"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Bouquet",
+   "y": 1996,
+   "n": 10,
+   "set": {
+    "t": "我的性生活/昨晚没做爱",
+    "db": "1421891",
+    "dbs": [
+     "1421891",
+     "2975895"
+    ]
+   }
+  },
+  {
+   "e": "Marie-Anne Guérin",
+   "y": 1996,
+   "n": 10,
+   "set": {
+    "t": "园游会/路一直走",
+    "db": "1306280",
+    "dbs": [
+     "1306280",
+     "5109571"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Ostria",
+   "y": 1997,
+   "n": 5,
+   "set": {
+    "t": "心电/卡依哈",
+    "db": "3912083",
+    "dbs": [
+     "3912083",
+     "2307708"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1997,
+   "n": 10,
+   "set": {
+    "t": "绝色惊狂/第五等级",
+    "db": "1296233",
+    "dbs": [
+     "1296233",
+     "3170384"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1997,
+   "n": 10,
+   "set": {
+    "t": "第七天堂/春光乍泄",
+    "db": "1444591",
+    "dbs": [
+     "1444591",
+     "1292679"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Marc Lalanne",
+   "y": 1997,
+   "n": 10,
+   "set": {
+    "t": "南国再见，南国/看海",
+    "db": "1303458",
+    "dbs": [
+     "1303458",
+     "1303315"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Ostria",
+   "y": 1997,
+   "n": 10,
+   "set": {
+    "t": "惊声尖叫/奇异小子",
+    "db": "1301630",
+    "dbs": [
+     "1301630",
+     "1302614"
+    ]
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1998,
+   "n": 1,
+   "set": {
+    "t": "沉寂的往事/孤独人类之声/母与子",
+    "db": "1307512",
+    "dbs": [
+     "1307512",
+     "1844202",
+     "1304870"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "t": "苏/蛇眼",
+    "db": "1437755",
+    "dbs": [
+     "1437755",
+     "1298354"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "t": "X圣治/生存执照",
+    "db": "1304665",
+    "dbs": [
+     "1304665",
+     "1297160"
+    ]
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "t": "东京之眼/晶兵总动员",
+    "db": "1417914",
+    "dbs": [
+     "1417914",
+     "1296275"
+    ]
+   }
+  },
+  {
+   "e": "Clélia Cohen",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "t": "东京之眼/骨未成灰",
+    "db": "1417914",
+    "dbs": [
+     "1417914",
+     "1768144"
+    ]
+   }
+  },
+  {
+   "e": "Gabrielle Hachard",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "t": "电影史/课间休息",
+    "db": "33451784",
+    "dbs": [
+     "33451784",
+     "1763693"
+    ]
+   }
+  },
+  {
+   "e": "David Vasse",
+   "y": 1998,
+   "n": 10,
+   "set": {
+    "t": "不安/Les années lycée: Petites",
+    "db": "1780558",
+    "dbs": [
+     "1780558",
+     "5095221"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1999,
+   "n": 8,
+   "set": {
+    "t": "我不想回家/随风而逝",
+    "db": "1294520",
+    "dbs": [
+     "1294520",
+     "1303444"
+    ]
+   }
+  },
+  {
+   "e": "Olivier Joyard",
+   "y": 1999,
+   "n": 8,
+   "set": {
+    "t": "生活不会吓到我/纽约重案组",
+    "db": "3888714",
+    "dbs": [
+     "3888714",
+     "2039681"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1999,
+   "n": 9,
+   "set": {
+    "t": "大开眼戒/史崔特先生的故事",
+    "db": "1300275",
+    "dbs": [
+     "1300275",
+     "1298506"
+    ]
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "生活不会吓到我/维纳斯美容院",
+    "db": "3888714",
+    "dbs": [
+     "3888714",
+     "1304259"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "苦难/阴沉",
+    "db": "1292575",
+    "dbs": [
+     "1292575",
+     "3249933"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "上帝的婚礼/小猪宝贝2",
+    "db": "1303455",
+    "dbs": [
+     "1303455",
+     "1293648"
+    ]
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "新玫瑰旅馆/宝拉X/未麻的部屋",
+    "db": "1293382",
+    "dbs": [
+     "1293382",
+     "1302907",
+     "1395091"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Bouquet",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "东方西方/水牛城66",
+    "db": "1303016",
+    "dbs": [
+     "1303016",
+     "1297311"
+    ]
+   }
+  },
+  {
+   "e": "Olivier Joyard",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "迫切的任务/Fin d'été",
+    "db": "1296415",
+    "dbs": [
+     "1296415",
+     "5092774"
+    ]
+   }
+  },
+  {
+   "e": "Jérôme Larcher",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "人面兽心/监狱风云",
+    "db": "1785204",
+    "dbs": [
+     "1785204",
+     "1418477"
+    ]
+   }
+  },
+  {
+   "e": "Baptiste Piégay",
+   "y": 1999,
+   "n": 10,
+   "set": {
+    "t": "西西里岛/新玫瑰旅馆",
+    "db": "1303446",
+    "dbs": [
+     "1303446",
+     "1293382"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Marc Lalanne",
+   "y": "1990s",
+   "n": 8,
+   "set": {
+    "t": "我最爱的季节/野芦苇",
+    "db": "1297539",
+    "dbs": [
+     "1297539",
+     "1296049"
+    ]
+   }
+  },
+  {
+   "e": "Jérôme Larcher",
+   "y": "1990s",
+   "n": 8,
+   "set": {
+    "t": "特沃塔和我/双峰：与火同行",
+    "db": "1958501",
+    "dbs": [
+     "1958501",
+     "1303472"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": "1990s",
+   "n": 9,
+   "set": {
+    "t": "南国再见，南国/河流",
+    "db": "1303458",
+    "dbs": [
+     "1303458",
+     "1303456"
+    ]
+   }
+  },
+  {
+   "e": "Jérôme Larcher",
+   "y": "1990s",
+   "n": 9,
+   "set": {
+    "t": "土拨鼠之日/完美的世界",
+    "db": "1300613",
+    "dbs": [
+     "1300613",
+     "1300992"
+    ]
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": "1990s",
+   "n": 10,
+   "set": {
+    "t": "双峰：与火同行/天鹅绒金矿",
+    "db": "1303472",
+    "dbs": [
+     "1303472",
+     "1294136"
+    ]
+   }
+  },
+  {
+   "e": "Olivier Joyard",
+   "y": "1990s",
+   "n": 10,
+   "set": {
+    "t": "土拨鼠之日/变脸",
+    "db": "1300613",
+    "dbs": [
+     "1300613",
+     "1292659"
+    ]
+   }
+  },
+  {
+   "e": "Jérôme Larcher",
+   "y": "1990s",
+   "n": 10,
+   "set": {
+    "t": "美国回老家/随风而逝",
+    "db": "1764357",
+    "dbs": [
+     "1764357",
+     "1303444"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 2000,
+   "n": 10,
+   "set": {
+    "t": "玩具总动员2/处女心经",
+    "db": "1291574",
+    "dbs": [
+     "1291574",
+     "1308101"
+    ]
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": 2000,
+   "n": 10,
+   "set": {
+    "t": "一个头两个大/霹雳娇娃/女高怪谈2",
+    "db": "1293899",
+    "dbs": [
+     "1293899",
+     "1293258",
+     "1307146"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 2000,
+   "n": 10,
+   "set": {
+    "t": "军中禁恋/Tabou",
+    "db": "1306791",
+    "dbs": [
+     "1306791",
+     "tm977"
+    ]
+   }
+  },
+  {
+   "e": "Olivier Joyard",
+   "y": 2000,
+   "n": 10,
+   "set": {
+    "t": "霹雳娇娃/处女心经",
+    "db": "1293258",
+    "dbs": [
+     "1293258",
+     "1308101"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Bouquet",
+   "y": 2000,
+   "n": 10,
+   "set": {
+    "t": "情感的宿命/不义之徒",
+    "db": "1300569",
+    "dbs": [
+     "1300569",
+     "1998155"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "旺妲的房间/广岛别恋",
+    "db": "1829859",
+    "dbs": [
+     "1829859",
+     "1301276"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "人工智能/日烦夜烦",
+    "db": "1302827",
+    "dbs": [
+     "1302827",
+     "1303378"
+    ]
+   }
+  },
+  {
+   "e": "Hélène Frappat",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "去了解/日烦夜烦/Fifi Martingale/前进天堂",
+    "db": "1296994",
+    "dbs": [
+     "1296994",
+     "1303378",
+     "5132722",
+     "2225423"
+    ]
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "惊惧圣诞/横行霸道",
+    "db": "1297215",
+    "dbs": [
+     "1297215",
+     "1300543"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Marc Lalanne",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "心灵访客/loft story",
+    "db": "1301172",
+    "dbs": [
+     "1301172",
+     "tmtv5650"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Jousse",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "我要回家/我们一起游荡在夜的黑暗中",
+    "db": "1297155",
+    "dbs": [
+     "1297155",
+     "1758475"
+    ]
+   }
+  },
+  {
+   "e": "Jérôme Larcher",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "我要回家/loft story",
+    "db": "1297155",
+    "dbs": [
+     "1297155",
+     "tmtv5650"
+    ]
+   }
+  },
+  {
+   "e": "Baptiste Piégay",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "我要回家/浩劫之后其二：索比堡",
+    "db": "1297155",
+    "dbs": [
+     "1297155",
+     "1307515"
+    ]
+   }
+  },
+  {
+   "e": "Franck Nouchi",
+   "y": 2001,
+   "n": 10,
+   "set": {
+    "t": "儿子的房间/漂流海龟岛",
+    "db": "1306524",
+    "dbs": [
+     "1306524",
+     "4751647"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 2002,
+   "n": 3,
+   "set": {
+    "t": "测不准原理/追忆童年往事",
+    "db": "1302855",
+    "dbs": [
+     "1302855",
+     "1307304"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2002,
+   "n": 5,
+   "set": {
+    "t": "拳王阿里/十段生命的律动",
+    "db": "1305671",
+    "dbs": [
+     "1305671",
+     "1300911"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2002,
+   "n": 10,
+   "set": {
+    "t": "黑鹰坠落/人民公敌",
+    "db": "1291824",
+    "dbs": [
+     "1291824",
+     "1295889"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 2002,
+   "n": 10,
+   "set": {
+    "t": "蛇蝎美人/天才一族/生活的发现/Mansion by the Lake",
+    "db": "1307852",
+    "dbs": [
+     "1307852",
+     "1306031",
+     "1305561",
+     "5234708"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 2002,
+   "n": 10,
+   "set": {
+    "t": "祝福/少数派报告/寂静岭2",
+    "db": "1307997",
+    "dbs": [
+     "1307997",
+     "1297689",
+     "cx0002"
+    ]
+   }
+  },
+  {
+   "e": "Erwan Higuinen",
+   "y": 2002,
+   "n": 10,
+   "set": {
+    "t": "玛丽乔的两个情人/Mama Aloko",
+    "db": "1307536",
+    "dbs": [
+     "1307536",
+     "34898281"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Marc Lalanne",
+   "y": 2002,
+   "n": 10,
+   "set": {
+    "t": "色情电影院/人工智能/loft story 2",
+    "db": "1427298",
+    "dbs": [
+     "1427298",
+     "1302827",
+     "tmtv5650"
+    ],
+    "note": "《Loft Story》选的是第二季",
+    "note_en": "Season 2 of Loft Story"
+   }
+  },
+  {
+   "e": "Jérôme Larcher",
+   "y": 2002,
+   "n": 10,
+   "set": {
+    "t": "玛丽乔的两个情人/Mods",
+    "db": "1307536",
+    "dbs": [
+     "1307536",
+     "4893374"
+    ]
+   }
+  },
+  {
+   "e": "Emmanuel Burdeau",
+   "y": 2004,
+   "n": 7,
+   "set": {
+    "t": "内心戏中戏/国王与王后",
+    "db": "1394080",
+    "dbs": [
+     "1394080",
+     "1437165"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Delorme",
+   "y": 2004,
+   "n": 10,
+   "set": {
+    "t": "重生/Danav/隧道",
+    "db": "1308765",
+    "dbs": [
+     "1308765",
+     "1981225"
+    ],
+    "also": [
+     "Danav"
+    ],
+    "note": "《Danav》暂未查到是哪部影片，待核实",
+    "note_en": "“Danav” not yet identified"
+   }
+  },
+  {
+   "e": "Jean-Philippe Tessé",
+   "y": 2004,
+   "n": 10,
+   "set": {
+    "t": "再会/你值得什么/茶之味",
+    "db": "1440126",
+    "dbs": [
+     "1440126",
+     "4315844",
+     "1309079"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2004,
+   "n": 10,
+   "set": {
+    "t": "迷失东京/西瓜皮梦之船",
+    "db": "1291835",
+    "dbs": [
+     "1291835",
+     "1416965"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Michel Frodon",
+   "y": 2004,
+   "n": 10,
+   "set": {
+    "t": "热带疾病/神秘村",
+    "db": "1414808",
+    "dbs": [
+     "1414808",
+     "1309153"
+    ]
+   }
+  },
+  {
+   "e": "Mia Hansen-Løve",
+   "y": 2004,
+   "n": 10,
+   "set": {
+    "t": "再见，长夜/咖啡时光",
+    "db": "1308550",
+    "dbs": [
+     "1308550",
+     "1310166"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Philippe Tessé",
+   "y": 2005,
+   "n": 10,
+   "set": {
+    "t": "灰熊人/三分之一的眼睛",
+    "db": "1422951",
+    "dbs": [
+     "1422951",
+     "1958656"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 2005,
+   "n": 10,
+   "set": {
+    "t": "玛丽/绝望的主妇",
+    "db": "1453105",
+    "dbs": [
+     "1453105",
+     "1337286"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2005,
+   "n": 10,
+   "set": {
+    "t": "夏日之恋/三分之一的眼睛",
+    "db": "1394469",
+    "dbs": [
+     "1394469",
+     "1958656"
+    ]
+   }
+  },
+  {
+   "e": "Charlotte Garson",
+   "y": 2005,
+   "n": 10,
+   "set": {
+    "t": "最好的时光/三分之一的眼睛",
+    "db": "1421809",
+    "dbs": [
+     "1421809",
+     "1958656"
+    ]
+   }
+  },
+  {
+   "e": "Emmanuel Burdeau",
+   "y": 2005,
+   "n": 10,
+   "set": {
+    "t": "最好的时光/世界",
+    "db": "1421809",
+    "dbs": [
+     "1421809",
+     "1309087"
+    ]
+   }
+  },
+  {
+   "e": "Sylvain Coumoul",
+   "y": 2005,
+   "n": 10,
+   "set": {
+    "t": "偷心/小芭舒",
+    "db": "1308974",
+    "dbs": [
+     "1308974",
+     "1308105"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2006,
+   "n": 1,
+   "set": {
+    "t": "心之归属/汉江怪物",
+    "db": "1842721",
+    "dbs": [
+     "1842721",
+     "1763134"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2006,
+   "n": 10,
+   "set": {
+    "t": "断背山/无休",
+    "db": "1418834",
+    "dbs": [
+     "1418834",
+     "26313798"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2007,
+   "n": 10,
+   "set": {
+    "t": "我在伊朗长大/水仙花开",
+    "db": "1962116",
+    "dbs": [
+     "1962116",
+     "2063533"
+    ]
+   }
+  },
+  {
+   "e": "Cyril Neyrat",
+   "y": 2007,
+   "n": 10,
+   "set": {
+    "t": "Profit Motive and the Whispering Wind/婚礼大导",
+    "db": "3325209",
+    "dbs": [
+     "3325209",
+     "2025250"
+    ]
+   }
+  },
+  {
+   "e": "Stéphane Delorme",
+   "y": 2008,
+   "n": 8,
+   "set": {
+    "t": "头号公敌/情迷恋战",
+    "db": "3199971",
+    "dbs": [
+     "3199971",
+     "2170498"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Philippe Tessé",
+   "y": 2008,
+   "n": 8,
+   "set": {
+    "t": "海边的女人/夜与日",
+    "db": "1853749",
+    "dbs": [
+     "1853749",
+     "2969891"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Philippe Tessé",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "安达鲁西亚/骑士酒店/极速赛车手",
+    "db": "3058452",
+    "dbs": [
+     "3058452",
+     "2264404",
+     "1939761"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "蝙蝠侠：黑暗骑士/扫帚变金鱼",
+    "db": "1851857",
+    "dbs": [
+     "1851857",
+     "3337832"
+    ]
+   }
+  },
+  {
+   "e": "Élisabeth Lequeret",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "机器人总动员/加州公司镇",
+    "db": "2131459",
+    "dbs": [
+     "2131459",
+     "20452886"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "科洛弗档案/建筑进行时",
+    "db": "2144242",
+    "dbs": [
+     "2144242",
+     "2149149"
+    ]
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "属于我们的圣诞节/学徒",
+    "db": "2044081",
+    "dbs": [
+     "2044081",
+     "3203309"
+    ]
+   }
+  },
+  {
+   "e": "Charlotte Garson",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "踽踽巴黎/劳拉·蒙特斯",
+    "db": "2148332",
+    "dbs": [
+     "2148332",
+     "1293401"
+    ]
+   }
+  },
+  {
+   "e": "Emmanuel Burdeau",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "王牌制片家/L’Heure du Berger",
+    "db": "1903381",
+    "dbs": [
+     "1903381",
+     "35371586"
+    ]
+   }
+  },
+  {
+   "e": "Christophe Beney",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "迷雾/东京奏鸣曲",
+    "db": "1945330",
+    "dbs": [
+     "1945330",
+     "2032143"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Michel Frodon",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "属于我们的圣诞节/摩登生活/她心底的世界",
+    "db": "2044081",
+    "dbs": [
+     "2044081",
+     "2133469",
+     "3181782"
+    ]
+   }
+  },
+  {
+   "e": "Arnaud Macé",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "我是传奇/阿蒂米德的膝盖",
+    "db": "1820156",
+    "dbs": [
+     "1820156",
+     "3394793"
+    ]
+   }
+  },
+  {
+   "e": "Ludovic Lamant",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "踽踽巴黎/正在上演",
+    "db": "2148332",
+    "dbs": [
+     "2148332",
+     "3060606"
+    ]
+   }
+  },
+  {
+   "e": "Cyril Neyrat",
+   "y": 2008,
+   "n": 10,
+   "set": {
+    "t": "国民的诞生/L’Heure du Berger",
+    "db": "1885141",
+    "dbs": [
+     "1885141",
+     "35371586"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2009,
+   "n": 10,
+   "set": {
+    "t": "拆弹部队/卡丹加业务/L'absence",
+    "db": "2028645",
+    "dbs": [
+     "2028645",
+     "4210507",
+     "4210509"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 2009,
+   "n": 10,
+   "set": {
+    "t": "逃亡大王/我孩子们的父亲",
+    "db": "3444372",
+    "dbs": [
+     "3444372",
+     "3443397"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2009,
+   "n": 10,
+   "set": {
+    "t": "由纪与妮娜/le streghe/冒险/明亮的星/rouge nowa huta",
+    "db": "3068214",
+    "dbs": [
+     "3068214",
+     "3671367",
+     "3196057",
+     "2072848",
+     "cx0006"
+    ]
+   }
+  },
+  {
+   "e": "Charlotte Garson",
+   "y": 2009,
+   "n": 10,
+   "set": {
+    "t": "征服/负海拔",
+    "db": "3190766",
+    "dbs": [
+     "3190766",
+     "3195597"
+    ]
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": "2000s",
+   "n": 10,
+   "set": {
+    "t": "神秘村/家族情仇",
+    "db": "1309153",
+    "dbs": [
+     "1309153",
+     "1297805"
+    ]
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": "2000s",
+   "n": 10,
+   "set": {
+    "t": "金发奇女/征服/一一",
+    "db": "2075412",
+    "dbs": [
+     "2075412",
+     "3190766",
+     "1292434"
+    ]
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": "2000s",
+   "n": 10,
+   "set": {
+    "t": "三峡好人/另一边",
+    "db": "1872133",
+    "dbs": [
+     "1872133",
+     "1307538"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2010,
+   "n": 4,
+   "set": {
+    "t": "电影社会主义/未来引力",
+    "db": "3743039",
+    "dbs": [
+     "3743039",
+     "6057762"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2010,
+   "n": 8,
+   "set": {
+    "t": "玉熙的电影/夏夏夏",
+    "db": "4910868",
+    "dbs": [
+     "4910868",
+     "3789917"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2010,
+   "n": 9,
+   "set": {
+    "t": "合法副本/影子写手",
+    "db": "2973543",
+    "dbs": [
+     "2973543",
+     "3120852"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Philippe Tessé",
+   "y": 2010,
+   "n": 10,
+   "set": {
+    "t": "警察，形容词/来临的一天",
+    "db": "3692298",
+    "dbs": [
+     "3692298",
+     "5270859"
+    ]
+   }
+  },
+  {
+   "e": "Joachim Lepastier",
+   "y": 2010,
+   "n": 10,
+   "set": {
+    "t": "橡皮轮胎杀手/身至所想",
+    "db": "4813645",
+    "dbs": [
+     "4813645",
+     "4069058"
+    ]
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 2010,
+   "n": 10,
+   "set": {
+    "t": "大爆炸/广告狂人",
+    "db": "4082227",
+    "dbs": [
+     "4082227",
+     "3807886"
+    ]
+   }
+  },
+  {
+   "e": "Cyril Béghin",
+   "y": 2010,
+   "n": 10,
+   "set": {
+    "t": "绝命毒师/temps mort",
+    "db": "4256328",
+    "dbs": [
+     "4256328",
+     "tm766438"
+    ]
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2010,
+   "n": 10,
+   "set": {
+    "t": "玩具总动员3/来临的一天",
+    "db": "1858711",
+    "dbs": [
+     "1858711",
+     "5270859"
+    ]
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": 2010,
+   "n": 10,
+   "set": {
+    "t": "社交网络/舞出我人生3",
+    "db": "3205624",
+    "dbs": [
+     "3205624",
+     "3000078"
+    ]
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": 2011,
+   "n": 1,
+   "set": {
+    "t": "米克的近路/安吉里卡奇遇",
+    "db": "4067195",
+    "dbs": [
+     "4067195",
+     "3287715"
+    ]
+   }
+  },
+  {
+   "e": "Antoine Thirion",
+   "y": 2011,
+   "n": 10,
+   "set": {
+    "t": "黑天鹅/妓院里的回忆",
+    "db": "1978709",
+    "dbs": [
+     "1978709",
+     "4995665"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2012,
+   "n": 1,
+   "set": {
+    "t": "待解救的少女/我还没死",
+    "db": "5342818",
+    "dbs": [
+     "5342818",
+     "3747362"
+    ]
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": 2012,
+   "n": 1,
+   "set": {
+    "t": "地球最末日/戈戈舞的故事",
+    "db": "5323980",
+    "dbs": [
+     "5323980",
+     "2056667"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2014,
+   "n": 2,
+   "set": {
+    "t": "欢迎来到纽约/帕索里尼",
+    "db": "21618995",
+    "dbs": [
+     "21618995",
+     "21244507"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2014,
+   "n": 3,
+   "set": {
+    "t": "泽西男孩/美国狙击手",
+    "db": "20497905",
+    "dbs": [
+     "20497905",
+     "21263666"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2014,
+   "n": 5,
+   "set": {
+    "t": "再见语言/河堤上的白夜",
+    "db": "10465148",
+    "dbs": [
+     "10465148",
+     "25957525"
+    ]
+   }
+  },
+  {
+   "e": "Fernando Ganzo",
+   "y": 2014,
+   "n": 10,
+   "set": {
+    "t": "明日边缘/欲罢还休",
+    "db": "4746257",
+    "dbs": [
+     "4746257",
+     "25795801"
+    ]
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": 2019,
+   "n": 10,
+   "set": {
+    "t": "南方码头/骡子",
+    "db": "33444754",
+    "dbs": [
+     "33444754",
+     "30135113"
+    ]
+   }
+  },
+  {
+   "e": "Claire Allouche",
+   "y": 2025,
+   "n": 8,
+   "set": {
+    "t": "只是再见/心头一颤",
+    "db": "36857189",
+    "dbs": [
+     "36857189",
+     "36285604"
+    ]
+   }
+  },
+  {
+   "e": "Élodie Tamayo",
+   "y": 2022,
+   "n": 6,
+   "was": "1424334",
+   "set": {
+    "db": "27124451"
+   }
+  },
+  {
+   "e": "Olivia Cooper-Hadjian",
+   "y": 2022,
+   "n": 8,
+   "was": "1424334",
+   "set": {
+    "db": "27124451"
+   }
+  },
+  {
+   "e": "Louis Seguin",
+   "y": 2022,
+   "n": 8,
+   "was": "1424334",
+   "set": {
+    "db": "27124451"
+   }
+  },
+  {
+   "e": "Hervé Aubron",
+   "y": 2022,
+   "n": 10,
+   "was": "1424334",
+   "set": {
+    "db": "27124451"
+   }
+  },
+  {
+   "e": "Marcos Uzal",
+   "y": 2025,
+   "n": 2,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Mathilde Grasset",
+   "y": 2025,
+   "n": 2,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Jean-Marie Samocki",
+   "y": 2025,
+   "n": 4,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Olivia Cooper-Hadjian",
+   "y": 2025,
+   "n": 5,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2025,
+   "n": 6,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Charlotte Garson",
+   "y": 2025,
+   "n": 7,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Claire Allouche",
+   "y": 2025,
+   "n": 7,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Pierre Eugène",
+   "y": 2025,
+   "n": 7,
+   "was": "1389923",
+   "set": {
+    "db": "36597093"
+   }
+  },
+  {
+   "e": "Jean-Sébastien Chauvin",
+   "y": 2019,
+   "n": 7,
+   "was": "1293381",
+   "set": {
+    "db": "30271221"
+   }
+  },
+  {
+   "e": "Ariel Schweitzer",
+   "y": 2019,
+   "n": 7,
+   "was": "1293381",
+   "set": {
+    "db": "30271221"
+   }
+  },
+  {
+   "e": "Camille Bui",
+   "y": 2019,
+   "n": 2,
+   "was": "1293381",
+   "set": {
+    "db": "30271221"
+   }
+  },
+  {
+   "e": "Élisabeth Lequeret",
+   "y": 2008,
+   "n": 9,
+   "was": "1926636",
+   "set": {
+    "db": "2133469"
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2008,
+   "n": 4,
+   "was": "1926636",
+   "set": {
+    "db": "2133469"
+   }
+  },
+  {
+   "e": "Serge Toubiana",
+   "y": 1985,
+   "n": 8,
+   "was": "6726382",
+   "set": {
+    "db": "1293589"
+   }
+  },
+  {
+   "e": "Alain Bergala",
+   "y": 1985,
+   "n": 8,
+   "was": "6726382",
+   "set": {
+    "db": "1293589"
+   }
+  },
+  {
+   "e": "Frédéric Strauss",
+   "y": 1993,
+   "n": 8,
+   "was": "1298354",
+   "set": {
+    "db": "1302065"
+   }
+  },
+  {
+   "e": "Ariel Schweitzer",
+   "y": 2013,
+   "n": 5,
+   "was": "24525283",
+   "set": {
+    "db": "11500300"
+   }
+  },
+  {
+   "e": "Emmanuel Burdeau",
+   "y": 2007,
+   "n": 6,
+   "was": "2032143",
+   "set": {
+    "db": "1870250"
+   }
+  },
+  {
+   "e": "Antoine de Baecque",
+   "y": 1988,
+   "n": 1,
+   "was": "1299236",
+   "set": {
+    "db": "1299857"
+   }
+  },
+  {
+   "e": "Frédéric Sabouraud",
+   "y": 1987,
+   "n": 8,
+   "was": "1299236",
+   "set": {
+    "db": "1299857"
+   }
+  },
+  {
+   "e": "Charles Tesson",
+   "y": 1992,
+   "n": 5,
+   "was": "1297546",
+   "set": {
+    "db": "1478142"
+   }
+  },
+  {
+   "e": "Hervé Aubron",
+   "y": 2021,
+   "n": 3,
+   "was": "35590581",
+   "set": {
+    "db": "34873745"
+   }
+  },
+  {
+   "e": "Mathieu Macheret",
+   "y": 2021,
+   "n": 7,
+   "was": "35590581",
+   "set": {
+    "db": "34873745"
+   }
+  },
+  {
+   "e": "Olivia Cooper-Hadjian",
+   "y": 2021,
+   "n": 4,
+   "was": "35590581",
+   "set": {
+    "db": "34873745"
+   }
+  },
+  {
+   "e": "Raphaël Nieuwjaer",
+   "y": 2021,
+   "n": 5,
+   "was": "35590581",
+   "set": {
+    "db": "34873745"
+   }
+  },
+  {
+   "e": "Yal Sadat",
+   "y": 2021,
+   "n": 2,
+   "was": "35590581",
+   "set": {
+    "db": "34873745"
+   }
+  },
+  {
+   "e": "Vincent Malausa",
+   "y": 2019,
+   "n": 4,
+   "was": "27028934",
+   "set": {
+    "db": "30135113"
+   }
+  },
+  {
+   "e": "Florence Maillard",
+   "y": 2019,
+   "n": 4,
+   "was": "27028934",
+   "set": {
+    "db": "30135113"
+   }
+  },
+  {
+   "e": "Jean-Philippe Tessé",
+   "y": 2019,
+   "n": 6,
+   "was": "27028934",
+   "set": {
+    "db": "30135113"
+   }
+  },
+  {
+   "e": "Joachim Lepastier",
+   "y": 2019,
+   "n": 6,
+   "was": "27028934",
+   "set": {
+    "db": "30135113"
+   }
+  },
+  {
+   "e": "Stéphane Delorme",
+   "y": 2019,
+   "n": 8,
+   "was": "27028934",
+   "set": {
+    "db": "30135113"
+   }
+  },
+  {
+   "e": "Paola Raiman",
+   "y": 2019,
+   "n": 9,
+   "was": "27028934",
+   "set": {
+    "db": "30135113"
+   }
+  },
+  {
+   "e": "Nicolas Elliott",
+   "y": 2012,
+   "n": 3,
+   "was": "10535447",
+   "set": {
+    "db": "6852646"
+   }
+  },
+  {
+   "e": "Cyril Béghin",
+   "y": 2013,
+   "n": 4,
+   "was": "10535447",
+   "set": {
+    "db": "6852646"
+   }
+  },
+  {
+   "e": "Thierry Méranger",
+   "y": 2013,
+   "n": 7,
+   "was": "10535447",
+   "set": {
+    "db": "6852646"
+   }
+  },
+  {
+   "e": "Joachim Lepastier",
+   "y": 2013,
+   "n": 8,
+   "was": "10535447",
+   "set": {
+    "db": "6852646"
+   }
+  },
+  {
+   "e": "Nicolas Azalbert",
+   "y": 2013,
+   "n": 10,
+   "was": "10535447",
+   "set": {
+    "db": "6852646"
+   }
+  },
+  {
+   "e": "Jean-Pierre Melville",
+   "y": 1959,
+   "n": 8,
+   "set": {
+    "db": null,
+    "t": "审判",
+    "d": "奥逊·威尔斯",
+    "note": "原表写《审判》（奥逊·威尔斯），但该片 1962 年才上映，年份对不上，待核实",
+    "note_en": "The source names Welles’s The Trial, which was only released in 1962; to be checked"
+   }
   }
  ],
  "top10_set": [
@@ -24453,6 +30380,103 @@
    "n": 9,
    "from": "5381786",
    "into": "10757577"
+  }
+ ],
+ "top10_edit": [
+  {
+   "why": "2010 第 4 名是《玩具总动员3》；《汉江怪物》是 2000 年代第 4 名",
+   "y": "2010",
+   "n": 4,
+   "remove": "1763134"
+  },
+  {
+   "y": "2000s",
+   "n": 4,
+   "add": "1763134"
+  },
+  {
+   "y": "2000s",
+   "n": 2,
+   "add": "1292272"
+  },
+  {
+   "y": "2000s",
+   "n": 3,
+   "add": "1414808"
+  },
+  {
+   "y": "2000s",
+   "n": 6,
+   "add": "2156069"
+  },
+  {
+   "y": "2000s",
+   "n": 8,
+   "add": "1309044"
+  },
+  {
+   "y": "2000s",
+   "n": 9,
+   "add": "1419942"
+  },
+  {
+   "why": "原表把第 10 名写成第 1 名",
+   "y": "2000s",
+   "n": 1,
+   "remove": "1300911"
+  },
+  {
+   "y": "2000s",
+   "n": 10,
+   "add": "1300911"
+  },
+  {
+   "why": "原表把第 10 名写成第 1 名",
+   "y": "2010s",
+   "n": 1,
+   "remove": "3287715"
+  },
+  {
+   "y": "2010s",
+   "n": 10,
+   "add": "3287715"
+  },
+  {
+   "y": "1990s",
+   "n": 4,
+   "add": "1300275",
+   "tie": true
+  },
+  {
+   "y": "1990s",
+   "n": 4,
+   "add": "1303472",
+   "tie": true
+  },
+  {
+   "why": "同一名次的下集",
+   "y": "1994",
+   "n": 8,
+   "add": "1765328",
+   "part": "1957964"
+  },
+  {
+   "y": "2014",
+   "n": 6,
+   "add": "10792650",
+   "part": "6827727"
+  },
+  {
+   "y": "2015",
+   "n": 8,
+   "add": "26415096",
+   "part": "24754783"
+  },
+  {
+   "y": "2015",
+   "n": 8,
+   "add": "26415097",
+   "part": "24754783"
   }
  ]
 }

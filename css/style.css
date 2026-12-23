@@ -4128,3 +4128,13 @@ html[data-theme="dark"] .director-grid .brow .avatar.ini {
 @media (max-width: 700px) { .pick-dir .pick-faces .avatar { width: 42px; height: 42px; } }
 .pick-dir .pick-faces:has(.avatar + .avatar) .avatar { width: 40px; height: 40px; }
 .pick-dir .pick-faces .avatar + .avatar { margin-left: -14px; }
+
+/* What a non-film pick is: series, programme, game, live performance (Claude 12-23) */
+.kind-tag {
+  display: inline-block; margin: 5px 0; padding: 1px 6px; border: 1px solid currentColor; color: var(--muted);
+  font: 600 12px/1.45 -apple-system, sans-serif; border-radius: 3px; white-space: nowrap;
+}
+.kind-tag + .pick-only { margin-inline-start: 6px; }
+:is(.list-title, .pick-name) + .kind-tag, .unlinked .kind-tag { margin-inline-start: 8px; }
+.pick-name { font: bold 18px/1.35 var(--serif); }
+.unlinked .pick-name + small { margin-top: 6px; }
