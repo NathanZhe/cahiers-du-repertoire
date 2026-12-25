@@ -436,7 +436,17 @@
     era.value = b.dataset.v;
     era.onchange();
   };
+  // The sheet reads as five short groups; css/mobile.css puts each control under its heading.
+  function groups() {
+    for (const [key, zh, en] of [['sort', '排序', 'Sort'], ['film', '影片', 'Film'], ['cahiers', '手册', 'Cahiers'], ['director', '导演', 'Director'], ['view', '显示', 'View']]) {
+      const h = $(`#m-filter-body > .m-g-${key}`) || make(`<h3 class="m-g-${key}"></h3>`);
+      h.textContent = tr(zh, en);
+      if (!h.isConnected) $('#m-filter-body').append(h);
+    }
+  }
   function paintFilter() {
+    groups();
+    $('#m-filter-body').classList.toggle('m-people', where() === 'people');
     $('h2', filterSheet).textContent = tr('筛选', 'Filters');
     $('.m-done', filterSheet).textContent = tr('看结果 · ', 'Show · ') + $('#bf-count').textContent;
   }
@@ -454,15 +464,20 @@
     badge.textContent = n;
     $('#m-filter-open').setAttribute('aria-label', tr('筛选与排序', 'Filter and sort'));
     if (filterSheet.open) paintFilter();
-    const none = $('#bf-count').textContent && !$('#bf-list').childElementCount;
-    if (!none) $('#m-none')?.remove();
-    else if (!$('#m-none')) {
-      const el = make('<div id="m-none"><strong></strong><button></button></div>');
-      $('strong', el).textContent = tr('没有符合条件的结果', 'Nothing matches these filters');
-      $('button', el).textContent = tr('清空筛选', 'Clear filters');
-      $('button', el).onclick = () => press('.reset');
-      $('#bf-list').after(el);
-    }
+    tip();
+  }
+  // Holding a poster saves it. Said once, the first time the posters are on screen.
+  let told;
+  function tip() {
+    const old = $('#m-tip'), posters = where() === 'films' && $('#bf-list').matches('.grid') && $('#bf-list').childElementCount;
+    if (old || !posters || told) return;
+    told = true;
+    try { if (localStorage.getItem('cdr-hold-tip')) return; localStorage.setItem('cdr-hold-tip', '1'); } catch {}
+    const el = make('<div id="m-tip"><span></span><button>×</button></div>');
+    $('span', el).textContent = tr('长按海报，加入想看', 'Hold a poster to save it to your watchlist');
+    $('button', el).setAttribute('aria-label', tr('知道了', 'Got it'));
+    $('button', el).onclick = () => el.remove();
+    decades.after(el);
   }
 
   /* ---------- library ---------- */
@@ -845,6 +860,7 @@
       const pin = tile.matches('.tile') ? $('.pin', tile) : $('.pin', tile.closest('.m-deck'));
       const add = pin?.getAttribute('aria-pressed') !== 'true';
       pin?.click();
+      $('#m-tip')?.remove();
       buzz(12);
       tile.classList.remove('m-pressed');
       mark(art, add);
@@ -1092,6 +1108,7 @@
       move($('#bf-text'), find, true);
       move($('.reset'), $('#m-reset'));
       for (const s of ['#filters', '#film-time', '#view-switch']) move($(s), $('#m-filter-body'));
+      groups();
       // Runs before the browser draws, so nobody sees a page without its phone layout.
       watcher ||= new MutationObserver((records) => {
         develop(records);

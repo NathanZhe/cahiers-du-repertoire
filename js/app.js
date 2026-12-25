@@ -708,7 +708,7 @@
   };
   function watch(rebuild=true) {
     const ids = watchIds(), F = ix.data.films, w = watchFilter;
-    const excluded = ids.filter(i=>F[i].x).length;
+    const excluded = ids.filter(i=>F[i].x).length, newest = Math.max(...annualLists.keys());
     personalTabs();
     watchTools.hidden = !ids.length;
     $('[data-reset-watch]').hidden = !ids.length;
@@ -738,7 +738,7 @@
         (memory ? tr('列表仅本次会话有效。',' This list lasts only for this session.') : tr('列表只保存在当前浏览器。',' Your watchlist is saved only in this browser.'));
     if (excluded) $('#watch-note').textContent += tr(' · 导出不含仅入选编辑个人十佳的影片',' · Editors’ picks only are excluded from export');
     $('#watch-links').innerHTML = ids.length ? (pool.length ? '' : t('emptySearch')) :
-      listLink('top10',2025,tr('去看看 2025 年度十佳 →','Explore the 2025 Top 10 →')) +
+      listLink('top10','latest',tr('去看看 '+newest+' 年度十佳 →','Explore the '+newest+' Top 10 →')) +
       listLink('bm','f',tr('浏览中好评电影 →','Browse films →'));
   }
   function detail(html) {
@@ -1224,7 +1224,8 @@
     const labels = {
       'tab-stats': t('tabStats'), 'tab-about': t('tabAbout'),
       'tab-watch': t('library'), 'tab-fest': festivalTitle || t('tabFest'),
-      'tab-browse': t(bState.mode === 'f' ? 'bmFilm' : 'bmDir')
+      'tab-browse': t(bState.mode === 'f' ? 'bmFilm' : 'bmDir'),
+      'tab-search': batch ? tr('批量查询', 'Batch search') : params.get('q') && tr('「' + params.get('q') + '」的查询结果', '“' + params.get('q') + '” · Search')
     };
     const page = tab === 'tab-lists' ? (params.get('top10') ? listName(params.get('top10')) :
       [params.get('editor'), t('editorsPicks')].filter(Boolean).join(' · ')) : labels[tab];
@@ -1270,8 +1271,8 @@
       if (i >= 0) return ['film', i];
     }
     if (u.get('director')) {
-      const i = ix.data.directors.findIndex(d => d.name === u.get('director'));
-      if (i >= 0) return ['director', i];
+      const who = u.get('director'), i = directorIds.get(who) ?? qids.get(who) ?? ix.byName.get(M.norm(who))?.[0];
+      if (i != null) return ['director', i];
     }
   }
   function closeRecord() {
@@ -2166,7 +2167,7 @@
 
       const match = M.lookupLocal(ix, q);
       const f = match.films,
-        d = match.directors;
+        d = match.part && f.length ? [] : match.directors;
       const mismatch = q.year && f.length && !f.some((i) => ix.data.films[i].year === q.year);
       if (!d.length && !f.length) {
         unknown.push({ raw, q });
@@ -2197,6 +2198,7 @@
     $('#batchEdit').hidden = true;
     report.hidden = false;
     $('#sample').hidden = true;
+    updateTitle();
     paintBatch();
     window.scrollTo(0, 0);
   }
@@ -2485,7 +2487,10 @@
     };
   }
   function missingPanel(q) {
-    return `<div class="missing"><h2>${t('emptySearch')}</h2><p>${t('emptyHelp')}</p>${nearby20(q)}
+    const near = M.nearest(ix, q.text), any = near.directors.length + near.films.length;
+    return `<div class="missing"><h2>${t('emptySearch')}</h2>${any ? `<p>${tr('你要找的是不是：','Did you mean:')}</p>
+      ${near.directors.map(i => directorCard(i, false)).join('')}${near.films.length ? '<div class="grid">' + near.films.map(filmRow).join('') + '</div>' : ''}` :
+      `<p>${t('emptyHelp')}</p>${nearby20(q)}`}
       <div class="routes"><button class="ghost" data-lookup>${tr('联网查询 Wikidata','Search Wikidata')} ↗</button>
       ${listLink('bm','f',t('bmFilm')+' →')}${listLink('top10','latest',tr('历年十佳 →','Annual Top 10 →'))}</div>
       <div class="wd-results" role="status"></div></div>`;
@@ -2523,6 +2528,7 @@
     $('#sugg').hidden = true;
     window.scrollTo(0, 0);
     setURL({ q: lines.map((l) => l.raw).join('\n'), tab: null });
+    updateTitle();
     $('#share').hidden = false;
     for (const q of lines) {
       const box = document.createElement('div');
@@ -3236,10 +3242,19 @@
     const years = annual ? spanYears(+keys[0],+keys.at(-1)).map(String) : keys;
     return `<div class="ruler" role="group" aria-label="${tr('时间轴','Timeline')}">${years.map(y=>{
       const gap = !keys.includes(y);
-      return `<button data-year="${esc(y)}" title="${esc(gap ? y+tr(' · 未评选年度十佳',' · No annual list') : listName(y))}"
+      return `<button data-year="${esc(y)}" title="${esc(gap ? y+tr(' · 没有榜单',' · No list') : listName(y))}"
         ${gap?'disabled':''}>${esc(y)}</button>`;
     }).join('')}</div>`;
   }
+  // The notes on a list float over it: a click elsewhere, or Esc, puts them away.
+  document.addEventListener('click', e => {
+    const open = !phoneScreen.matches && $('.list-guide[open]');
+    if (open && !open.contains(e.target)) open.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    const open = e.key === 'Escape' && !phoneScreen.matches && $('.list-guide[open]');
+    if (open) { open.open = false; open.firstElementChild.focus(); }
+  });
   function fadeEdges(bar) {
     function edges() {
       bar.classList.toggle('has-before',bar.scrollLeft>1);
@@ -3457,12 +3472,19 @@
     const years = keys.filter(k => !k.endsWith('s')).sort((a,b) => b-a);
     const decades = keys.filter(k => k.endsWith('s')).sort();
     const all = decades.includes(requested) ? decades : years;
-    const year = all.includes(requested) ? requested : all[0];
-    if (year !== requested && !dialog.open) setURL({ top10: year });
+    // A year without a list opens the nearest one, and says so.
+    const wanted = /^\d{4}$/.test(requested) && +requested;
+    const nearest = wanted ? years.reduce((best, y) => Math.abs(y - wanted) < Math.abs(best - wanted) ? y : best) : all[0];
+    const year = all.includes(requested) ? requested : nearest;
+    if (year !== requested && !dialog.open) {
+      setURL({ top10: year });
+      if (requested !== 'latest') notice(wanted ? tr('没有 ' + wanted + ' 年的年度十佳，先看最近的 ' + year + ' 年。', 'There is no Top 10 for ' + wanted + '. Showing ' + year + ', the nearest year.') :
+        tr('没有找到这份榜单，先看 ' + listName(year) + '。', 'That list doesn’t exist. Showing ' + listName(year) + '.'));
+    }
     const group = year.endsWith('s') ? decades : [...years].reverse();
     const i = group.indexOf(year);
-    const step = (delta, label) => group[i+delta] ? listLink('top10', group[i+delta], label)
-      : '<span aria-disabled="true">' + label + '</span>';
+    const step = (delta, arrow, label) => group[i+delta] ? `<a href="${esc(listURL('top10', group[i+delta]))}" aria-label="${label}" title="${label}">${arrow}</a>`
+      : `<span aria-hidden="true">${arrow}</span>`;
     const decade = year.endsWith('s');
     const jumps = new Map();
     for (const y of [...years].reverse()) {
@@ -3471,16 +3493,17 @@
     }
     const guide = `<details class="list-guide"><summary>${t('listGuide')}</summary>
       <ul>${t('listNotes').map(note=>`<li>${esc(note)}</li>`).join('')}</ul></details>`;
-    const jumpRow = decade ? '' : `<nav class="decade-jumps"  aria-label="${tr('按年代跳转到年度榜','Jump to annual lists by decade')}">
-      ${tr('跳至年代','Jump to decade')} ${[...jumps].map(([start,y])=>listLink('top10',y,start)).join('')}</nav>`;
-    return `<nav class="switches chart-mode">
-      ${[[years[0],tr('年度榜单','Annual lists')],[decades.at(-1),tr('年代榜单','Decade lists')]].map(([y,label],n)=>y?`<a href="${esc(listURL('top10',y))}" ${n===+decade?'aria-current="page"':''}>${label}</a>`:'').join('')}</nav>
-      <div class="list-tools">${step(-1,decade ? tr('← 上一年代','← Earlier') : tr('← 上一年','← Previous'))}
-      <select id="list-year" aria-label="年份 / Year">${all.map(y => opt(y, /s$/.test(y) ? tr(y.slice(0,-1) + ' 年代', y) : y, year)).join('')}</select>
-      ${step(1,decade ? tr('下一年代 →','Later →') : tr('下一年 →','Next →'))}</div>
-      ${ruler(group,!decade)}${jumpRow}${guide}<h1>${esc(listName(year))}</h1>
+    const jumpRow = decade ? '' : `<nav class="decade-jumps" aria-label="${tr('按年代跳转到年度榜','Jump to annual lists by decade')}">
+      ${[...jumps].map(([start,y])=>`<a href="${esc(listURL('top10',y))}"${Math.floor(year/10)*10===start?' class="here"':''}>${start}s</a>`).join('')}</nav>`;
+    // One line for the title and its links, one for the choice of list, then the ruler.
+    return `<div class="list-top"><h1>${esc(listName(year))}</h1><div class="list-links">
       <div class="topic-links">${topicLink('first',topicNames().first)}</div>
-      ${shareTools(listName(year),data[year].filter(x=>x.n===1).map(x=>movieName(filmAt(dbIndex.get(String(x.db))))).join(' / '))}
+      ${shareTools(listName(year),data[year].filter(x=>x.n===1).map(x=>movieName(filmAt(dbIndex.get(String(x.db))))).join(' / '))}${guide}</div></div>
+      <div class="list-switch"><nav class="switches chart-mode">
+      ${[[years[0],tr('年度榜单','Annual lists')],[decades.at(-1),tr('年代榜单','Decade lists')]].map(([y,label],n)=>y?`<a href="${esc(listURL('top10',y))}" ${n===+decade?'aria-current="page"':''}>${label}</a>`:'').join('')}</nav>${jumpRow}</div>
+      <div class="list-tools" data-year="${esc(year)}">${step(-1,'←',decade ? tr('上一年代','Earlier') : tr('上一年','Previous year'))}
+      ${step(1,'→',decade ? tr('下一年代','Later') : tr('下一年','Next year'))}</div>
+      ${ruler(group,!decade)}
       ${decade?'':'<div id="annual-tabs" class="switches"></div>'}
       <div id="official">${ranked(data[year], decade?'decade':true)}</div><div id="annual-panel" hidden></div>`;
   }
@@ -3696,7 +3719,7 @@
     const year = params.get('top10'), editor = params.get('editor');
     const root = $('#list-content');
     $('#list-tabs').innerHTML = listNav(year ? 'top10' : 'editors');
-    if (!year || !root.querySelector('#list-year')) root.textContent = t('loading');
+    if (!year || !root.querySelector('.list-tools')) root.textContent = t('loading');
     const data = await cachedFile(year ? 'data/top10.json' : 'data/editors.json');
     if (request !== listRequest || !$('#tab-lists').classList.contains('active')) return;
     if (!Object.keys(data).length) {
@@ -3709,20 +3732,13 @@
       if (firstGroup) firstGroup.id='save-year';
       refreshAnnual();
       updateTitle();
-      if (!$('#list-year')) return;
-      const actual = $('#list-year').value;
-      const bar = root.querySelector('.ruler');
-      wireRuler(bar,actual,(y,key)=>{
-        $('#list-year').value=actual;
+      const actual = root.querySelector('.list-tools')?.dataset.year;
+      if (!actual) return;
+      wireRuler(root.querySelector('.ruler'),actual,(y,key)=>{
         if (actual!==y) navigateIndex(listURL('top10',y)+(params.get('votes')==='1'?'&votes=1':''));
         if (key) requestAnimationFrame(()=>$('#list-content .ruler [aria-pressed=true]')?.focus({preventScroll:true}));
-      }, y=>$('#list-year').value=y);
+      });
       if ($('#annual-tabs')) setupAnnual(actual,data[actual],request);
-      $('#list-year').onchange = e => {
-        const next = e.target.value;
-        e.target.value = new URLSearchParams(location.search).get('top10');
-        navigateIndex(listURL('top10',next));
-      };
     } else if (editor) {
       root.innerHTML = editorPage(data,editor);
       if ($('.editor-picks')) setupComparison(root,data,editor,params.get('compare'));
@@ -3780,7 +3796,7 @@
       }).join('');
     }
     const favorite = $('#bf-favorites');
-    favorite.innerHTML = opt('',tr('所有导演','All directors'),favorite.value) +
+    favorite.innerHTML = opt('',tr('收藏导演 · 不限','Favorite directors · any'),favorite.value) +
       opt('1',tr('★ 仅收藏导演','★ Favorite directors only'),favorite.value);
     const runtime = $('#bf-runtime');
     runtime.innerHTML = [
@@ -3952,6 +3968,17 @@
       else more.remove();
     };
   }
+  // Nothing left after filtering: say so, and offer the way out.
+  function noResults(n) {
+    $('#bf-none')?.remove();
+    if (n) return;
+    const typed = $('#bf-text').value.trim(), el = document.createElement('div');
+    el.id = 'bf-none';
+    el.innerHTML = `<strong>${tr('没有符合条件的结果', 'Nothing matches these filters')}</strong>
+      <p>${typed ? tr('当前在筛「' + esc(typed) + '」，可以换个写法，或去掉几个条件。', 'You are filtering by “' + esc(typed) + '”. Try another spelling, or remove a filter.') : tr('去掉上面的一两个条件再试试。', 'Remove one or two of the filters above.')}</p>
+      <button data-reset>${tr('清空筛选', 'Clear filters')}</button>`;
+    $('#bf-list').after(el);
+  }
   function browse() {
     if (!bState.ready) browseControls();
     updateTitle();
@@ -4007,6 +4034,7 @@
         ? `<button id="bf-more" class="ghost">${esc(t('bfMore', Math.min(60, list.length - shown.length)))}</button>`
         : '');
     wireMore(list, directorRow, 'bfMore');
+    noResults(list.length);
     setURL({
       bm: 'd', from:null,to:null,
       ...Object.fromEntries(filmKeys.map(k => [k, null])),
@@ -4130,6 +4158,7 @@
         : '');
 
     wireMore(list, listView ? compactFilm : filmRow, 'bfMoreF');
+    noResults(list.length);
     setURL({
       bm: 'f', from:interval?.[0],to:interval?.[1],
       ...values,
@@ -4209,7 +4238,7 @@
     } else { $('#q').value = ''; showTab('search'); }
   }
   function navigateIndex(href) {
-    const annual = !dialog.open && $('#tab-lists.active #list-year') &&
+    const annual = !dialog.open && $('#tab-lists.active .list-tools') &&
       new URL(href,location.href).searchParams.has('top10');
     if (annual) {
       history.replaceState(current,'',href);
@@ -4297,14 +4326,20 @@
       }
       return best;
     };
+    const surname = new Set(M.byPart(ix, q));   // 雷诺阿: the director before the film of that name
     D.forEach((d, i) => {
-      const s = score([d.name, d.en, d.native,...(d.alt||[])]);
+      const s = surname.has(i) ? 0.4 : score([d.name, d.en, d.native,...(d.alt||[])]);
       if (s < 9) res.push({ s, w: -d.n, kind: 'd', i });
     });
     F.forEach((f, i) => {
       const s = score([f.zh, f.orig, f.en]);
       if (s < 9) res.push({ s: s + 0.5, w: -(f.year || 0) / 10000, kind: 'f', i });
     });
+    if (!res.length) {   // a director with a title, or a slip of the pen
+      const r = M.lookupLocal(ix, M.parseLine(text)), near = r.films.length || r.directors.length ? r : M.nearest(ix, text);
+      near.directors.forEach((i, n) => res.push({ s: 3, w: n, kind: 'd', i }));
+      near.films.forEach((i, n) => res.push({ s: 3.5, w: n, kind: 'f', i }));
+    }
     res.sort((a, b) => a.s - b.s || a.w - b.w);
     sug.items = res.slice(0, 8);
     sug.on = -1;
@@ -4566,8 +4601,9 @@
   });
   applyStatic();
   $('#status').textContent = t('loading');
-  Promise.all([readJSON('data/site.json'), cachedFile('data/names.json')])
-    .then(([data, names]) => {
+  Promise.all([readJSON('data/site.json'), cachedFile('data/names.json'), readJSON('data/han.json').catch(() => null)])
+    .then(([data, names, han]) => {
+      M.setHan(han);
       filmNames = names;
       for (const d of data.directors) if (d.span) d.span = d.span.replace(/^(\d{4})[–-]\1$/, '$1');   // one film: one year
       ix = M.buildIndex(data);
@@ -4602,7 +4638,8 @@
       Object.assign(shell, { shelfTop, feedItem, visit, back, stepFilm, warm, mark: () => ({ href:location.href, pos:snapshot() }), entry: () => current.id, depth: () => current.record || 0 });
       const record = readRecord();
       const restored = !!current.record;
-      if (record) setURL({ film: null, director: null });
+      const asked = new URLSearchParams(location.search), lost = !record && (asked.get('film') ? 'film' : asked.get('director') && 'director');
+      if (record || lost) setURL({ film: null, director: null });
       browseControls();
       const pos = current.pos;
       const entry = current;
@@ -4617,6 +4654,8 @@
         if (current === entry) restorePosition(pos);
         shell.going = '';
         shell.ready = true;
+        if (lost) notice(lost === 'film' ? tr('这个链接指向的影片不在名录里，可以搜片名试试。','That link points to a film that isn’t in the index. Try searching for its title.') :
+          tr('这个链接指向的导演不在名录里，可以搜姓名试试。','That link points to a director who isn’t in the index. Try searching by name.'));
       });
     })
     .catch((e) => {
