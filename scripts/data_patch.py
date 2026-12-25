@@ -16,7 +16,7 @@ What it does
 8. Rewrite data/site.json + data/alt.json (compact_lookup.py), data/stats.json (build_stats.py), extension/lookup.json.
 Prints a change log; with --log FILE also writes it as Markdown.
 """
-import json, os, sys, glob, collections, runpy, shutil
+import datetime, json, os, sys, glob, collections, runpy, shutil
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
 FX = json.load(open('scripts/audit_fixes.json'))
@@ -276,6 +276,7 @@ for k, m in OV.items():
 
 # 8. write
 json.dump(T10, open('data/top10.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+if json.dumps(L, ensure_ascii=False, separators=(',', ':')) != open('data/lookup.json').read(): L['version'] = datetime.date.today().isoformat()   # the date in the footer
 json.dump(L, open('data/lookup.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 runpy.run_path('scripts/compact_lookup.py')
 _out = sys.stdout; sys.stdout = open(os.devnull, 'w')
